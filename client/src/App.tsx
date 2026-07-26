@@ -14,6 +14,9 @@ import Faq from "./pages/Faq";
 import Contact from "./pages/Contact";
 import CaseStudies from "./pages/CaseStudies";
 import Media from "./pages/Media";
+import PrivacyPolicy from "./pages/PrivacyPolicy";
+import SecurityPolicy from "./pages/SecurityPolicy";
+import DxStrategy from "./pages/DxStrategy";
 import { useEffect } from "react";
 
 function ScrollToTop() {
@@ -39,6 +42,9 @@ function Router() {
       <Route path={"/contact"} component={Contact} />
       <Route path={"/cases"} component={CaseStudies} />
       <Route path={"/media"} component={Media} />
+      <Route path={"/privacy-policy"} component={PrivacyPolicy} />
+      <Route path={"/security-policy"} component={SecurityPolicy} />
+      <Route path={"/dx-strategy"} component={DxStrategy} />
       <Route path={"/404"} component={NotFound} />
       <Route component={NotFound} />
       </Switch>

@@ -90,7 +90,9 @@ export default function Footer() {
             </Link>
             <div className="mt-6 space-y-1">
               <Link href="/faq" className="block text-[12px] text-[#aaa] hover:text-white transition-colors">よくある質問</Link>
-              <Link href="/governance" className="block text-[12px] text-[#aaa] hover:text-white transition-colors">プライバシーポリシー</Link>
+              <Link href="/privacy-policy" className="block text-[12px] text-[#aaa] hover:text-white transition-colors">プライバシーポリシー</Link>
+              <Link href="/security-policy" className="block text-[12px] text-[#aaa] hover:text-white transition-colors">情報セキュリティ基本方針</Link>
+              <Link href="/dx-strategy" className="block text-[12px] text-[#aaa] hover:text-white transition-colors">DX推進戦略</Link>
               <Link href="/media" className="block text-[12px] text-[#aaa] hover:text-white transition-colors">メディア・取材窓口</Link>
             </div>
           </div>
