@@ -88,7 +88,7 @@ export default function Company() {
             <div className="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {values.map((v) => (
                 <div key={v.num} className="bg-white border border-[#E0E0E0] p-6">
-                  <span className="text-[11px] font-bold text-[#C8102E] font-mono">{v.num}</span>
+                  <span className="text-[48px] font-black text-[#C8102E] font-mono leading-none block">{v.num}</span>
                   <h4 className="text-[16px] font-bold text-[#1A1A1A] mt-2 mb-3">{v.title}</h4>
                   <p className="text-[13px] text-[#666] leading-[1.9]">{v.desc}</p>
                 </div>
