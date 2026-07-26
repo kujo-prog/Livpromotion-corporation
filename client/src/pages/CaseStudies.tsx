@@ -1,10 +1,9 @@
 import Header from "@/components/Header";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import Footer from "@/components/Footer";
 import SectionHeading from "@/components/SectionHeading";
 import { fetchCases, type CaseItem } from "@/lib/microcms";
-import { ArrowRight, Building2, TrendingUp, Tag } from "lucide-react";
-import { Link } from "wouter";
+import { ChevronDown, Building2, TrendingUp, Tag } from "lucide-react";
 
 /** カテゴリに対応するカラーを返す */
 function getCategoryColor(category?: string): string {
@@ -60,24 +59,28 @@ type DisplayCase = {
 };
 
 function CaseCard({ c, index }: { c: DisplayCase; index: number }) {
+  const [open, setOpen] = useState(false);
+  const bodyRef = useRef<HTMLDivElement>(null);
+
   return (
     <div
-      className="group bg-white border border-[#E8E8E8] hover:border-[#C8102E] hover:shadow-xl transition-all duration-300 flex flex-col"
-      style={{
-        opacity: 1,
-        animationDelay: `${index * 80}ms`,
-      }}
+      className={`bg-white border transition-all duration-300 flex flex-col ${
+        open ? "border-[#C8102E] shadow-xl" : "border-[#E8E8E8] hover:border-[#C8102E] hover:shadow-md"
+      }`}
+      style={{ animationDelay: `${index * 80}ms` }}
     >
       {/* サムネイル画像 */}
       {c.image ? (
-        <div className="relative overflow-hidden aspect-[16/9] bg-[#F0F0F0]">
+        <div
+          className="relative overflow-hidden aspect-[16/9] bg-[#F0F0F0] cursor-pointer"
+          onClick={() => setOpen((v) => !v)}
+        >
           <img
             src={`${c.image.url}?w=640&q=80`}
             alt={c.title}
-            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            className={`w-full h-full object-cover transition-transform duration-500 ${open ? "scale-105" : ""}`}
             loading="lazy"
           />
-          {/* カテゴリバッジをオーバーレイ */}
           {c.category && (
             <div className={`absolute top-3 left-3 px-3 py-1 flex items-center gap-1.5 ${getCategoryColor(c.category)}`}>
               <Tag size={10} className="opacity-80" />
@@ -89,56 +92,79 @@ function CaseCard({ c, index }: { c: DisplayCase; index: number }) {
               <span className="text-[10px] font-medium">{c.industry}</span>
             </div>
           )}
+          <div className="absolute bottom-3 right-3 bg-black/50 text-white rounded-full p-1">
+            <ChevronDown
+              size={14}
+              className={`transition-transform duration-300 ${open ? "rotate-180" : ""}`}
+            />
+          </div>
         </div>
       ) : (
-        /* 画像なし時はカテゴリバッジのみ */
-        <div className={`px-5 py-3 flex items-center justify-between ${getCategoryColor(c.category)}`}>
+        /* 画像なし時はカテゴリバッジ */
+        <div
+          className={`px-5 py-3 flex items-center justify-between cursor-pointer select-none ${getCategoryColor(c.category)}`}
+          onClick={() => setOpen((v) => !v)}
+        >
           <div className="flex items-center gap-2">
             <Tag size={11} className="opacity-80" />
             <span className="text-[11px] font-bold tracking-[0.12em] uppercase">
               {c.category ?? "導入事例"}
             </span>
           </div>
-          {c.industry && (
-            <span className="text-[10px] opacity-75 font-medium">{c.industry}</span>
-          )}
+          <ChevronDown
+            size={14}
+            className={`opacity-80 transition-transform duration-300 ${open ? "rotate-180" : ""}`}
+          />
         </div>
       )}
 
-      {/* 成果数値（あれば大きく表示） */}
-      {c.result && (
-        <div className="px-6 pt-5 pb-2 border-b border-[#F0F0F0]">
-          <div className="flex items-center gap-2 mb-1">
-            <TrendingUp size={14} className="text-[#C8102E]" />
-            <span className="text-[10px] font-bold text-[#C8102E] tracking-[0.1em] uppercase">RESULT</span>
+      {/* 常時表示：タイトル＋クライアント名 */}
+      <div
+        className="px-5 py-4 flex items-start justify-between gap-3 cursor-pointer select-none"
+        onClick={() => setOpen((v) => !v)}
+      >
+        <div className="flex-1 min-w-0">
+          <div className="flex items-center gap-1.5 mb-1">
+            <Building2 size={12} className="text-[#999] shrink-0" />
+            <span className="text-[11px] text-[#888]">{c.client}</span>
           </div>
-          <p className="text-[28px] font-black text-[#1A1A1A] leading-tight tracking-tight">
-            {c.result}
-          </p>
+          <h3
+            className={`text-[14px] font-bold leading-snug transition-colors ${
+              open ? "text-[#C8102E]" : "text-[#1A1A1A]"
+            }`}
+          >
+            {c.title}
+          </h3>
         </div>
-      )}
-
-      {/* 本文 */}
-      <div className="px-6 py-5 flex-1 flex flex-col gap-3">
-        <div className="flex items-start gap-2">
-          <Building2 size={13} className="text-[#999] mt-0.5 shrink-0" />
-          <span className="text-[12px] text-[#888] font-medium">{c.client}</span>
-        </div>
-        <h3 className="text-[15px] font-bold text-[#1A1A1A] leading-snug group-hover:text-[#C8102E] transition-colors">
-          {c.title}
-        </h3>
-        <p className="text-[13px] text-[#666] leading-relaxed line-clamp-3 flex-1">
-          {c.summary}
-        </p>
+        <ChevronDown
+          size={16}
+          className={`text-[#999] shrink-0 mt-1 transition-transform duration-300 ${
+            open ? "rotate-180 text-[#C8102E]" : ""
+          }`}
+        />
       </div>
 
-      {/* フッター */}
-      <div className="px-6 pb-5">
-        <Link href="/contact">
-          <span className="inline-flex items-center gap-1 text-[12px] font-bold text-[#C8102E] hover:gap-2 transition-all duration-200">
-            詳細を問い合わせる <ArrowRight size={12} />
-          </span>
-        </Link>
+      {/* 折り畳みコンテンツ */}
+      <div
+        ref={bodyRef}
+        className="overflow-hidden transition-[max-height] duration-300 ease-in-out"
+        style={{ maxHeight: open ? (bodyRef.current?.scrollHeight ?? 500) + "px" : "0px" }}
+      >
+        <div className="px-5 pb-5 flex flex-col gap-3 border-t border-[#F0F0F0]">
+          {c.result && (
+            <div className="pt-4">
+              <div className="flex items-center gap-1.5 mb-1">
+                <TrendingUp size={13} className="text-[#C8102E]" />
+                <span className="text-[10px] font-bold text-[#C8102E] tracking-[0.1em] uppercase">RESULT</span>
+              </div>
+              <p className="text-[26px] font-black text-[#1A1A1A] leading-tight">{c.result}</p>
+            </div>
+          )}
+          <p className="text-[13px] text-[#555] leading-relaxed">{c.summary}</p>
+          {c.industry && (
+            <p className="text-[11px] text-[#999]">業種：{c.industry}</p>
+          )}
+        </div>
       </div>
     </div>
   );
@@ -158,11 +184,17 @@ export default function CaseStudies() {
 
   const displayCases: DisplayCase[] = cmsCases.length > 0 ? cmsCases : fallbackCases;
 
-  const categories = ["すべて", ...Array.from(new Set(displayCases.map((c) => c.category).filter(Boolean) as string[]))];
+  const categories = [
+    "すべて",
+    ...Array.from(
+      new Set(displayCases.map((c) => c.category).filter(Boolean) as string[])
+    ),
+  ];
 
-  const filtered = activeCategory === "すべて"
-    ? displayCases
-    : displayCases.filter((c) => c.category === activeCategory);
+  const filtered =
+    activeCategory === "すべて"
+      ? displayCases
+      : displayCases.filter((c) => c.category === activeCategory);
 
   return (
     <div className="min-h-screen flex flex-col">
@@ -174,7 +206,7 @@ export default function CaseStudies() {
             <SectionHeading en="CASE STUDIES" ja="導入事例・お客様の声" />
             <p className="mt-4 text-[14px] text-[#666] max-w-[560px] leading-relaxed">
               リブプロモーションのサービスを導入いただいたお客様の実績をご紹介します。
-              数字で見える成果をお届けします。
+              カードをクリックすると詳細が展開されます。
             </p>
           </div>
         </div>
@@ -224,11 +256,11 @@ export default function CaseStudies() {
             <p className="text-[18px] font-bold text-white mb-6">
               詳細な事例・お客様インタビューはお問い合わせにてご案内しています
             </p>
-            <Link href="/contact">
+            <a href="/contact">
               <button className="inline-flex items-center gap-2 bg-[#C8102E] text-white text-[13px] font-bold px-8 py-3 tracking-[0.08em] hover:bg-[#A00D24] transition-colors">
-                事例の詳細を問い合わせる <ArrowRight size={14} />
+                事例の詳細を問い合わせる →
               </button>
-            </Link>
+            </a>
           </div>
         </div>
       </main>
