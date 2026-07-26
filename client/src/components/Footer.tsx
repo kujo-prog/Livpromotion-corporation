@@ -98,7 +98,7 @@ export default function Footer() {
 
         <div className="mt-12 pt-6 border-t border-[#555] flex flex-col md:flex-row items-center justify-between gap-4">
           <p className="text-[12px] text-[#888]">
-            〒730-0051 広島県広島市中区大手町1丁目 | TEL: 082-XXX-XXXX
+            〒730-0051 広島県広島市中区大手町一丁目7番21号 THE CUBE OTEMACHI 302号室
           </p>
           <p className="text-[12px] text-[#888]">
             © {new Date().getFullYear()} Liv Promotion Co., Ltd. All Rights Reserved.

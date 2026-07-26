@@ -6,11 +6,15 @@ import { Link } from "wouter";
 const companyInfo = [
   { label: "会社名", value: "リブプロモーション株式会社" },
   { label: "英語名", value: "Liv Promotion Co., Ltd." },
-  { label: "設立", value: "2013年" },
-  { label: "代表者", value: "代表取締役" },
-  { label: "所在地", value: "〒730-0051 広島県広島市中区大手町1丁目" },
+  { label: "設立", value: "2020年4月1日" },
+  { label: "資本金", value: "10,000,000円" },
+  { label: "代表取締役", value: "横山 貴行" },
+  { label: "取締役専務", value: "竹上 潤" },
+  { label: "取締役常務", value: "笹田 知裕" },
+  { label: "顧問税理士", value: "瀧熊公認会計士事務所" },
+  { label: "顧問", value: "遠藤 貴則" },
+  { label: "所在地", value: "〒730-0051 広島県広島市中区大手町一丁目7番21号\nTHE CUBE OTEMACHI 302号室" },
   { label: "事業内容", value: "セールスプロモーション事業 / ホームページ制作・運用代行 / VMD指導・人材育成代行" },
-  { label: "認定・資格", value: "プライバシーマーク（Pマーク）取得 / 健康経営優良法人認定" },
 ];
 
 const values = [
@@ -98,13 +102,36 @@ export default function Company() {
             <div>
               <SectionHeading en="OVERVIEW" ja="会社概要" />
               <dl className="mt-8 divide-y divide-[#E0E0E0]">
-                {companyInfo.map((item) => (
-                  <div key={item.label} className="flex gap-6 py-4">
-                    <dt className="w-28 shrink-0 text-[13px] font-bold text-[#666]">{item.label}</dt>
-                    <dd className="text-[14px] text-[#3D3D3D] leading-relaxed">{item.value}</dd>
-                  </div>
-                ))}
-              </dl>
+              {companyInfo.map((item) => (
+                <div key={item.label} className="flex gap-6 py-4">
+                  <dt className="w-28 shrink-0 text-[13px] font-bold text-[#666]">{item.label}</dt>
+                  <dd className="text-[14px] text-[#3D3D3D] leading-relaxed whitespace-pre-line">{item.value}</dd>
+                </div>
+              ))}
+            </dl>
+
+            {/* 認証マーク */}
+            <div className="mt-10">
+              <p className="text-[11px] font-bold tracking-[0.2em] text-[#888] mb-6">CERTIFICATION｜認証・認定</p>
+              <div className="flex flex-wrap items-center gap-8">
+                <div className="flex flex-col items-center gap-2">
+                  <img
+                    src="/manus-storage/pmark_9e67175a.png"
+                    alt="プライバシーマーク 27000319"
+                    className="w-20 h-20 object-contain"
+                  />
+                  <p className="text-[11px] text-[#888] text-center leading-tight">プライバシーマーク<br />（27000319）</p>
+                </div>
+                <div className="flex flex-col items-center gap-2">
+                  <img
+                    src="/manus-storage/kenko_mark_59fe0067.png"
+                    alt="ひろしま企業健康宣言 健康づくり優良事業所 令和7年度"
+                    className="h-24 object-contain"
+                  />
+                  <p className="text-[11px] text-[#888] text-center leading-tight">ひろしま企業健康宣言<br />健康づくり優良事業所</p>
+                </div>
+              </div>
+            </div>
             </div>
             <div>
               <SectionHeading en="NEWS" ja="ニュース・プレスリリース" />
