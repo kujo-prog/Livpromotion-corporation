@@ -15,6 +15,7 @@ const navItems = [
   { label: "社会活動", labelEn: "CSR", href: "/csr" },
   { label: "よくある質問", labelEn: "FAQ", href: "/faq" },
   { label: "メディア", labelEn: "MEDIA", href: "/media" },
+  { label: "お知らせ", labelEn: "NEWS", href: "/news" },
 ];
 
 export default function Header() {

@@ -154,19 +154,28 @@ export default function Company() {
             </div>
             </div>
             <div>
-              <SectionHeading en="NEWS" ja="ニュース・プレスリリース" />
+              <div className="flex items-end justify-between mb-8">
+                <SectionHeading en="NEWS" ja="ニュース・プレスリリース" />
+                <Link href="/news">
+                  <span className="hidden md:flex items-center gap-1 text-[12px] font-bold text-[#C8102E] hover:gap-2 transition-all whitespace-nowrap">
+                    すべて見る →
+                  </span>
+                </Link>
+              </div>
               <div className="mt-8 space-y-0">
                 {newsLoading ? (
                   <div className="py-8 text-center text-[13px] text-[#999]">読み込み中...</div>
                 ) : newsItems.length > 0 ? (
                   newsItems.map((news) => (
-                    <div key={news.id} className="flex items-start gap-4 py-4 border-b border-[#E0E0E0] hover:bg-[#F7F7F7] transition-colors px-2 -mx-2">
-                      <span className="text-[12px] text-[#999] shrink-0 mt-0.5">
-                        {news.publishedAt ? new Date(news.publishedAt).toLocaleDateString("ja-JP", { year: "numeric", month: "2-digit" }).replace("/", ".") : ""}
-                      </span>
-                      <span className="text-[11px] font-bold text-[#C8102E] border border-[#C8102E] px-2 py-0.5 shrink-0">{news.category}</span>
-                      <span className="text-[14px] text-[#3D3D3D]">{news.title}</span>
-                    </div>
+                    <Link key={news.id} href={`/news/${news.id}`}>
+                      <div className="flex items-start gap-4 py-4 border-b border-[#E0E0E0] hover:bg-[#F7F7F7] transition-colors px-2 -mx-2 cursor-pointer group">
+                        <span className="text-[12px] text-[#999] shrink-0 mt-0.5">
+                          {news.publishedAt ? new Date(news.publishedAt).toLocaleDateString("ja-JP", { year: "numeric", month: "2-digit" }).replace("/", ".") : ""}
+                        </span>
+                        <span className="text-[11px] font-bold text-[#C8102E] border border-[#C8102E] px-2 py-0.5 shrink-0">{news.category}</span>
+                        <span className="text-[14px] text-[#3D3D3D] group-hover:text-[#C8102E] transition-colors">{news.title}</span>
+                      </div>
+                    </Link>
                   ))
                 ) : (
                   defaultNews.map((news) => (
