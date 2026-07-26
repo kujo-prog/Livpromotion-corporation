@@ -298,13 +298,30 @@ export default function Home() {
                 cmsCases.map((c, i) => (
                   <FadeIn key={c.id} delay={i * 100}>
                     <div className="group bg-white border border-[#E8E8E8] hover:border-[#C8102E] hover:shadow-xl transition-all duration-300 flex flex-col">
-                      <div className={`px-5 py-3 flex items-center justify-between text-white ${getCategoryColor(c.category)}`}>
-                        <div className="flex items-center gap-2">
-                          <Tag size={11} className="opacity-80" />
-                          <span className="text-[11px] font-bold tracking-[0.12em]">{c.category ?? "導入事例"}</span>
+                      {c.image ? (
+                        <div className="relative overflow-hidden aspect-[16/9] bg-[#F0F0F0]">
+                          <img
+                            src={`${c.image.url}?w=640&q=80`}
+                            alt={c.title}
+                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            loading="lazy"
+                          />
+                          {c.category && (
+                            <div className={`absolute top-3 left-3 px-2.5 py-1 flex items-center gap-1 text-white ${getCategoryColor(c.category)}`}>
+                              <Tag size={9} className="opacity-80" />
+                              <span className="text-[10px] font-bold tracking-[0.1em]">{c.category}</span>
+                            </div>
+                          )}
                         </div>
-                        {c.industry && <span className="text-[10px] opacity-75">{c.industry}</span>}
-                      </div>
+                      ) : (
+                        <div className={`px-5 py-3 flex items-center justify-between text-white ${getCategoryColor(c.category)}`}>
+                          <div className="flex items-center gap-2">
+                            <Tag size={11} className="opacity-80" />
+                            <span className="text-[11px] font-bold tracking-[0.12em]">{c.category ?? "導入事例"}</span>
+                          </div>
+                          {c.industry && <span className="text-[10px] opacity-75">{c.industry}</span>}
+                        </div>
+                      )}
                       {c.result && (
                         <div className="px-5 pt-4 pb-2 border-b border-[#F0F0F0]">
                           <div className="flex items-center gap-1 mb-1">

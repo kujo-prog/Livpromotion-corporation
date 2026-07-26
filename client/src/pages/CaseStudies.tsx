@@ -56,6 +56,7 @@ type DisplayCase = {
   industry?: string;
   result?: string;
   summary: string;
+  image?: { url: string; width: number; height: number };
 };
 
 function CaseCard({ c, index }: { c: DisplayCase; index: number }) {
@@ -67,18 +68,42 @@ function CaseCard({ c, index }: { c: DisplayCase; index: number }) {
         animationDelay: `${index * 80}ms`,
       }}
     >
-      {/* カテゴリバッジ */}
-      <div className={`px-5 py-3 flex items-center justify-between ${getCategoryColor(c.category)}`}>
-        <div className="flex items-center gap-2">
-          <Tag size={11} className="opacity-80" />
-          <span className="text-[11px] font-bold tracking-[0.12em] uppercase">
-            {c.category ?? "導入事例"}
-          </span>
+      {/* サムネイル画像 */}
+      {c.image ? (
+        <div className="relative overflow-hidden aspect-[16/9] bg-[#F0F0F0]">
+          <img
+            src={`${c.image.url}?w=640&q=80`}
+            alt={c.title}
+            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            loading="lazy"
+          />
+          {/* カテゴリバッジをオーバーレイ */}
+          {c.category && (
+            <div className={`absolute top-3 left-3 px-3 py-1 flex items-center gap-1.5 ${getCategoryColor(c.category)}`}>
+              <Tag size={10} className="opacity-80" />
+              <span className="text-[10px] font-bold tracking-[0.1em]">{c.category}</span>
+            </div>
+          )}
+          {c.industry && (
+            <div className="absolute top-3 right-3 bg-black/50 text-white px-2 py-1">
+              <span className="text-[10px] font-medium">{c.industry}</span>
+            </div>
+          )}
         </div>
-        {c.industry && (
-          <span className="text-[10px] opacity-75 font-medium">{c.industry}</span>
-        )}
-      </div>
+      ) : (
+        /* 画像なし時はカテゴリバッジのみ */
+        <div className={`px-5 py-3 flex items-center justify-between ${getCategoryColor(c.category)}`}>
+          <div className="flex items-center gap-2">
+            <Tag size={11} className="opacity-80" />
+            <span className="text-[11px] font-bold tracking-[0.12em] uppercase">
+              {c.category ?? "導入事例"}
+            </span>
+          </div>
+          {c.industry && (
+            <span className="text-[10px] opacity-75 font-medium">{c.industry}</span>
+          )}
+        </div>
+      )}
 
       {/* 成果数値（あれば大きく表示） */}
       {c.result && (

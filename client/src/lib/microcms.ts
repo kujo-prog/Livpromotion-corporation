@@ -24,6 +24,13 @@ export interface MicroCMSBase {
   revisedAt: string;
 }
 
+/** microCMS 画像フィールド型 */
+export interface MicroCMSImage {
+  url: string;
+  height: number;
+  width: number;
+}
+
 /** お知らせ */
 export interface NewsItem extends MicroCMSBase {
   title: string;
@@ -59,6 +66,7 @@ export interface CaseItem extends MicroCMSBase {
   result?: string;
   category?: string;
   industry?: string;
+  image?: MicroCMSImage;
 }
 
 /** 共通フェッチ関数 */
