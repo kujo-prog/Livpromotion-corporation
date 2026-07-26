@@ -56,6 +56,9 @@ export interface CaseItem extends MicroCMSBase {
   title: string;
   client: string;
   summary: string;
+  result?: string;
+  category?: string;
+  industry?: string;
 }
 
 /** 共通フェッチ関数 */

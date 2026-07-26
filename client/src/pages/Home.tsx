@@ -8,8 +8,18 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import SectionHeading from "@/components/SectionHeading";
 import { ArrowRight, CheckCircle2, Shield, Heart, Award } from "lucide-react";
-import { fetchCases, type CaseItem } from "@/lib/microcms";
-import { fetchNews, type NewsItem } from "@/lib/microcms";
+import { Building2, TrendingUp, Tag } from "lucide-react";
+import { fetchCases, fetchNews, type CaseItem, type NewsItem } from "@/lib/microcms";
+
+function getCategoryColor(category?: string): string {
+  const map: Record<string, string> = {
+    "セールスプロモーション": "bg-[#C8102E]",
+    "イベント・キャンペーン": "bg-[#1A4B8C]",
+    "店頭販促": "bg-[#2D7D46]",
+    "デジタルマーケティング": "bg-[#7B3FA0]",
+  };
+  return map[category ?? ""] ?? "bg-[#3D3D3D]";
+}
 
 // Intersection observer hook for scroll animations
 function useInView(threshold = 0.15) {
@@ -287,13 +297,30 @@ export default function Home() {
               {cmsCases.length > 0 ? (
                 cmsCases.map((c, i) => (
                   <FadeIn key={c.id} delay={i * 100}>
-                    <div className="border border-[#E0E0E0] hover:shadow-lg transition-shadow duration-300">
-                      <div className="bg-[#C8102E] px-5 py-3">
-                        <span className="text-[11px] font-bold tracking-[0.1em] text-white/90">{c.title}</span>
+                    <div className="group bg-white border border-[#E8E8E8] hover:border-[#C8102E] hover:shadow-xl transition-all duration-300 flex flex-col">
+                      <div className={`px-5 py-3 flex items-center justify-between text-white ${getCategoryColor(c.category)}`}>
+                        <div className="flex items-center gap-2">
+                          <Tag size={11} className="opacity-80" />
+                          <span className="text-[11px] font-bold tracking-[0.12em]">{c.category ?? "導入事例"}</span>
+                        </div>
+                        {c.industry && <span className="text-[10px] opacity-75">{c.industry}</span>}
                       </div>
-                      <div className="p-6">
-                        <p className="text-[12px] text-[#999] mb-2">{c.client}</p>
-                        <p className="text-[14px] text-[#3D3D3D] leading-relaxed line-clamp-3">{c.summary}</p>
+                      {c.result && (
+                        <div className="px-5 pt-4 pb-2 border-b border-[#F0F0F0]">
+                          <div className="flex items-center gap-1 mb-1">
+                            <TrendingUp size={12} className="text-[#C8102E]" />
+                            <span className="text-[10px] font-bold text-[#C8102E] tracking-[0.1em]">RESULT</span>
+                          </div>
+                          <p className="text-[24px] font-black text-[#1A1A1A] leading-tight">{c.result}</p>
+                        </div>
+                      )}
+                      <div className="px-5 py-4 flex-1 flex flex-col gap-2">
+                        <div className="flex items-center gap-1">
+                          <Building2 size={12} className="text-[#999]" />
+                          <span className="text-[11px] text-[#888]">{c.client}</span>
+                        </div>
+                        <p className="text-[14px] font-bold text-[#1A1A1A] group-hover:text-[#C8102E] transition-colors leading-snug">{c.title}</p>
+                        <p className="text-[12px] text-[#666] leading-relaxed line-clamp-2">{c.summary}</p>
                       </div>
                     </div>
                   </FadeIn>
@@ -305,13 +332,23 @@ export default function Home() {
                   { cat: "人材育成", result: "売上前年比120%", client: "小売チェーン C社" },
                 ].map((c, i) => (
                   <FadeIn key={c.client} delay={i * 100}>
-                    <div className="border border-[#E0E0E0] hover:shadow-lg transition-shadow duration-300">
-                      <div className="bg-[#C8102E] px-5 py-3">
-                        <span className="text-[11px] font-bold tracking-[0.1em] text-white/90">{c.cat}</span>
+                    <div className="group bg-white border border-[#E8E8E8] hover:border-[#C8102E] hover:shadow-xl transition-all duration-300">
+                      <div className={`px-5 py-3 flex items-center gap-2 text-white ${getCategoryColor(c.cat)}`}>
+                        <Tag size={11} className="opacity-80" />
+                        <span className="text-[11px] font-bold tracking-[0.12em]">{c.cat}</span>
                       </div>
-                      <div className="p-6">
-                        <p className="text-[12px] text-[#999] mb-2">{c.client}</p>
-                        <p className="text-[26px] font-black text-[#3D3D3D]">{c.result}</p>
+                      <div className="px-5 pt-4 pb-2 border-b border-[#F0F0F0]">
+                        <div className="flex items-center gap-1 mb-1">
+                          <TrendingUp size={12} className="text-[#C8102E]" />
+                          <span className="text-[10px] font-bold text-[#C8102E] tracking-[0.1em]">RESULT</span>
+                        </div>
+                        <p className="text-[24px] font-black text-[#1A1A1A] leading-tight">{c.result}</p>
+                      </div>
+                      <div className="px-5 py-4">
+                        <div className="flex items-center gap-1">
+                          <Building2 size={12} className="text-[#999]" />
+                          <span className="text-[11px] text-[#888]">{c.client}</span>
+                        </div>
                       </div>
                     </div>
                   </FadeIn>
