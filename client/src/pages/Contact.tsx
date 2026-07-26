@@ -117,8 +117,10 @@ export default function Contact() {
                       <option value="">選択してください</option>
                       <option value="service">サービスについて</option>
                       <option value="price">料金・お見積りについて</option>
+                      <option value="jv">業務提携・JVのご相談</option>
                       <option value="recruit">採用について</option>
-                      <option value="media">取材・メディアについて</option>
+                      <option value="media">取材・メディア掲載のご依頼</option>
+                      <option value="seminar">セミナー・研修について</option>
                       <option value="other">その他</option>
                     </select>
                   </div>

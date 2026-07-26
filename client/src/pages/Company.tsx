@@ -1,6 +1,7 @@
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import SectionHeading from "@/components/SectionHeading";
+import { Link } from "wouter";
 
 const companyInfo = [
   { label: "会社名", value: "リブプロモーション株式会社" },
@@ -10,6 +11,15 @@ const companyInfo = [
   { label: "所在地", value: "〒730-0051 広島県広島市中区大手町1丁目" },
   { label: "事業内容", value: "セールスプロモーション事業 / ホームページ制作・運用代行 / VMD指導・人材育成代行" },
   { label: "認定・資格", value: "プライバシーマーク（Pマーク）取得 / 健康経営優良法人認定" },
+];
+
+const values = [
+  { num: "01", title: "現場から考える", desc: "机上の理論だけでなく、顧客と営業現場の事実を起点に判断する。" },
+  { num: "02", title: "属人化を仕組みに変える", desc: "個人の経験や勘を、誰もが再現できる台本・教育・運用へ変換する。" },
+  { num: "03", title: "速く試し、速く改善する", desc: "完成を待たず、小さく実行し、フィードバックの回数を増やす。" },
+  { num: "04", title: "反対意見から逃げない", desc: "一つの考えに固執せず、リスクと反対仮説を検証して意思決定する。" },
+  { num: "05", title: "顧客成果に向き合う", desc: "作業の完了ではなく、商談、売上、人材成長などの成果を重視する。" },
+  { num: "06", title: "学ぶ人を育てる", desc: "現在の能力だけで判断せず、成長意欲と誠実さを持つ人に機会を提供する。" },
 ];
 
 export default function Company() {
@@ -24,6 +34,62 @@ export default function Company() {
           <div className="absolute inset-0 bg-[#3D3D3D]/70" />
           <div className="relative max-w-[1280px] mx-auto px-6 lg:px-10">
             <SectionHeading en="COMPANY" ja="企業情報" light />
+          </div>
+        </div>
+
+        {/* MVV Section */}
+        <div className="bg-[#1A1A1A] py-20">
+          <div className="max-w-[1280px] mx-auto px-6 lg:px-10">
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-0 border border-[#333]">
+              {/* Mission */}
+              <div className="p-10 border-b lg:border-b-0 lg:border-r border-[#333]">
+                <p className="text-[11px] font-bold tracking-[0.25em] text-[#C8102E] mb-4">MISSION｜使命</p>
+                <h3 className="text-[20px] font-bold text-white leading-tight mb-4">
+                  営業の力で、<br />人と企業の可能性をひらく。
+                </h3>
+                <p className="text-[13px] text-[#888] leading-[1.9]">
+                  営業を一部の才能ある人だけのものにせず、学びと仕組みによって再現可能にし、企業の売上と人材の成長を支援する。
+                </p>
+              </div>
+              {/* Vision */}
+              <div className="p-10 border-b lg:border-b-0 lg:border-r border-[#333]">
+                <p className="text-[11px] font-bold tracking-[0.25em] text-[#C8102E] mb-4">VISION｜目指す未来</p>
+                <h3 className="text-[20px] font-bold text-white leading-tight mb-4">
+                  営業が、人と企業の<br />資産として積み上がる社会をつくる。
+                </h3>
+                <p className="text-[13px] text-[#888] leading-[1.9]">
+                  現場経験、営業ノウハウ、人材、顧客との関係を一過性で終わらせず、継続的に価値とキャッシュフローを生み出す資産へ変えていく。
+                </p>
+              </div>
+              {/* Values */}
+              <div className="p-10">
+                <p className="text-[11px] font-bold tracking-[0.25em] text-[#C8102E] mb-4">VALUES｜行動指針</p>
+                <ul className="space-y-3">
+                  {values.map((v) => (
+                    <li key={v.num} className="flex items-start gap-3">
+                      <span className="text-[10px] font-bold text-[#C8102E] font-mono mt-1">{v.num}</span>
+                      <span className="text-[13px] text-[#ccc] font-medium">{v.title}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Values Detail */}
+        <div className="py-16 bg-[#F7F7F7]">
+          <div className="max-w-[1280px] mx-auto px-6 lg:px-10">
+            <SectionHeading en="VALUES" ja="行動指針の詳細" />
+            <div className="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {values.map((v) => (
+                <div key={v.num} className="bg-white border border-[#E0E0E0] p-6">
+                  <span className="text-[11px] font-bold text-[#C8102E] font-mono">{v.num}</span>
+                  <h4 className="text-[16px] font-bold text-[#1A1A1A] mt-2 mb-3">{v.title}</h4>
+                  <p className="text-[13px] text-[#666] leading-[1.9]">{v.desc}</p>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
 
@@ -57,6 +123,21 @@ export default function Company() {
                 ))}
               </div>
             </div>
+          </div>
+        </div>
+
+        {/* CTA */}
+        <div className="bg-[#F7F7F7] border-t border-[#E0E0E0] py-12">
+          <div className="max-w-[1280px] mx-auto px-6 lg:px-10 flex flex-col md:flex-row items-center justify-between gap-6">
+            <div>
+              <p className="text-[13px] text-[#888] mb-1">メディア・取材・業務提携のご相談</p>
+              <p className="text-[18px] font-bold text-[#1A1A1A]">リブプロモーションと一緒に動きませんか。</p>
+            </div>
+            <Link href="/media">
+              <button className="bg-[#C8102E] text-white text-[13px] font-bold tracking-[0.08em] px-8 py-3 hover:bg-[#A00D24] active:scale-[0.97] transition-all duration-200 whitespace-nowrap">
+                メディア・JV窓口へ
+              </button>
+            </Link>
           </div>
         </div>
       </main>

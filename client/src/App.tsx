@@ -13,6 +13,7 @@ import Governance from "./pages/Governance";
 import Faq from "./pages/Faq";
 import Contact from "./pages/Contact";
 import CaseStudies from "./pages/CaseStudies";
+import Media from "./pages/Media";
 
 
 function Router() {
@@ -27,6 +28,7 @@ function Router() {
       <Route path={"/faq"} component={Faq} />
       <Route path={"/contact"} component={Contact} />
       <Route path={"/cases"} component={CaseStudies} />
+      <Route path={"/media"} component={Media} />
       <Route path={"/404"} component={NotFound} />
       <Route component={NotFound} />
     </Switch>

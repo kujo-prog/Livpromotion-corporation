@@ -3,14 +3,23 @@
  * Dark charcoal background, white text, red accent
  */
 import { Link } from "wouter";
+import { Youtube, BookOpen, Mic, Twitter, Instagram } from "lucide-react";
+
+const snsLinks = [
+  { icon: Twitter, href: "https://twitter.com/livpromotion", label: "X (Twitter)" },
+  { icon: Youtube, href: "https://www.youtube.com/@livpromotion", label: "YouTube" },
+  { icon: Instagram, href: "https://www.instagram.com/livpromotion", label: "Instagram" },
+  { icon: BookOpen, href: "https://note.com/livpromotion", label: "note" },
+  { icon: Mic, href: "https://voicy.jp/channel/livpromotion", label: "Voicy" },
+];
 
 export default function Footer() {
   return (
     <footer className="bg-[#3D3D3D] text-white">
       <div className="max-w-[1280px] mx-auto px-6 lg:px-10 py-16">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-10">
+        <div className="grid grid-cols-1 md:grid-cols-5 gap-10">
           {/* Brand */}
-          <div className="md:col-span-1">
+          <div className="md:col-span-2">
             <img
               src="/manus-storage/logo_65a155b4.png"
               alt="Liv Promotion"
@@ -19,6 +28,21 @@ export default function Footer() {
             <p className="text-[13px] text-[#aaa] leading-relaxed">
               セールスと集客ができれば、<br />怖いものはない。
             </p>
+            {/* SNS Links */}
+            <div className="mt-6 flex items-center gap-3 flex-wrap">
+              {snsLinks.map((sns) => (
+                <a
+                  key={sns.label}
+                  href={sns.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={sns.label}
+                  className="w-8 h-8 border border-[#555] flex items-center justify-center hover:border-[#C8102E] hover:text-[#C8102E] transition-colors"
+                >
+                  <sns.icon size={14} />
+                </a>
+              ))}
+            </div>
           </div>
 
           {/* Services */}
@@ -44,6 +68,7 @@ export default function Footer() {
                 { label: "社会貢献活動", href: "/csr" },
                 { label: "ガバナンス", href: "/governance" },
                 { label: "採用情報", href: "/recruit" },
+                { label: "メディア・取材", href: "/media" },
               ].map((item) => (
                 <li key={item.href}>
                   <Link href={item.href} className="text-[13px] text-[#ccc] hover:text-white transition-colors">
@@ -66,6 +91,7 @@ export default function Footer() {
             <div className="mt-6 space-y-1">
               <Link href="/faq" className="block text-[12px] text-[#aaa] hover:text-white transition-colors">よくある質問</Link>
               <Link href="/governance" className="block text-[12px] text-[#aaa] hover:text-white transition-colors">プライバシーポリシー</Link>
+              <Link href="/media" className="block text-[12px] text-[#aaa] hover:text-white transition-colors">メディア・取材窓口</Link>
             </div>
           </div>
         </div>
