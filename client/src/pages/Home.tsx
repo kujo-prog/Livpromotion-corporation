@@ -8,6 +8,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import SectionHeading from "@/components/SectionHeading";
 import { ArrowRight, CheckCircle2, Shield, Heart, Award } from "lucide-react";
+import { fetchCases, type CaseItem } from "@/lib/microcms";
 
 // Intersection observer hook for scroll animations
 function useInView(threshold = 0.15) {
@@ -42,10 +43,17 @@ function FadeIn({ children, delay = 0, className = "" }: { children: React.React
 
 export default function Home() {
   const [heroLoaded, setHeroLoaded] = useState(false);
+  const [cmsCases, setCmsCases] = useState<CaseItem[]>([]);
 
   useEffect(() => {
     const timer = setTimeout(() => setHeroLoaded(true), 100);
     return () => clearTimeout(timer);
+  }, []);
+
+  useEffect(() => {
+    fetchCases(3)
+      .then((res) => setCmsCases(res.contents))
+      .catch(() => setCmsCases([]));
   }, []);
 
   return (
@@ -217,23 +225,39 @@ export default function Home() {
               </div>
             </FadeIn>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {[
-                { cat: "セールスプロモーション", result: "来店数150%増", client: "携帯キャリアショップ A社" },
-                { cat: "ホームページ制作", result: "問い合わせ数9倍", client: "地域サービス業 B社" },
-                { cat: "人材育成", result: "売上前年比120%", client: "小売チェーン C社" },
-              ].map((c, i) => (
-                <FadeIn key={c.client} delay={i * 100}>
-                  <div className="border border-[#E0E0E0] hover:shadow-lg transition-shadow duration-300">
-                    <div className="bg-[#C8102E] px-5 py-3">
-                      <span className="text-[11px] font-bold tracking-[0.1em] text-white/90">{c.cat}</span>
+              {cmsCases.length > 0 ? (
+                cmsCases.map((c, i) => (
+                  <FadeIn key={c.id} delay={i * 100}>
+                    <div className="border border-[#E0E0E0] hover:shadow-lg transition-shadow duration-300">
+                      <div className="bg-[#C8102E] px-5 py-3">
+                        <span className="text-[11px] font-bold tracking-[0.1em] text-white/90">{c.title}</span>
+                      </div>
+                      <div className="p-6">
+                        <p className="text-[12px] text-[#999] mb-2">{c.client}</p>
+                        <p className="text-[14px] text-[#3D3D3D] leading-relaxed line-clamp-3">{c.summary}</p>
+                      </div>
                     </div>
-                    <div className="p-6">
-                      <p className="text-[12px] text-[#999] mb-2">{c.client}</p>
-                      <p className="text-[26px] font-black text-[#3D3D3D]">{c.result}</p>
+                  </FadeIn>
+                ))
+              ) : (
+                [
+                  { cat: "セールスプロモーション", result: "来店数150%増", client: "携帯キャリアショップ A社" },
+                  { cat: "ホームページ制作", result: "問い合わせ数9倍", client: "地域サービス業 B社" },
+                  { cat: "人材育成", result: "売上前年比120%", client: "小売チェーン C社" },
+                ].map((c, i) => (
+                  <FadeIn key={c.client} delay={i * 100}>
+                    <div className="border border-[#E0E0E0] hover:shadow-lg transition-shadow duration-300">
+                      <div className="bg-[#C8102E] px-5 py-3">
+                        <span className="text-[11px] font-bold tracking-[0.1em] text-white/90">{c.cat}</span>
+                      </div>
+                      <div className="p-6">
+                        <p className="text-[12px] text-[#999] mb-2">{c.client}</p>
+                        <p className="text-[26px] font-black text-[#3D3D3D]">{c.result}</p>
+                      </div>
                     </div>
-                  </div>
-                </FadeIn>
-              ))}
+                  </FadeIn>
+                ))
+              )}
             </div>
           </div>
         </section>

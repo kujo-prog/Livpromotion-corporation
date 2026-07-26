@@ -1,0 +1,25 @@
+# Project TODO
+
+- [x] サイト基本構成（ヘッダー・フッター・ルーティング）
+- [x] Home.tsx（ヒーロー・サービス・導入事例テーザー・採用・CSR・CTA）
+- [x] Services.tsx（サービス詳細ページ）
+- [x] CaseStudies.tsx（導入事例一覧ページ）
+- [x] Media.tsx（メディア向けページ）
+- [x] Company.tsx（会社情報ページ）
+- [x] Recruit.tsx（採用情報ページ）
+- [x] Contact.tsx（お問い合わせページ）
+- [x] FAQ.tsx（よくある質問ページ）
+- [x] CSR.tsx（社会貢献ページ）
+- [x] Governance.tsx（ガバナンスページ）
+- [x] microCMS API作成（5エンドポイント）
+  - [x] お知らせ（news）
+  - [x] メディア掲載実績（media-appearances）
+  - [x] 取材テーマ（interview-topics）
+  - [x] 専門コンテンツ（expert-contents）
+  - [x] 導入事例（cases）
+- [x] microCMS フロントエンド連携
+  - [x] お知らせ → Company.tsxニュースセクション
+  - [x] メディア掲載実績 → Media.tsxメディア出演実績
+  - [x] 取材テーマ → Media.tsx取材テーマ
+  - [x] 専門コンテンツ → Media.tsx専門コンテンツ
+  - [x] 導入事例 → CaseStudies.tsx + Home.tsxテーザー

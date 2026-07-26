@@ -1,6 +1,8 @@
 import Header from "@/components/Header";
+import { useState, useEffect } from "react";
 import Footer from "@/components/Footer";
 import SectionHeading from "@/components/SectionHeading";
+import { fetchCases, type CaseItem } from "@/lib/microcms";
 
 const cases = [
   {
@@ -24,6 +26,16 @@ const cases = [
 ];
 
 export default function CaseStudies() {
+  const [cmsCases, setCmsCases] = useState<CaseItem[]>([]);
+  const [casesLoading, setCasesLoading] = useState(true);
+
+  useEffect(() => {
+    fetchCases(20)
+      .then((res) => setCmsCases(res.contents))
+      .catch(() => setCmsCases([]))
+      .finally(() => setCasesLoading(false));
+  }, []);
+
   return (
     <div className="min-h-screen flex flex-col">
       <Header />
@@ -36,18 +48,34 @@ export default function CaseStudies() {
         </div>
         <div className="max-w-[1280px] mx-auto px-6 lg:px-10 py-16">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {cases.map((c) => (
-              <div key={c.client} className="border border-[#E0E0E0] hover:shadow-lg transition-shadow duration-300 group">
-                <div className="bg-[#C8102E] px-6 py-4">
-                  <span className="text-[11px] font-bold tracking-[0.15em] text-white/80">{c.category}</span>
+            {casesLoading ? (
+              <div className="col-span-3 py-8 text-center text-[13px] text-[#999]">読み込み中...</div>
+            ) : cmsCases.length > 0 ? (
+              cmsCases.map((c) => (
+                <div key={c.id} className="border border-[#E0E0E0] hover:shadow-lg transition-shadow duration-300 group">
+                  <div className="bg-[#C8102E] px-6 py-4">
+                    <span className="text-[11px] font-bold tracking-[0.15em] text-white/80">{c.title}</span>
+                  </div>
+                  <div className="p-6">
+                    <p className="text-[13px] text-[#999] mb-2">{c.client}</p>
+                    <p className="text-[13px] text-[#666] leading-relaxed">{c.summary}</p>
+                  </div>
                 </div>
-                <div className="p-6">
-                  <p className="text-[13px] text-[#999] mb-2">{c.client}</p>
-                  <div className="text-[20px] font-bold text-[#C8102E] mb-4 leading-tight">{c.result}</div>
-                  <p className="text-[13px] text-[#666] leading-relaxed">{c.desc}</p>
+              ))
+            ) : (
+              cases.map((c) => (
+                <div key={c.client} className="border border-[#E0E0E0] hover:shadow-lg transition-shadow duration-300 group">
+                  <div className="bg-[#C8102E] px-6 py-4">
+                    <span className="text-[11px] font-bold tracking-[0.15em] text-white/80">{c.category}</span>
+                  </div>
+                  <div className="p-6">
+                    <p className="text-[13px] text-[#999] mb-2">{c.client}</p>
+                    <div className="text-[20px] font-bold text-[#C8102E] mb-4 leading-tight">{c.result}</div>
+                    <p className="text-[13px] text-[#666] leading-relaxed">{c.desc}</p>
+                  </div>
                 </div>
-              </div>
-            ))}
+              ))
+            )}
           </div>
           <div className="mt-16 bg-[#F7F7F7] p-10 text-center">
             <p className="text-[14px] text-[#666] mb-2">詳細な事例・お客様インタビューはお問い合わせにてご案内しています</p>

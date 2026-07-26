@@ -1,7 +1,9 @@
 import Header from "@/components/Header";
+import { useState, useEffect } from "react";
 import Footer from "@/components/Footer";
 import SectionHeading from "@/components/SectionHeading";
 import { Link } from "wouter";
+import { fetchNews, type NewsItem } from "@/lib/microcms";
 
 const companyInfo = [
   { label: "会社名", value: "リブプロモーション株式会社" },
@@ -27,6 +29,24 @@ const values = [
 ];
 
 export default function Company() {
+  const [newsItems, setNewsItems] = useState<NewsItem[]>([]);
+  const [newsLoading, setNewsLoading] = useState(true);
+
+  useEffect(() => {
+    fetchNews(10)
+      .then((res) => setNewsItems(res.contents))
+      .catch(() => setNewsItems([]))
+      .finally(() => setNewsLoading(false));
+  }, []);
+
+  // microCMSのデータがない場合はデフォルトデータを使用
+  const defaultNews = [
+    { id: "1", createdAt: "", updatedAt: "", publishedAt: "2024.11", revisedAt: "", date: "2024.11", cat: "認定", title: "健康経営優良法人2024に認定されました" },
+    { id: "2", createdAt: "", updatedAt: "", publishedAt: "2024.09", revisedAt: "", date: "2024.09", cat: "社会貢献", title: "児童養護施設への書籍寄贈を実施しました" },
+    { id: "3", createdAt: "", updatedAt: "", publishedAt: "2024.06", revisedAt: "", date: "2024.06", cat: "認定", title: "プライバシーマーク（Pマーク）を更新取得しました" },
+    { id: "4", createdAt: "", updatedAt: "", publishedAt: "2024.04", revisedAt: "", date: "2024.04", cat: "お知らせ", title: "DX推進戦略を策定・公開しました" },
+  ];
+
   return (
     <div className="min-h-screen flex flex-col">
       <Header />
@@ -136,18 +156,27 @@ export default function Company() {
             <div>
               <SectionHeading en="NEWS" ja="ニュース・プレスリリース" />
               <div className="mt-8 space-y-0">
-                {[
-                  { date: "2024.11", cat: "認定", title: "健康経営優良法人2024に認定されました" },
-                  { date: "2024.09", cat: "社会貢献", title: "児童養護施設への書籍寄贈を実施しました" },
-                  { date: "2024.06", cat: "認定", title: "プライバシーマーク（Pマーク）を更新取得しました" },
-                  { date: "2024.04", cat: "お知らせ", title: "DX推進戦略を策定・公開しました" },
-                ].map((news) => (
-                  <div key={news.title} className="flex items-start gap-4 py-4 border-b border-[#E0E0E0] hover:bg-[#F7F7F7] transition-colors px-2 -mx-2">
-                    <span className="text-[12px] text-[#999] shrink-0 mt-0.5">{news.date}</span>
-                    <span className="text-[11px] font-bold text-[#C8102E] border border-[#C8102E] px-2 py-0.5 shrink-0">{news.cat}</span>
-                    <span className="text-[14px] text-[#3D3D3D]">{news.title}</span>
-                  </div>
-                ))}
+                {newsLoading ? (
+                  <div className="py-8 text-center text-[13px] text-[#999]">読み込み中...</div>
+                ) : newsItems.length > 0 ? (
+                  newsItems.map((news) => (
+                    <div key={news.id} className="flex items-start gap-4 py-4 border-b border-[#E0E0E0] hover:bg-[#F7F7F7] transition-colors px-2 -mx-2">
+                      <span className="text-[12px] text-[#999] shrink-0 mt-0.5">
+                        {news.publishedAt ? new Date(news.publishedAt).toLocaleDateString("ja-JP", { year: "numeric", month: "2-digit" }).replace("/", ".") : ""}
+                      </span>
+                      <span className="text-[11px] font-bold text-[#C8102E] border border-[#C8102E] px-2 py-0.5 shrink-0">{news.category}</span>
+                      <span className="text-[14px] text-[#3D3D3D]">{news.title}</span>
+                    </div>
+                  ))
+                ) : (
+                  defaultNews.map((news) => (
+                    <div key={news.id} className="flex items-start gap-4 py-4 border-b border-[#E0E0E0] hover:bg-[#F7F7F7] transition-colors px-2 -mx-2">
+                      <span className="text-[12px] text-[#999] shrink-0 mt-0.5">{news.date}</span>
+                      <span className="text-[11px] font-bold text-[#C8102E] border border-[#C8102E] px-2 py-0.5 shrink-0">{news.cat}</span>
+                      <span className="text-[14px] text-[#3D3D3D]">{news.title}</span>
+                    </div>
+                  ))
+                )}
               </div>
             </div>
           </div>

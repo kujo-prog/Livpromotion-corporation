@@ -7,9 +7,17 @@
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import SectionHeading from "@/components/SectionHeading";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { ExternalLink, Download, Mail, Youtube, FileText, Mic, BookOpen, Twitter, Instagram, ChevronRight, Newspaper, Radio, Globe, ArrowRight, ChevronDown } from "lucide-react";
 import { Link } from "wouter";
+import {
+  fetchMediaAppearances,
+  fetchInterviewTopics,
+  fetchExpertContents,
+  type MediaAppearanceItem,
+  type InterviewTopicItem,
+  type ExpertContentItem,
+} from "@/lib/microcms";
 
 // ② 取材テーマ一覧（メディアがそのまま企画タイトルに使えるネタ）
 const mediaTopics = [
@@ -102,6 +110,30 @@ const pressReleases = [
 
 export default function Media() {
   const [profileExpanded, setProfileExpanded] = useState(false);
+
+  // microCMSデータ
+  const [cmsAppearances, setCmsAppearances] = useState<MediaAppearanceItem[]>([]);
+  const [cmsTopics, setCmsTopics] = useState<InterviewTopicItem[]>([]);
+  const [cmsContents, setCmsContents] = useState<ExpertContentItem[]>([]);
+  const [cmsLoading, setCmsLoading] = useState(true);
+
+  useEffect(() => {
+    Promise.all([
+      fetchMediaAppearances(20),
+      fetchInterviewTopics(20),
+      fetchExpertContents(10),
+    ])
+      .then(([appearances, topics, contents]) => {
+        setCmsAppearances(appearances.contents);
+        setCmsTopics(topics.contents);
+        setCmsContents(contents.contents);
+      })
+      .catch(() => {
+        // フォールバック: 静的データを使用
+      })
+      .finally(() => setCmsLoading(false));
+  }, []);
+
   return (
     <div className="min-h-screen bg-white font-['Noto_Sans_JP',sans-serif]">
       <Header />
@@ -200,22 +232,36 @@ export default function Media() {
             他にご希望のテーマがあればお気軽にご相談ください。
           </p>
           <div className="mt-10 grid grid-cols-1 lg:grid-cols-3 gap-8">
-            {mediaTopics.map((cat) => (
-              <div key={cat.category}>
-                <h3 className="text-[13px] font-black tracking-[0.1em] text-[#C8102E] mb-5 flex items-center gap-2">
-                  <span className="w-4 h-0.5 bg-[#C8102E]" />
-                  {cat.category}
-                </h3>
-                <ul className="space-y-3">
-                  {cat.topics.map((topic) => (
-                    <li key={topic} className="flex items-start gap-3 bg-white border border-[#E0E0E0] p-4 hover:border-[#C8102E] transition-colors">
-                      <ChevronRight size={14} className="text-[#C8102E] mt-0.5 shrink-0" />
-                      <span className="text-[13px] text-[#333] leading-relaxed">{topic}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
+            {cmsTopics.length > 0 ? (
+              cmsTopics.map((topic) => (
+                <div key={topic.id} className="flex items-start gap-3 bg-white border border-[#E0E0E0] p-4 hover:border-[#C8102E] transition-colors">
+                  <ChevronRight size={14} className="text-[#C8102E] mt-0.5 shrink-0" />
+                  <div>
+                    <p className="text-[13px] font-bold text-[#333] leading-relaxed">{topic.title}</p>
+                    {topic.description && (
+                      <p className="text-[12px] text-[#666] mt-1 leading-relaxed">{topic.description}</p>
+                    )}
+                  </div>
+                </div>
+              ))
+            ) : (
+              mediaTopics.map((cat) => (
+                <div key={cat.category}>
+                  <h3 className="text-[13px] font-black tracking-[0.1em] text-[#C8102E] mb-5 flex items-center gap-2">
+                    <span className="w-4 h-0.5 bg-[#C8102E]" />
+                    {cat.category}
+                  </h3>
+                  <ul className="space-y-3">
+                    {cat.topics.map((topic) => (
+                      <li key={topic} className="flex items-start gap-3 bg-white border border-[#E0E0E0] p-4 hover:border-[#C8102E] transition-colors">
+                        <ChevronRight size={14} className="text-[#C8102E] mt-0.5 shrink-0" />
+                        <span className="text-[13px] text-[#333] leading-relaxed">{topic}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))
+            )}
           </div>
           <div className="mt-8 bg-white border-l-4 border-[#C8102E] p-5">
             <p className="text-[13px] text-[#444] leading-relaxed">
@@ -358,16 +404,30 @@ export default function Media() {
             新聞・ラジオ・Webメディア・業界誌など、多様なメディアへの出演・掲載実績があります。
           </p>
           <div className="mt-10 space-y-0">
-            {mediaAppearances.map((m, i) => (
-              <div key={i} className="flex items-center gap-4 py-4 border-b border-[#E0E0E0] bg-white px-4 hover:bg-[#FFF8F8] transition-colors">
-                <span className="text-[12px] text-[#888] font-mono whitespace-nowrap">{m.date}</span>
-                <div className="flex items-center gap-1.5 shrink-0">
-                  <m.icon size={12} className="text-[#C8102E]" />
+            {cmsLoading ? (
+              <div className="py-8 text-center text-[13px] text-[#999]">読み込み中...</div>
+            ) : cmsAppearances.length > 0 ? (
+              cmsAppearances.map((m) => (
+                <div key={m.id} className="flex items-center gap-4 py-4 border-b border-[#E0E0E0] bg-white px-4 hover:bg-[#FFF8F8] transition-colors">
+                  <span className="text-[12px] text-[#888] font-mono whitespace-nowrap">
+                    {m.date ? new Date(m.date).toLocaleDateString("ja-JP", { year: "numeric", month: "2-digit" }).replace("/", ".") : ""}
+                  </span>
                   <span className="text-[11px] font-bold tracking-wider text-[#C8102E] bg-[#FFF0F0] px-2 py-0.5 whitespace-nowrap">{m.type}</span>
+                  <span className="text-[14px] text-[#1A1A1A] flex-1">{m.title}</span>
                 </div>
-                <span className="text-[14px] text-[#1A1A1A] flex-1">{m.title}</span>
-              </div>
-            ))}
+              ))
+            ) : (
+              mediaAppearances.map((m, i) => (
+                <div key={i} className="flex items-center gap-4 py-4 border-b border-[#E0E0E0] bg-white px-4 hover:bg-[#FFF8F8] transition-colors">
+                  <span className="text-[12px] text-[#888] font-mono whitespace-nowrap">{m.date}</span>
+                  <div className="flex items-center gap-1.5 shrink-0">
+                    <m.icon size={12} className="text-[#C8102E]" />
+                    <span className="text-[11px] font-bold tracking-wider text-[#C8102E] bg-[#FFF0F0] px-2 py-0.5 whitespace-nowrap">{m.type}</span>
+                  </div>
+                  <span className="text-[14px] text-[#1A1A1A] flex-1">{m.title}</span>
+                </div>
+              ))
+            )}
           </div>
           {/* プレスリリース */}
           <div className="mt-12">
@@ -410,29 +470,46 @@ export default function Media() {
             「撮れ高があるか」の判断材料としてご活用ください。
           </p>
           <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6">
-            {expertContents.map((content) => (
-              <a
-                key={content.type}
-                href={content.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="border border-[#E0E0E0] p-6 hover:border-[#C8102E] hover:shadow-sm transition-all group flex flex-col gap-4"
-              >
-                <div className="flex items-center gap-3">
-                  <div className="w-8 h-8 flex items-center justify-center" style={{ color: content.color }}>
-                    <content.icon size={20} />
+            {cmsContents.length > 0 ? (
+              cmsContents.map((content) => (
+                <div
+                  key={content.id}
+                  className="border border-[#E0E0E0] p-6 hover:border-[#C8102E] hover:shadow-sm transition-all group flex flex-col gap-4"
+                >
+                  <div className="flex-1">
+                    <h3 className="text-[15px] font-bold text-[#1A1A1A] mb-2 group-hover:text-[#C8102E] transition-colors leading-snug">{content.title}</h3>
+                    <div
+                      className="text-[13px] text-[#666] leading-relaxed prose prose-sm max-w-none"
+                      dangerouslySetInnerHTML={{ __html: content.body }}
+                    />
                   </div>
-                  <span className="text-[12px] font-bold tracking-[0.1em] text-[#888]">{content.type}</span>
                 </div>
-                <div className="flex-1">
-                  <h3 className="text-[15px] font-bold text-[#1A1A1A] mb-2 group-hover:text-[#C8102E] transition-colors leading-snug">{content.title}</h3>
-                  <p className="text-[13px] text-[#666] leading-relaxed">{content.desc}</p>
-                </div>
-                <span className="text-[12px] font-bold text-[#C8102E] flex items-center gap-1 group-hover:gap-2 transition-all">
-                  {content.label} <ChevronRight size={12} />
-                </span>
-              </a>
-            ))}
+              ))
+            ) : (
+              expertContents.map((content) => (
+                <a
+                  key={content.type}
+                  href={content.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="border border-[#E0E0E0] p-6 hover:border-[#C8102E] hover:shadow-sm transition-all group flex flex-col gap-4"
+                >
+                  <div className="flex items-center gap-3">
+                    <div className="w-8 h-8 flex items-center justify-center" style={{ color: content.color }}>
+                      <content.icon size={20} />
+                    </div>
+                    <span className="text-[12px] font-bold tracking-[0.1em] text-[#888]">{content.type}</span>
+                  </div>
+                  <div className="flex-1">
+                    <h3 className="text-[15px] font-bold text-[#1A1A1A] mb-2 group-hover:text-[#C8102E] transition-colors leading-snug">{content.title}</h3>
+                    <p className="text-[13px] text-[#666] leading-relaxed">{content.desc}</p>
+                  </div>
+                  <span className="text-[12px] font-bold text-[#C8102E] flex items-center gap-1 group-hover:gap-2 transition-all">
+                    {content.label} <ChevronRight size={12} />
+                  </span>
+                </a>
+              ))
+            )}
           </div>
         </div>
       </section>
