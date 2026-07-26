@@ -65,8 +65,8 @@ export default function Recruit() {
           <div className="relative max-w-[1280px] mx-auto px-6 lg:px-10">
             <SectionHeading en="RECRUIT" ja="採用情報" light />
             <p className="mt-4 text-[18px] lg:text-[24px] font-bold text-white max-w-[700px] leading-relaxed">
-              「学歴・コネ・スキルがない」は、<br />
-              最高のスタートライン。
+              学歴・コネ・スキル不問。<br />
+              <span className="text-[#C8102E]">営業力</span>が、最高のスタートライン。
             </p>
             <p className="mt-4 text-[14px] text-white/70 max-w-[600px] leading-relaxed">
               地方の若者に、再現性のある営業力を。<br />
