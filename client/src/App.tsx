@@ -1,7 +1,7 @@
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/NotFound";
-import { Route, Switch } from "wouter";
+import { Route, Switch, useLocation } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import Home from "./pages/Home";
@@ -14,11 +14,20 @@ import Faq from "./pages/Faq";
 import Contact from "./pages/Contact";
 import CaseStudies from "./pages/CaseStudies";
 import Media from "./pages/Media";
+import { useEffect } from "react";
 
+function ScrollToTop() {
+  const [location] = useLocation();
+  useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  }, [location]);
+  return null;
+}
 
 function Router() {
   return (
     <Switch>
+      <ScrollToTop />
       <Route path={"/"} component={Home} />
       <Route path={"/services"} component={Services} />
       <Route path={"/recruit"} component={Recruit} />
