@@ -9,6 +9,7 @@ import Footer from "@/components/Footer";
 import SectionHeading from "@/components/SectionHeading";
 import { ArrowRight, CheckCircle2, Shield, Heart, Award } from "lucide-react";
 import { fetchCases, type CaseItem } from "@/lib/microcms";
+import { fetchNews, type NewsItem } from "@/lib/microcms";
 
 // Intersection observer hook for scroll animations
 function useInView(threshold = 0.15) {
@@ -44,6 +45,8 @@ function FadeIn({ children, delay = 0, className = "" }: { children: React.React
 export default function Home() {
   const [heroLoaded, setHeroLoaded] = useState(false);
   const [cmsCases, setCmsCases] = useState<CaseItem[]>([]);
+  const [latestNews, setLatestNews] = useState<NewsItem[]>([]);
+  const [newsLoading, setNewsLoading] = useState(true);
 
   useEffect(() => {
     const timer = setTimeout(() => setHeroLoaded(true), 100);
@@ -54,6 +57,13 @@ export default function Home() {
     fetchCases(3)
       .then((res) => setCmsCases(res.contents))
       .catch(() => setCmsCases([]));
+  }, []);
+
+  useEffect(() => {
+    fetchNews(5)
+      .then((res) => setLatestNews(res.contents))
+      .catch(() => setLatestNews([]))
+      .finally(() => setNewsLoading(false));
   }, []);
 
   return (
@@ -125,6 +135,55 @@ export default function Home() {
                 </Link>
               ))}
             </div>
+          </div>
+        </section>
+
+        {/* ===== NEWS ===== */}
+        <section className="py-10 border-b border-[#E0E0E0]">
+          <div className="max-w-[1280px] mx-auto px-6 lg:px-10">
+            <div className="flex items-center justify-between mb-6">
+              <div className="flex items-center gap-4">
+                <span className="text-[10px] font-bold tracking-[0.25em] text-[#C8102E]">NEWS</span>
+                <span className="text-[16px] font-black text-[#1A1A1A]">お知らせ</span>
+              </div>
+              <Link href="/news">
+                <span className="flex items-center gap-1 text-[12px] font-bold text-[#C8102E] hover:gap-2 transition-all whitespace-nowrap">
+                  すべて見る <ArrowRight size={12} />
+                </span>
+              </Link>
+            </div>
+            {newsLoading ? (
+              <div className="py-4 text-center text-[13px] text-[#999]">読み込み中...</div>
+            ) : latestNews.length === 0 ? (
+              <div className="py-4 text-center text-[13px] text-[#999]">現在、お知らせはありません。</div>
+            ) : (
+              <div className="divide-y divide-[#E0E0E0]">
+                {latestNews.map((news) => (
+                  <Link key={news.id} href={`/news/${news.id}`}>
+                    <div className="flex items-center gap-4 py-3 hover:bg-[#F7F7F7] transition-colors px-2 -mx-2 cursor-pointer group">
+                      <span className="text-[12px] text-[#999] shrink-0 font-mono w-[90px]">
+                        {news.publishedAt
+                          ? new Date(news.publishedAt).toLocaleDateString("ja-JP", {
+                              year: "numeric",
+                              month: "2-digit",
+                              day: "2-digit",
+                            }).replace(/\//g, ".")
+                          : ""}
+                      </span>
+                      {news.category && (
+                        <span className="text-[11px] font-bold text-[#C8102E] border border-[#C8102E] px-2 py-0.5 shrink-0 whitespace-nowrap">
+                          {news.category}
+                        </span>
+                      )}
+                      <span className="text-[14px] text-[#1A1A1A] flex-1 truncate group-hover:text-[#C8102E] transition-colors">
+                        {news.title}
+                      </span>
+                      <ArrowRight size={14} className="text-[#C8102E] shrink-0 opacity-0 group-hover:opacity-100 transition-opacity" />
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            )}
           </div>
         </section>
 
