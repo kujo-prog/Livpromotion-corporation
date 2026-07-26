@@ -135,13 +135,13 @@ export default function Recruit() {
               </div>
               <div className="mt-6 flex items-center gap-3">
                 <div className="w-1 h-12 bg-[#C8102E]" />
-                <div>
+                <div className="flex-1">
                   <p className="text-[12px] text-[#999]">代表取締役</p>
                   <p className="text-[16px] font-bold text-[#3D3D3D]">リブプロモーション株式会社</p>
                   <img
                     src="/manus-storage/signature_64ebbf93.png"
                     alt="横山貴行 署名"
-                    className="mt-2 h-10 w-auto opacity-80"
+                    className="mt-3 h-20 w-auto opacity-85 ml-auto block"
                   />
                 </div>
               </div>
