@@ -29,7 +29,7 @@ export default function PrivacyPolicy() {
         {/* Hero */}
         <div className="bg-[#F5F5F5] py-16 border-b border-[#E0E0E0]">
           <div className="max-w-[1280px] mx-auto px-6 lg:px-10">
-            <SectionHeading en="PRIVACY POLICY" ja="個人情報保護方針" light />
+            <SectionHeading en="PRIVACY POLICY" ja="個人情報保護方針" />
           </div>
         </div>
 

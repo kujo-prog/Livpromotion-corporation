@@ -38,7 +38,7 @@ export default function SecurityPolicy() {
         {/* Hero */}
         <div className="bg-[#F5F5F5] py-16 border-b border-[#E0E0E0]">
           <div className="max-w-[1280px] mx-auto px-6 lg:px-10">
-            <SectionHeading en="SECURITY POLICY" ja="情報セキュリティ基本方針" light />
+            <SectionHeading en="SECURITY POLICY" ja="情報セキュリティ基本方針" />
           </div>
         </div>
 
