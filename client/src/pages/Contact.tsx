@@ -25,6 +25,23 @@ export default function Contact() {
               サービス内容・費用・対応範囲について、まず話を聞くだけでも構いません。<br />
               2営業日以内に担当者よりご連絡します。
             </p>
+            {/* LINE Quick Contact */}
+            <div className="mt-8">
+              <p className="text-[12px] text-[#aaa] mb-3 tracking-[0.08em]">LINEでも気軽にご相談いただけます</p>
+              <a
+                href="https://lin.ee/XXXXXXX"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-3 bg-[#06C755] hover:bg-[#05a848] active:scale-[0.97] transition-all duration-200 px-6 py-3"
+              >
+                <img
+                  src="/manus-storage/line_icon_3d8f621e.png"
+                  alt="LINE"
+                  className="w-6 h-6 object-contain"
+                />
+                <span className="text-white text-[14px] font-bold tracking-[0.05em]">LINEで相談する</span>
+              </a>
+            </div>
           </div>
         </div>
 
@@ -38,6 +55,10 @@ export default function Contact() {
                   {t}
                 </div>
               ))}
+              <div className="flex items-center gap-2 text-[13px] text-[#06C755] font-medium">
+                <img src="/manus-storage/line_icon_3d8f621e.png" alt="LINE" className="w-4 h-4 object-contain" />
+                LINEでも受付中
+              </div>
             </div>
           </div>
         </div>
@@ -69,6 +90,25 @@ export default function Contact() {
                 <p className="text-[12px] font-bold text-[#C8102E] tracking-[0.1em] mb-2">RESPONSE TIME</p>
                 <p className="text-[28px] font-black text-[#3D3D3D]">2営業日以内</p>
                 <p className="text-[12px] text-[#999] mt-1">に担当者よりご連絡します</p>
+              </div>
+              {/* LINE CTA card */}
+              <div className="mt-6 border border-[#06C755]/30 bg-[#f0fdf4] p-5">
+                <div className="flex items-center gap-3 mb-3">
+                  <img src="/manus-storage/line_icon_3d8f621e.png" alt="LINE" className="w-8 h-8 object-contain" />
+                  <div>
+                    <p className="text-[13px] font-bold text-[#1A1A1A]">LINEで気軽に相談</p>
+                    <p className="text-[11px] text-[#666]">返信スピードが最も速い窓口です</p>
+                  </div>
+                </div>
+                <a
+                  href="https://lin.ee/XXXXXXX"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-center gap-2 w-full bg-[#06C755] hover:bg-[#05a848] active:scale-[0.97] transition-all duration-200 text-white text-[13px] font-bold py-3"
+                >
+                  <img src="/manus-storage/line_icon_3d8f621e.png" alt="" className="w-5 h-5 object-contain" />
+                  友だち追加してメッセージを送る
+                </a>
               </div>
             </div>
 
