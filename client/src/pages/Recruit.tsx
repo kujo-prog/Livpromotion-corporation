@@ -66,7 +66,7 @@ export default function Recruit() {
             <SectionHeading en="RECRUIT" ja="採用情報" light />
             <p className="mt-4 text-[18px] lg:text-[24px] font-bold text-white max-w-[700px] leading-relaxed">
               学歴・コネ・スキル不問。<br />
-              <span className="text-[#C8102E]">営業力</span>で、人生を変えよう。
+              <span className="text-[#C8102E]">営業力</span>が、最高のスタートライン。
             </p>
             <p className="mt-4 text-[14px] text-white/70 max-w-[600px] leading-relaxed">
               地方の若者に、再現性のある営業力を。<br />
@@ -80,17 +80,17 @@ export default function Recruit() {
           <div className="max-w-[1280px] mx-auto px-6 lg:px-10">
             <div className="max-w-3xl">
               <p className="text-[11px] font-bold tracking-[0.25em] text-[#C8102E] mb-4">SOCIAL MISSION</p>
-              <h2 className="text-[24px] lg:text-[32px] font-bold text-white leading-tight mb-6">
-                「学歴・コネ・スキルがない」は、<br />もう言い訳にならない。
-              </h2>
-              <p className="text-[15px] text-[#aaa] leading-[2]">
-                日本の地方には、可能性を持ちながらも「学歴がない」「コネがない」「スキルがない」という理由で
-                チャンスを掴めずにいる若者が大勢います。<br /><br />
-                私たちは、営業力こそが最も再現性の高い「人生を変えるスキル」だと信じています。
-                誰でも学べる仕組みをつくり、成果を出す体験を積み重ねることで、
-                自分の足で立って歩いていける人材を育てる。<br /><br />
-                それがリブプロモーションの採用であり、社会への貢献です。
-              </p>
+          <h2 className="text-[24px] lg:text-[32px] font-bold text-white leading-tight mb-6">
+            「学歴・コネ・スキルがない」は、<br />最高のスタートライン。
+          </h2>
+          <p className="text-[15px] text-[#aaa] leading-[2]">
+            日本の地方には、可能性を持ちながらも「学歴がない」「コネがない」「スキルがない」という理由で
+            チャンスを掴めずにいる若者が大勢います。<br /><br />
+            私たちは、営業力こそが最も強く、最も再現性の高い「人生を変えるスキル」だと信じています。
+            誰でも学べる仕組みをつくり、成果を出す体験を積み重ねることで、
+            自分の足で立って歩いていける人材を育てる。<br /><br />
+            それがリブプロモーションの採用であり、社会への貢献です。
+          </p>
             </div>
           </div>
         </div>
@@ -127,9 +127,8 @@ export default function Recruit() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-16 items-start">
             <div>
               <SectionHeading en="MESSAGE" ja="代表メッセージ" />
-              <div className="mt-6 space-y-4 text-[14px] text-[#666] leading-[2]">
-                <p>私が採用で最も重視するのは、「今の能力」ではなく「成長意欲と誠実さ」です。</p>
-                <p>学歴や職歴よりも、「なぜ営業をやりたいのか」「どんな人生を歩みたいのか」を聞かせてください。
+             <div className="mt-6 space-y-4 text-[14px] text-[#666] leading-[2]">
+                <p>学歴や職歴よりも、「どんな人生を歩みたいのか」を聞かせてください。
                 当社には、あなたの可能性を引き出す仕組みと環境があります。</p>
                 <p>副業・起業バックアップ制度もあります。会社で学んだスキルを活かして、
                 いつか自分のビジネスを持つことも応援しています。「全員が主役になれる会社」を目指しています。</p>
@@ -142,19 +141,13 @@ export default function Recruit() {
                 </div>
               </div>
             </div>
-            <div className="bg-[#F7F7F7] p-8">
-              <h3 className="text-[14px] font-bold text-[#C8102E] tracking-[0.1em] mb-6">BENEFITS — 働く環境・福利厚生</h3>
-              <ul className="space-y-4">
-                {benefits.map((b) => (
-                  <li key={b.title} className="flex items-start gap-4">
-                    <span className="text-2xl">{b.icon}</span>
-                    <div>
-                      <p className="text-[14px] font-bold text-[#3D3D3D]">{b.title}</p>
-                      <p className="text-[12px] text-[#999] mt-0.5">{b.desc}</p>
-                    </div>
-                  </li>
-                ))}
-              </ul>
+            <div className="overflow-hidden">
+              <img
+                src="/manus-storage/ceo_profile_6b894d92.webp"
+                alt="代表取締役 横山貴行"
+                className="w-full object-cover object-top"
+                style={{ maxHeight: "480px" }}
+              />
             </div>
           </div>
         </div>
@@ -190,7 +183,7 @@ export default function Recruit() {
             <h3 className="text-[24px] font-bold text-[#1A1A1A] mb-6">あなたの「やりたい」を、聞かせてください。</h3>
             <Link href="/contact">
               <button className="bg-[#C8102E] text-white text-[14px] font-bold tracking-[0.08em] px-10 py-4 hover:bg-[#A00D24] active:scale-[0.97] transition-all duration-200">
-                採用について問い合わせる
+            採用について聞いてみる
               </button>
             </Link>
           </div>

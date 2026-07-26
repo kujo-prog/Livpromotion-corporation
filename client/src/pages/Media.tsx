@@ -7,7 +7,8 @@
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import SectionHeading from "@/components/SectionHeading";
-import { ExternalLink, Download, Mail, Youtube, FileText, Mic, BookOpen, Twitter, Instagram, ChevronRight, Play, Newspaper, Radio, Globe, ArrowRight } from "lucide-react";
+import { useState } from "react";
+import { ExternalLink, Download, Mail, Youtube, FileText, Mic, BookOpen, Twitter, Instagram, ChevronRight, Newspaper, Radio, Globe, ArrowRight, ChevronDown } from "lucide-react";
 import { Link } from "wouter";
 
 // ② 取材テーマ一覧（メディアがそのまま企画タイトルに使えるネタ）
@@ -62,12 +63,12 @@ const expertContents = [
     label: "コラムを読む",
   },
   {
-    type: "Voicy",
+    type: "StandFM",
     icon: Mic,
     color: "#6C5CE7",
     title: "毎朝5分の営業ラジオ「今日から使える営業ネタ」",
-    desc: "現場で実践できる営業のヒントを毎朝5分で配信。累計再生数〇〇万回突破",
-    url: "https://voicy.jp/channel/livpromotion",
+    desc: "現場で実践できる営業のヒントを毎朝5分で配信。",
+    url: "https://stand.fm/channels/livpromotion",
     label: "ラジオを聴く",
   },
   {
@@ -100,6 +101,7 @@ const pressReleases = [
 ];
 
 export default function Media() {
+  const [profileExpanded, setProfileExpanded] = useState(false);
   return (
     <div className="min-h-screen bg-white font-['Noto_Sans_JP',sans-serif]">
       <Header />
@@ -262,35 +264,55 @@ export default function Media() {
             <div className="lg:col-span-3">
               <div className="mb-2">
                 <p className="text-[11px] font-bold tracking-[0.15em] text-[#C8102E] mb-1">REPRESENTATIVE</p>
-                <h3 className="text-[28px] font-black text-[#1A1A1A] mb-1">代表取締役 ○○ ○○</h3>
-                <p className="text-[13px] text-[#888]">Liv Promotion Co., Ltd. — CEO & Founder</p>
+                <h3 className="text-[28px] font-black text-[#1A1A1A] mb-1">代表取締役　横山 貴行</h3>
+                <p className="text-[13px] text-[#888]">YOKOYAMA TAKAYUKI — CEO & Founder</p>
               </div>
               <div className="mt-6 space-y-5 text-[14px] text-[#444] leading-[2]">
                 <p>
-                  広島県出身。○○大学○○学部卒業後、大手営業会社に入社。
-                  入社1年目から全国トップ10に入る営業成績を記録し、
+                  広島県出身。大学卒業後、携帯キャリアの代理店営業に従事。
+                  入社1年目から全国トップクラスの営業成績を記録し、
                   20代で営業マネージャーに昇格。チームの売上を前年比3倍に伸ばす。
                 </p>
                 <p>
                   その後、「中小企業こそ営業力が必要だ」という信念のもと独立。
                   展示会営業・Web集客・採用ブランディングの3領域で、
-                  広島を中心に全国の中小企業を支援するリブプロモーション株式会社を設立。
+                  広島を中心に全国の中小企業を支援するリブプロモーション株式会社を2020年に設立。
                 </p>
                 <p>
+                  認定ニューロマーケティング・コンサルタントとして、
+                  脳科学と心理学に基づく「ニューロセールス」を体系化。
                   「学歴・コネ・スキルがなくても、正しい仕組みがあれば誰でも売れる」という
-                  独自の理論を提唱し、これまでに○○社以上の営業支援・人材育成に携わる。
+                  理論を実証し続けている。
                 </p>
+                {profileExpanded && (
+                  <div className="space-y-5">
+                    <p>
+                      プライバシーマーク（Pマーク）取得、協会けんぽ「ひろしま健康経営」健康づくり優良事業所認定、
+                      DX推進戦略策定など、経営基盤の整備にも積極的に取り組む。
+                    </p>
+                    <p>
+                      「全員が主役になれる会社」を目指し、副業・起業バックアップ制度を導入。
+                      社員が自分の足で立って歩いていける人材育成を経営の核に据えている。
+                    </p>
+                  </div>
+                )}
+                <button
+                  onClick={() => setProfileExpanded(!profileExpanded)}
+                  className="flex items-center gap-1 text-[12px] font-bold text-[#C8102E] hover:underline transition-all"
+                >
+                  {profileExpanded ? "閉じる" : "続きを読む"}
+                  <ChevronDown size={14} className={`transition-transform ${profileExpanded ? "rotate-180" : ""}`} />
+                </button>
               </div>
               {/* 経歴タイムライン */}
               <div className="mt-8 space-y-0 border-l-2 border-[#E0E0E0] pl-6">
                 {[
-                  { year: "20XX年", event: "広島県○○市生まれ" },
-                  { year: "20XX年", event: "○○大学○○学部卒業" },
-                  { year: "20XX年", event: "大手営業会社入社。入社1年目から全国トップ10を記録" },
-                  { year: "20XX年", event: "営業マネージャーに昇格。チーム売上を前年比3倍に" },
-                  { year: "20XX年", event: "独立・リブプロモーション株式会社設立" },
-                  { year: "20XX年", event: "プライバシーマーク（Pマーク）取得" },
-                  { year: "20XX年", event: "健康経営優良法人認定" },
+                  { year: "2020年", event: "リブプロモーション株式会社設立（代表取締役就任）" },
+                  { year: "2021年", event: "展示会営業支援サービスを本格展開" },
+                  { year: "2022年", event: "認定ニューロマーケティング・コンサルタント取得" },
+                  { year: "2023年", event: "プライバシーマーク（Pマーク）取得" },
+                  { year: "2024年", event: "協会けんぽ「ひろしま健康経営」健康づくり優良事業所認定" },
+                  { year: "2025年", event: "DX推進戦略策定・デジタルガバナンス・コード準拠宣言" },
                 ].map((item) => (
                   <div key={item.year + item.event} className="relative pb-5">
                     <span className="absolute -left-[31px] top-1 w-3 h-3 bg-[#C8102E] rounded-full border-2 border-white" />

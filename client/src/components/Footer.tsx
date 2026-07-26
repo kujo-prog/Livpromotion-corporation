@@ -10,7 +10,7 @@ const snsLinks = [
   { icon: Youtube, href: "https://www.youtube.com/@livpromotion", label: "YouTube" },
   { icon: Instagram, href: "https://www.instagram.com/livpromotion", label: "Instagram" },
   { icon: BookOpen, href: "https://note.com/livpromotion", label: "note" },
-  { icon: Mic, href: "https://voicy.jp/channel/livpromotion", label: "Voicy" },
+  { icon: Mic, href: "https://stand.fm/channels/livpromotion", label: "StandFM" },
 ];
 
 export default function Footer() {
@@ -49,7 +49,7 @@ export default function Footer() {
           <div>
             <h4 className="text-[11px] font-bold tracking-[0.15em] text-[#C8102E] mb-4">SERVICE</h4>
             <ul className="space-y-2">
-              {["セールスプロモーション事業", "ホームページ制作・運用代行", "VMD指導・人材育成代行"].map((s) => (
+              {["売れるセールスプロモーション", "売れるホームページ制作・運用", "売れる人材育成"].map((s) => (
                 <li key={s}>
                   <Link href="/services" className="text-[13px] text-[#ccc] hover:text-white transition-colors">
                     {s}
@@ -65,7 +65,7 @@ export default function Footer() {
             <ul className="space-y-2">
               {[
                 { label: "企業情報", href: "/company" },
-                { label: "社会貢献活動", href: "/csr" },
+                { label: "社会活動", href: "/csr" },
                 { label: "ガバナンス", href: "/governance" },
                 { label: "採用情報", href: "/recruit" },
                 { label: "メディア・取材", href: "/media" },
@@ -103,7 +103,7 @@ export default function Footer() {
             〒730-0051 広島県広島市中区大手町一丁目7番21号 THE CUBE OTEMACHI 302号室
           </p>
           <p className="text-[12px] text-[#888]">
-            © {new Date().getFullYear()} Liv Promotion Co., Ltd. All Rights Reserved.
+            © 2018 Liv Promotion Co., Ltd. All Rights Reserved.
           </p>
         </div>
       </div>

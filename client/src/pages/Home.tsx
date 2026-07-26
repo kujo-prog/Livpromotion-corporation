@@ -102,10 +102,10 @@ export default function Home() {
           <div className="max-w-[1280px] mx-auto px-6 lg:px-10">
             <div className="grid grid-cols-2 md:grid-cols-4 divide-x divide-[#555]">
               {[
-                { label: "クライアントの方", sub: "サービス・料金を見る", href: "/services" },
-                { label: "メディアの方", sub: "企業情報・実績を見る", href: "/company" },
-                { label: "求職者の方", sub: "採用情報を見る", href: "/recruit" },
-                { label: "営業先の方", sub: "ガバナンスを確認する", href: "/governance" },
+              { label: "知りたい", sub: "サービス・料金を見る", href: "/services" },
+              { label: "取材したい", sub: "企業情報・実績を見る", href: "/media" },
+              { label: "一緒に働きたい", sub: "採用情報を見る", href: "/recruit" },
+              { label: "規律を見たい", sub: "ガバナンスを確認する", href: "/governance" },
               ].map((item) => (
                 <Link key={item.href} href={item.href}>
                   <div className="group px-6 py-6 hover:bg-[#C8102E] transition-colors duration-200 cursor-pointer">
@@ -127,26 +127,29 @@ export default function Home() {
               <SectionHeading en="SERVICE" ja="3つのサービスで、売上と集客を支援" />
             </FadeIn>
             <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-0 border border-[#E0E0E0]">
-              {[
-                {
-                  num: "01",
-                  title: "セールスプロモーション",
-                  sub: "Sales Promotion",
-                  desc: "携帯キャリアショップ向けのイベント企画・運営。販売員育成から当日運営まで一括対応。",
+             {[
+               {
+                 num: "01",
+                  title: "売れるセールスプロモーション",
+                  titleNode: (<><span className="text-[#C8102E] text-[22px] font-black">売れる</span>セールスプロモーション</>),
+                 sub: "Sales Promotion",
+                 desc: "携帯キャリアショップ向けのイベント企画・運営。販売員育成から当日運営まで一括対応。",
                   image: "/manus-storage/service_sales_580a1afe.jpg",
                 },
-                {
-                  num: "02",
-                  title: "ホームページ制作・運用",
-                  sub: "Web Production",
-                  desc: "初期制作費0円・月額1万円〜の集客ホームページ。SEO対策・更新・分析まで代行。",
+               {
+                 num: "02",
+                  title: "売れるホームページ制作・運用",
+                  titleNode: (<><span className="text-[#C8102E] text-[22px] font-black">売れる</span>ホームページ制作・運用</>),
+                 sub: "Web Production",
+                 desc: "初期制作費0円・月額1万円〜の集客ホームページ。SEO対策・更新・分析まで代行。",
                   image: "/manus-storage/service_web_fe02ed0a.jpg",
                 },
-                {
-                  num: "03",
-                  title: "VMD指導・人材育成",
-                  sub: "VMD & HR",
-                  desc: "売場の魅力を最大化するVMD指導と、即戦力人材の採用・育成代行サービス。",
+               {
+                 num: "03",
+                  title: "売れる人材育成",
+                  titleNode: (<><span className="text-[#C8102E] text-[22px] font-black">売れる</span>人材育成</>),
+                 sub: "HR Development",
+                  desc: "ニューロマーケティング認定コンサルタントが、脳科学に基づく再現性の高い営業スキルを体系的に伝承します。",
                   image: "/manus-storage/recruit_team_c3cb5669.jpg",
                 },
               ].map((s, i) => (
@@ -154,14 +157,14 @@ export default function Home() {
                   <div className="overflow-hidden">
                     <img
                       src={s.image}
-                      alt={s.title}
+                   alt={s.title}
                       className="w-full h-[200px] object-cover group-hover:scale-105 transition-transform duration-500"
                     />
                   </div>
                   <div className="p-8">
                     <span className="text-[40px] font-black text-[#E0E0E0] leading-none">{s.num}</span>
                     <p className="text-[10px] font-bold tracking-[0.15em] text-[#C8102E] mt-2">{s.sub}</p>
-                    <h3 className="text-[17px] font-bold text-[#3D3D3D] mt-1 mb-3">{s.title}</h3>
+                    <h3 className="text-[17px] font-bold text-[#3D3D3D] mt-1 mb-3">{s.titleNode}</h3>
                     <p className="text-[13px] text-[#666] leading-relaxed">{s.desc}</p>
                     <Link href="/services">
                       <span className="inline-flex items-center gap-1 mt-5 text-[12px] font-bold text-[#C8102E] hover:gap-2 transition-all">
@@ -179,13 +182,13 @@ export default function Home() {
         <section className="bg-[#F7F7F7] py-16">
           <div className="max-w-[1280px] mx-auto px-6 lg:px-10">
             <FadeIn>
-              <SectionHeading en="TRUST & CREDENTIALS" ja="信頼と実績の証明" align="center" />
+              <SectionHeading en="TRUST & CREDENTIALS" ja="信頼に関わる取組" align="center" />
             </FadeIn>
             <div className="mt-10 grid grid-cols-2 md:grid-cols-4 gap-6">
               {[
                 { icon: <Shield size={28} className="text-[#C8102E]" />, title: "プライバシーマーク", sub: "Pマーク取得企業" },
-                { icon: <Heart size={28} className="text-[#C8102E]" />, title: "健康経営優良法人", sub: "経済産業省認定" },
-                { icon: <Award size={28} className="text-[#C8102E]" />, title: "社会貢献活動", sub: "施設への書籍寄贈" },
+                { icon: <Heart size={28} className="text-[#C8102E]" />, title: "ひろしま健康経営", sub: "健康づくり優良事業所" },
+                { icon: <Award size={28} className="text-[#C8102E]" />, title: "みらい創出活動", sub: "施設への書籍寄贈" },
                 { icon: <CheckCircle2 size={28} className="text-[#C8102E]" />, title: "DX推進戦略", sub: "デジタル化推進企業" },
               ].map((badge, i) => (
                 <FadeIn key={badge.title} delay={i * 80}>
@@ -217,7 +220,7 @@ export default function Home() {
               {[
                 { cat: "セールスプロモーション", result: "来店数150%増", client: "携帯キャリアショップ A社" },
                 { cat: "ホームページ制作", result: "問い合わせ数9倍", client: "地域サービス業 B社" },
-                { cat: "VMD指導・人材育成", result: "売上前年比120%", client: "小売チェーン C社" },
+                { cat: "人材育成", result: "売上前年比120%", client: "小売チェーン C社" },
               ].map((c, i) => (
                 <FadeIn key={c.client} delay={i * 100}>
                   <div className="border border-[#E0E0E0] hover:shadow-lg transition-shadow duration-300">
@@ -245,7 +248,7 @@ export default function Home() {
             <FadeIn>
               <SectionHeading en="RECRUIT" ja="一緒に働く仲間を募集しています" light />
               <p className="mt-4 text-[14px] text-white/75 max-w-[500px] leading-relaxed mb-8">
-                副業・起業バックアップ制度あり。健康経営優良法人認定。自分の足で立って歩く力を、リブプロモーションで身につけませんか。
+                副業・起業バックアップ制度あり。自分の足で立って歩く力を、リブプロモーションで身につけませんか。
               </p>
               <Link href="/recruit">
                 <button className="flex items-center gap-2 border border-white text-white text-[14px] font-bold px-8 py-4 hover:bg-white hover:text-[#3D3D3D] transition-all duration-200">
@@ -260,7 +263,7 @@ export default function Home() {
         <section className="py-20 bg-[#F7F7F7]">
           <div className="max-w-[1280px] mx-auto px-6 lg:px-10">
             <FadeIn>
-              <SectionHeading en="SOCIAL CONTRIBUTION" ja="社会貢献活動" />
+              <SectionHeading en="SOCIAL CONTRIBUTION" ja="みらい創出活動" />
             </FadeIn>
             <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-8">
               <FadeIn delay={100}>
@@ -278,8 +281,8 @@ export default function Home() {
                   <div className="w-1 bg-[#3D3D3D] shrink-0" />
                   <div>
                     <p className="text-[11px] font-bold tracking-[0.15em] text-[#3D3D3D] mb-2">HEALTH MANAGEMENT</p>
-                    <h4 className="text-[17px] font-bold text-[#3D3D3D] mb-3">健康経営への取り組み</h4>
-                    <p className="text-[13px] text-[#666] leading-relaxed">経済産業省認定「健康経営優良法人」。従業員の心身の健康を守り、活き活きと働ける職場環境を実現しています。</p>
+                    <h4 className="text-[17px] font-bold text-[#3D3D3D] mb-3">ひろしま健康経営への取り組み</h4>
+                    <p className="text-[13px] text-[#666] leading-relaxed">協会けんぽ「ひろしま健康経営」健康づくり優良事業所として認定。従業員の心身の健康を守り、活き活きと働ける職場環境を実現しています。</p>
                   </div>
                 </div>
               </FadeIn>
@@ -288,7 +291,7 @@ export default function Home() {
               <div className="mt-4 text-right">
                 <Link href="/csr">
                   <span className="inline-flex items-center gap-1 text-[12px] font-bold text-[#C8102E] hover:gap-2 transition-all">
-                    社会貢献活動の詳細 <ArrowRight size={12} />
+                    みらい創出活動の詳細 <ArrowRight size={12} />
                   </span>
                 </Link>
               </div>

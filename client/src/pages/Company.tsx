@@ -14,7 +14,7 @@ const companyInfo = [
   { label: "顧問税理士", value: "瀧熊公認会計士事務所" },
   { label: "顧問", value: "遠藤 貴則" },
   { label: "所在地", value: "〒730-0051 広島県広島市中区大手町一丁目7番21号\nTHE CUBE OTEMACHI 302号室" },
-  { label: "事業内容", value: "セールスプロモーション事業 / ホームページ制作・運用代行 / VMD指導・人材育成代行" },
+  { label: "事業内容", value: "売れるセールスプロモーション / 売れるホームページ制作・運用 / 売れる人材育成" },
 ];
 
 const values = [
@@ -69,10 +69,10 @@ export default function Company() {
               <div className="p-10">
                 <p className="text-[11px] font-bold tracking-[0.25em] text-[#C8102E] mb-4">VALUES｜行動指針</p>
                 <ul className="space-y-3">
-                  {values.map((v) => (
-                    <li key={v.num} className="flex items-start gap-3">
-                      <span className="text-[10px] font-bold text-[#C8102E] font-mono mt-1">{v.num}</span>
-                      <span className="text-[13px] text-[#ccc] font-medium">{v.title}</span>
+                 {values.map((v) => (
+                   <li key={v.num} className="flex items-start gap-3">
+                      <span className="text-[16px] font-black text-[#C8102E] font-mono leading-none">{v.num}</span>
+                     <span className="text-[13px] text-[#ccc] font-medium">{v.title}</span>
                     </li>
                   ))}
                 </ul>

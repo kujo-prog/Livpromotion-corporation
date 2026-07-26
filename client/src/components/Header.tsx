@@ -12,7 +12,7 @@ const navItems = [
   { label: "導入事例", labelEn: "CASES", href: "/cases" },
   { label: "採用情報", labelEn: "RECRUIT", href: "/recruit" },
   { label: "企業情報", labelEn: "COMPANY", href: "/company" },
-  { label: "社会貢献", labelEn: "CSR", href: "/csr" },
+  { label: "社会活動", labelEn: "CSR", href: "/csr" },
   { label: "よくある質問", labelEn: "FAQ", href: "/faq" },
   { label: "メディア", labelEn: "MEDIA", href: "/media" },
 ];
