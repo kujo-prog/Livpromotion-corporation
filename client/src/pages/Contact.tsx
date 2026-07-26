@@ -1,16 +1,89 @@
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import SectionHeading from "@/components/SectionHeading";
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import { ArrowRight } from "lucide-react";
 
-export default function Contact() {
-  const [form, setForm] = useState({ name: "", company: "", email: "", tel: "", type: "", message: "" });
-  const [submitted, setSubmitted] = useState(false);
+const RECAPTCHA_SITE_KEY = "6Ldh-GUtAAAAAIcnGtrM0qeABg3E3ZHIVaDzagVj";
 
-  const handleSubmit = (e: React.FormEvent) => {
+// reCAPTCHA v3 token取得
+function executeRecaptcha(action: string): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const w = window as unknown as { grecaptcha?: { ready: (cb: () => void) => void; execute: (key: string, opts: { action: string }) => Promise<string> } };
+    if (!w.grecaptcha) { reject(new Error("reCAPTCHA not loaded")); return; }
+    w.grecaptcha.ready(() => {
+      w.grecaptcha!.execute(RECAPTCHA_SITE_KEY, { action }).then(resolve).catch(reject);
+    });
+  });
+}
+
+const privacyItems = [
+  { num: "1", title: "事業者の氏名または名称", body: "リブプロモーション株式会社" },
+  { num: "2", title: "個人情報保護管理者（若しくはその代理人）の氏名又は職名、所属及び連絡先", body: "個人情報保護管理者：笹田\n連絡先：当社のHPに掲載している問合せフォームよりご連絡くださいませ" },
+  { num: "3", title: "個人情報の利用目的", body: "お預かりした個人情報は、当社の各事業に関するお問合せへの対応に利用します。" },
+  { num: "4", title: "個人情報の第三者提供について", body: "ご本人の同意がある場合または法令に基づく場合を除き、今回ご入力いただく個人情報は第三者に提供しません。" },
+  { num: "5", title: "個人情報の取扱いの委託について", body: "個人情報の取扱いを外部に委託する場合は、当社が規定する個人情報管理基準を満たす企業を選定して委託を行い、適切な取扱いが行われるよう監督します。" },
+  { num: "6", title: "取得した個人情報の開示等及びお問合せ窓口", body: "本人からの求めにより、当社が本件により取得した個人情報の利用目的の通知・開示・内容の訂正・追加または削除・利用の停止・消去（「開示等」といいます。）に応じます。\n開示等に応じる窓口は、当該の「問い合わせフォーム」になります。" },
+  { num: "7", title: "個人情報を与えることの任意性及び当該情報を与えなかった場合に生じる結果", body: "個人情報を取得する項目は、全てご本人によってご提供いただくものです。ただし、必要な項目をいただけない場合、利用目的に記載の諸手続又は処理に支障が生じる可能性があります。" },
+  { num: "8", title: "本人が容易に知覚できない方法による個人情報の取得", body: "本フォームでは、セッション管理のためCookieを使用しています。" },
+];
+
+export default function Contact() {
+  const [form, setForm] = useState({
+    name: "", company: "", email: "", tel: "", type: "", message: "",
+    // ハニーポット（隠しフィールド）
+    website: "",
+  });
+  const [agreed, setAgreed] = useState(false);
+  const [submitted, setSubmitted] = useState(false);
+  const [spamError, setSpamError] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const formLoadTime = useRef<number>(Date.now());
+
+  useEffect(() => {
+    formLoadTime.current = Date.now();
+  }, []);
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setSubmitted(true);
+    setSpamError("");
+
+    // ❶ ハニーポットチェック
+    if (form.website !== "") {
+      setSpamError("送信できませんでした。");
+      return;
+    }
+
+    // ❷ 時間チェック（3秒未満は弾く）
+    const elapsed = Date.now() - formLoadTime.current;
+    if (elapsed < 3000) {
+      setSpamError("送信が早すぎます。少し時間をおいて再度お試しください。");
+      return;
+    }
+
+    // ❸ 同意チェック
+    if (!agreed) {
+      setSpamError("個人情報の取扱いへの同意が必要です。");
+      return;
+    }
+
+    // ❹ reCAPTCHA v3
+    setIsSubmitting(true);
+    try {
+      const token = await executeRecaptcha("contact_submit");
+      if (!token) {
+        setSpamError("reCAPTCHAの検証に失敗しました。ページを再読み込みしてお試しください。");
+        setIsSubmitting(false);
+        return;
+      }
+      // ここで実際の送信処理（formspree等）を行う
+      // 現在はフロントエンドのみのデモ送信
+      setSubmitted(true);
+    } catch {
+      setSpamError("送信中にエラーが発生しました。しばらくしてから再度お試しください。");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -34,11 +107,7 @@ export default function Contact() {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-3 bg-[#06C755] hover:bg-[#05a848] active:scale-[0.97] transition-all duration-200 px-6 py-3"
               >
-                <img
-                  src="/manus-storage/line_icon_3d8f621e.png"
-                  alt="LINE"
-                  className="w-6 h-6 object-contain"
-                />
+                <img src="/manus-storage/line_icon_3d8f621e.png" alt="LINE" className="w-6 h-6 object-contain" />
                 <span className="text-white text-[14px] font-bold tracking-[0.05em]">LINEで相談する</span>
               </a>
             </div>
@@ -124,6 +193,19 @@ export default function Contact() {
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-6">
+                  {/* ハニーポット（CSSで非表示・ボット対策） */}
+                  <div style={{ position: "absolute", left: "-9999px", top: "-9999px" }} aria-hidden="true">
+                    <label htmlFor="hp_website">ウェブサイト（入力しないでください）</label>
+                    <input
+                      id="hp_website"
+                      type="text"
+                      tabIndex={-1}
+                      autoComplete="off"
+                      value={form.website}
+                      onChange={(e) => setForm({ ...form, website: e.target.value })}
+                    />
+                  </div>
+
                   {[
                     { label: "お名前", key: "name", type: "text", required: true },
                     { label: "会社名・屋号", key: "company", type: "text", required: false },
@@ -144,6 +226,7 @@ export default function Contact() {
                       />
                     </div>
                   ))}
+
                   <div>
                     <label className="block text-[13px] font-bold text-[#3D3D3D] mb-2">
                       お問い合わせ種別 <span className="text-[#C8102E]">*</span>
@@ -164,6 +247,7 @@ export default function Contact() {
                       <option value="other">その他</option>
                     </select>
                   </div>
+
                   <div>
                     <label className="block text-[13px] font-bold text-[#3D3D3D] mb-2">
                       お問い合わせ内容 <span className="text-[#C8102E]">*</span>
@@ -176,11 +260,54 @@ export default function Contact() {
                       className="w-full border border-[#E0E0E0] px-4 py-3 text-[14px] text-[#3D3D3D] focus:outline-none focus:border-[#C8102E] transition-colors resize-none"
                     />
                   </div>
+
+                  {/* 個人情報の取扱いについて */}
+                  <div className="border border-[#E0E0E0] bg-[#FAFAFA]">
+                    <div className="px-5 py-4 border-b border-[#E0E0E0] bg-white">
+                      <p className="text-[13px] font-bold text-[#3D3D3D]">お問い合わせにおける個人情報の取扱いについて</p>
+                    </div>
+                    <div className="px-5 py-4 max-h-64 overflow-y-auto space-y-4">
+                      {privacyItems.map((item) => (
+                        <div key={item.num}>
+                          <p className="text-[12px] font-bold text-[#3D3D3D] mb-1">（{item.num}）{item.title}</p>
+                          <p className="text-[12px] text-[#555] leading-relaxed whitespace-pre-line">{item.body}</p>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* 同意チェックボックス */}
+                  <div className="flex items-start gap-3">
+                    <input
+                      id="agree"
+                      type="checkbox"
+                      checked={agreed}
+                      onChange={(e) => setAgreed(e.target.checked)}
+                      className="mt-1 w-4 h-4 accent-[#C8102E] cursor-pointer shrink-0"
+                      required
+                    />
+                    <label htmlFor="agree" className="text-[13px] text-[#3D3D3D] leading-relaxed cursor-pointer">
+                      上記の「個人情報の取扱いについて」を読み、内容に同意の上で送信します。<span className="text-[#C8102E] ml-1">*</span>
+                    </label>
+                  </div>
+
+                  {/* reCAPTCHA バッジ説明 */}
+                  <p className="text-[11px] text-[#999] leading-relaxed">
+                    このサイトはreCAPTCHAによって保護されており、Googleの
+                    <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" className="underline hover:text-[#C8102E]">プライバシーポリシー</a>と
+                    <a href="https://policies.google.com/terms" target="_blank" rel="noopener noreferrer" className="underline hover:text-[#C8102E]">利用規約</a>が適用されます。
+                  </p>
+
+                  {spamError && (
+                    <p className="text-[13px] text-[#C8102E] bg-[#FFF0F0] border border-[#C8102E]/30 px-4 py-3">{spamError}</p>
+                  )}
+
                   <button
                     type="submit"
-                    className="flex items-center justify-center gap-2 w-full bg-[#C8102E] text-white text-[14px] font-bold py-4 tracking-[0.08em] hover:bg-[#A00D24] active:scale-[0.99] transition-all duration-200"
+                    disabled={!agreed || isSubmitting}
+                    className="flex items-center justify-center gap-2 w-full bg-[#C8102E] text-white text-[14px] font-bold py-4 tracking-[0.08em] hover:bg-[#A00D24] active:scale-[0.99] transition-all duration-200 disabled:opacity-40 disabled:cursor-not-allowed disabled:active:scale-100"
                   >
-                    送信する <ArrowRight size={16} />
+                    {isSubmitting ? "送信中..." : <><span>送信する</span><ArrowRight size={16} /></>}
                   </button>
                 </form>
               )}
