@@ -26,8 +26,9 @@ function ScrollToTop() {
 
 function Router() {
   return (
-    <Switch>
+    <>
       <ScrollToTop />
+      <Switch>
       <Route path={"/"} component={Home} />
       <Route path={"/services"} component={Services} />
       <Route path={"/recruit"} component={Recruit} />
@@ -40,7 +41,8 @@ function Router() {
       <Route path={"/media"} component={Media} />
       <Route path={"/404"} component={NotFound} />
       <Route component={NotFound} />
-    </Switch>
+      </Switch>
+    </>
   );
 }
 
