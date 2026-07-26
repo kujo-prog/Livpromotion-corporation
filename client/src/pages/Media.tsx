@@ -232,14 +232,13 @@ export default function Media() {
           <div className="mt-10 grid grid-cols-1 lg:grid-cols-5 gap-12 items-start">
             {/* 写真プレースホルダー */}
             <div className="lg:col-span-2">
-              <div className="aspect-[3/4] bg-[#F0F0F0] border border-[#E0E0E0] flex items-center justify-center max-w-[300px]">
-                <div className="text-center">
-                  <div className="w-16 h-16 bg-[#E0E0E0] rounded-full mx-auto mb-3 flex items-center justify-center">
-                    <span className="text-[#999] text-2xl font-bold">代</span>
-                  </div>
-                  <p className="text-[12px] text-[#999]">代表プロフィール写真</p>
-                  <p className="text-[11px] text-[#bbb] mt-1">（実際の写真に差し替え）</p>
-                </div>
+              <div className="overflow-hidden max-w-[300px] shadow-md">
+                <img
+                  src="/manus-storage/ceo_profile_6b894d92.webp"
+                  alt="代表取締役 プロフィール写真"
+                  className="w-full object-cover object-top"
+                  style={{ aspectRatio: "3/4" }}
+                />
               </div>
               {/* プレスキット */}
               <div className="mt-6 space-y-3">
