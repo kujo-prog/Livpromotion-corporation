@@ -138,6 +138,11 @@ export default function Recruit() {
                 <div>
                   <p className="text-[12px] text-[#999]">代表取締役</p>
                   <p className="text-[16px] font-bold text-[#3D3D3D]">リブプロモーション株式会社</p>
+                  <img
+                    src="/manus-storage/signature_64ebbf93.png"
+                    alt="横山貴行 署名"
+                    className="mt-2 h-10 w-auto opacity-80"
+                  />
                 </div>
               </div>
             </div>
