@@ -84,7 +84,7 @@ export default function Home() {
         {/* ===== HERO ===== */}
         <section
           className="relative min-h-screen flex items-center bg-cover bg-center"
-          style={{ backgroundImage: "url('/manus-storage/hero_bg_bf110936.jpg')" }}
+          style={{ backgroundImage: "url('/manus-storage/hero_bg_new_c43e5115.jpg')" }}
         >
           <div className="absolute inset-0 bg-gradient-to-r from-[#1a1a1a]/85 via-[#1a1a1a]/60 to-transparent" />
           <div className="relative max-w-[1280px] mx-auto px-6 lg:px-10 w-full pt-[72px]">
