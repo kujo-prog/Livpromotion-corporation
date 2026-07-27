@@ -3,7 +3,7 @@ import Footer from "@/components/Footer";
 import { useState, useEffect } from "react";
 import { fetchNewsByCategory, type NewsItem } from "@/lib/microcms";
 import { Link } from "wouter";
-import { ArrowRight, Calendar } from "lucide-react";
+import { ArrowRight, Calendar, ExternalLink } from "lucide-react";
 
 const CSR_HERO_IMAGE = "/manus-storage/csr-classroom_2bb5ab11.jpg";
 const CSR_FUTABA_IMAGE = "/manus-storage/csr-futaba_950f6e4f.jpg";
@@ -96,13 +96,37 @@ export default function Csr() {
                   <p className="text-[13px] text-[#666] leading-relaxed mb-4">
                     皆さんからいただいたご支援のおかげで、子供たちから後日たくさんの感謝の手作りの手紙が届きました。子どもたちの笑顔が私たちの活動の原動力です。
                   </p>
-                  <div className="bg-[#F7F7F7] px-4 py-3 border-l-2 border-[#3D3D3D]">
-                    <p className="text-[11px] text-[#999] mb-0.5">認定</p>
-                    <p className="text-[13px] text-[#3D3D3D] font-medium">ひろしま健康経営 健康づくり優良事業所（令和7年度）</p>
-                  </div>
                 </div>
               </div>
 
+            </div>
+          </div>
+        </div>
+
+        {/* ===== プレスリリースバナー ===== */}
+        <div className="border-y border-[#E0E0E0] bg-white">
+          <div className="max-w-[1280px] mx-auto px-6 lg:px-10 py-8">
+            <div className="flex flex-col md:flex-row items-start md:items-center gap-4 md:gap-8">
+              <div className="shrink-0">
+                <span className="inline-block bg-[#1A1A1A] text-white text-[10px] font-bold px-3 py-1 tracking-[0.15em] uppercase">
+                  Press Release
+                </span>
+              </div>
+              <div className="flex-1">
+                <p className="text-[11px] text-[#999] mb-1">2025年2月8日 — Value Press</p>
+                <p className="text-[14px] font-bold text-[#1A1A1A] leading-snug">
+                  広島の児童養護施設の子どもたちに"自分だけの本"を<br className="hidden md:block" />
+                  <span className="font-normal text-[12px] text-[#666]">～600人の子どもたちの夢を広げる読書支援プロジェクト始動～</span>
+                </p>
+              </div>
+              <a
+                href="https://www.value-press.com/pressrelease/351210"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="shrink-0 flex items-center gap-1.5 text-[12px] font-bold text-[#C8102E] hover:underline"
+              >
+                プレスリリースを読む <ExternalLink size={12} />
+              </a>
             </div>
           </div>
         </div>
