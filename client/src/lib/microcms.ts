@@ -99,6 +99,15 @@ export function fetchNews(limit = 10) {
   return fetchMicroCMS<MicroCMSListResponse<NewsItem>>("news", { limit });
 }
 
+/** お知らせをカテゴリで絞り込んで取得 */
+export function fetchNewsByCategory(category: string, limit = 20) {
+  return fetchMicroCMS<MicroCMSListResponse<NewsItem>>("news", {
+    limit,
+    filters: `category[equals]${category}`,
+    orders: "-publishedAt",
+  });
+}
+
 /** メディア掲載実績一覧取得 */
 export function fetchMediaAppearances(limit = 20) {
   return fetchMicroCMS<MicroCMSListResponse<MediaAppearanceItem>>("media-appearances", {
