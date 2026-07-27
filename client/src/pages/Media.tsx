@@ -234,15 +234,24 @@ export default function Media() {
           <div className="mt-10 grid grid-cols-1 lg:grid-cols-3 gap-8">
             {cmsTopics.length > 0 ? (
               cmsTopics.map((topic) => (
-                <div key={topic.id} className="flex items-start gap-3 bg-white border border-[#E0E0E0] p-4 hover:border-[#C8102E] transition-colors">
-                  <ChevronRight size={14} className="text-[#C8102E] mt-0.5 shrink-0" />
-                  <div>
-                    <p className="text-[13px] font-bold text-[#333] leading-relaxed">{topic.title}</p>
-                    {topic.description && (
-                      <p className="text-[12px] text-[#666] mt-1 leading-relaxed">{topic.description}</p>
-                    )}
+                <Link key={topic.id} href={`/interview-topics/${topic.id}`}>
+                  <div className="flex items-start gap-3 bg-white border border-[#E0E0E0] p-4 hover:border-[#C8102E] transition-colors cursor-pointer group h-full">
+                    <ChevronRight size={14} className="text-[#C8102E] mt-0.5 shrink-0" />
+                    <div className="flex-1 min-w-0">
+                      <p className="text-[13px] font-bold text-[#333] leading-relaxed group-hover:text-[#C8102E] transition-colors">{topic.title}</p>
+                      {topic.description && (
+                        <p className="text-[12px] text-[#666] mt-1 leading-relaxed">
+                          {topic.description.length > 60
+                            ? topic.description.slice(0, 60) + "…"
+                            : topic.description}
+                        </p>
+                      )}
+                      <span className="inline-flex items-center gap-1 text-[11px] text-[#C8102E] font-bold mt-2">
+                        続きを読む <ArrowRight size={11} />
+                      </span>
+                    </div>
                   </div>
-                </div>
+                </Link>
               ))
             ) : (
               mediaTopics.map((cat) => (

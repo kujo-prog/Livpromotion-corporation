@@ -19,6 +19,7 @@ import SecurityPolicy from "./pages/SecurityPolicy";
 import DxStrategy from "./pages/DxStrategy";
 import News from "./pages/News";
 import NewsDetail from "./pages/NewsDetail";
+import InterviewTopicDetail from "./pages/InterviewTopicDetail";
 import { useEffect } from "react";
 
 function ScrollToTop() {
@@ -49,6 +50,7 @@ function Router() {
       <Route path={"/dx-strategy"} component={DxStrategy} />
       <Route path={"/news"} component={News} />
       <Route path={"/news/:id"} component={NewsDetail} />
+      <Route path={"/interview-topics/:id"} component={InterviewTopicDetail} />
       <Route path={"/404"} component={NotFound} />
       <Route component={NotFound} />
       </Switch>

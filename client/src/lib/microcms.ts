@@ -121,6 +121,11 @@ export function fetchInterviewTopics(limit = 20) {
   return fetchMicroCMS<MicroCMSListResponse<InterviewTopicItem>>("interview-topics", { limit });
 }
 
+/** 取材テーマ単件取得 */
+export function fetchInterviewTopicById(id: string) {
+  return fetchMicroCMS<InterviewTopicItem>(`interview-topics/${id}`);
+}
+
 /** 専門コンテンツ一覧取得 */
 export function fetchExpertContents(limit = 10) {
   return fetchMicroCMS<MicroCMSListResponse<ExpertContentItem>>("expert-contents", { limit });
