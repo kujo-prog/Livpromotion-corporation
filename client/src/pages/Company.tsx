@@ -62,37 +62,48 @@ export default function Company() {
         </div>
 
         {/* MVV Section */}
-        <div className="bg-[#1A1A1A] py-20">
+        <div className="bg-white py-20 border-b border-[#E8E8E8]">
           <div className="max-w-[1280px] mx-auto px-6 lg:px-10">
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-0 border border-[#333]">
+            {/* Section label */}
+            <div className="flex items-center gap-3 mb-12">
+              <span className="w-8 h-0.5 bg-[#C8102E]" />
+              <span className="text-[11px] font-bold tracking-[0.3em] text-[#C8102E]">MISSION / VISION / VALUES</span>
+            </div>
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
               {/* Mission */}
-              <div className="p-10 border-b lg:border-b-0 lg:border-r border-[#333]">
-                <p className="text-[11px] font-bold tracking-[0.25em] text-[#C8102E] mb-4">MISSION｜使命</p>
-                <h3 className="text-[20px] font-bold text-white leading-tight mb-4">
+              <div className="relative bg-white border border-[#E8E8E8] p-8 hover:border-[#C8102E] hover:shadow-md transition-all duration-300">
+                <div className="absolute top-0 left-0 w-1 h-full bg-[#C8102E]" />
+                <p className="text-[10px] font-bold tracking-[0.3em] text-[#C8102E] mb-5">MISSION｜使命</p>
+                <h3 className="text-[22px] font-black text-[#1A1A1A] leading-snug mb-5">
                   営業の力で、<br />人と企業の可能性をひらく。
                 </h3>
-                <p className="text-[13px] text-[#888] leading-[1.9]">
+                <div className="w-8 h-0.5 bg-[#E0E0E0] mb-5" />
+                <p className="text-[13px] text-[#555] leading-[2]">
                   営業を一部の才能ある人だけのものにせず、学びと仕組みによって再現可能にし、企業の売上と人材の成長を支援する。
                 </p>
               </div>
               {/* Vision */}
-              <div className="p-10 border-b lg:border-b-0 lg:border-r border-[#333]">
-                <p className="text-[11px] font-bold tracking-[0.25em] text-[#C8102E] mb-4">VISION｜目指す未来</p>
-                <h3 className="text-[20px] font-bold text-white leading-tight mb-4">
+              <div className="relative bg-white border border-[#E8E8E8] p-8 hover:border-[#C8102E] hover:shadow-md transition-all duration-300">
+                <div className="absolute top-0 left-0 w-1 h-full bg-[#C8102E]" />
+                <p className="text-[10px] font-bold tracking-[0.3em] text-[#C8102E] mb-5">VISION｜目指す未来</p>
+                <h3 className="text-[22px] font-black text-[#1A1A1A] leading-snug mb-5">
                   営業が、人と企業の<br />資産として積み上がる社会をつくる。
                 </h3>
-                <p className="text-[13px] text-[#888] leading-[1.9]">
+                <div className="w-8 h-0.5 bg-[#E0E0E0] mb-5" />
+                <p className="text-[13px] text-[#555] leading-[2]">
                   現場経験、営業ノウハウ、人材、顧客との関係を一過性で終わらせず、継続的に価値とキャッシュフローを生み出す資産へ変えていく。
                 </p>
               </div>
               {/* Values */}
-              <div className="p-10">
-                <p className="text-[11px] font-bold tracking-[0.25em] text-[#C8102E] mb-4">VALUES｜行動指針</p>
-                <ul className="space-y-3">
-                 {values.map((v) => (
-                   <li key={v.num} className="flex items-start gap-3">
-                      <span className="text-[16px] font-black text-[#C8102E] font-mono leading-none">{v.num}</span>
-                     <span className="text-[13px] text-[#ccc] font-medium">{v.title}</span>
+              <div className="relative bg-white border border-[#E8E8E8] p-8 hover:border-[#C8102E] hover:shadow-md transition-all duration-300">
+                <div className="absolute top-0 left-0 w-1 h-full bg-[#C8102E]" />
+                <p className="text-[10px] font-bold tracking-[0.3em] text-[#C8102E] mb-5">VALUES｜行動指針</p>
+                <ul className="space-y-3.5">
+                  {values.map((v) => (
+                    <li key={v.num} className="flex items-center gap-3">
+                      <span className="text-[11px] font-black text-[#C8102E] font-mono tabular-nums w-6 shrink-0">{v.num}</span>
+                      <span className="w-px h-3 bg-[#DDD] shrink-0" />
+                      <span className="text-[13px] text-[#333] font-medium leading-snug">{v.title}</span>
                     </li>
                   ))}
                 </ul>
