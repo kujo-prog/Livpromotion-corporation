@@ -2,9 +2,51 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import SectionHeading from "@/components/SectionHeading";
 import { Link } from "wouter";
-import { Play } from "lucide-react";
+import { Play, ChevronDown } from "lucide-react";
 import { useState, useEffect } from "react";
 import { fetchJobListings, type JobListingItem } from "@/lib/microcms";
+
+// アコーディオン形式の求人カード
+function JobCard({ job, isOpen, onToggle }: { job: JobListingItem; isOpen: boolean; onToggle: () => void }) {
+  return (
+    <div className="bg-white border border-[#E0E0E0] hover:shadow-md transition-shadow">
+      {/* ヘッダー部分（常時表示） */}
+      <div className="p-6">
+        <span className="inline-block bg-[#C8102E] text-white text-[11px] font-bold px-3 py-1 tracking-[0.08em] mb-4">
+          {job.type}
+        </span>
+        <h4 className="text-[16px] font-bold text-[#3D3D3D] mb-2">{job.role}</h4>
+        <p className="text-[11px] text-[#888] mb-4">📍 {job.location}</p>
+        {/* アコーディオントグルボタン */}
+        <button
+          onClick={onToggle}
+          className="w-full flex items-center justify-between border border-[#C8102E] text-[#C8102E] text-[12px] font-bold py-2.5 px-4 hover:bg-[#C8102E] hover:text-white transition-all duration-200"
+          aria-expanded={isOpen}
+        >
+          <span>詳細を見る</span>
+          <ChevronDown
+            size={16}
+            className={`transition-transform duration-300 ${isOpen ? "rotate-180" : ""}`}
+          />
+        </button>
+      </div>
+      {/* アコーディオン展開部分 */}
+      <div
+        className="overflow-hidden transition-all duration-300 ease-out"
+        style={{ maxHeight: isOpen ? "400px" : "0px" }}
+      >
+        <div className="px-6 pb-6 border-t border-[#E0E0E0]">
+          <p className="text-[13px] text-[#666] leading-relaxed pt-4 whitespace-pre-line">{job.detail}</p>
+          <Link href="/contact">
+            <button className="mt-5 w-full bg-[#C8102E] text-white text-[12px] font-bold py-2.5 hover:bg-[#A00D24] active:scale-[0.97] transition-all duration-200">
+              この求人に応募する
+            </button>
+          </Link>
+        </div>
+      </div>
+    </div>
+  );
+}
 
 // 静的フォールバックデータ（microCMSにデータがない場合に使用）
 const fallbackJobListings: JobListingItem[] = [
@@ -61,6 +103,7 @@ const shortVideos = [
 export default function Recruit() {
   const [cmsJobListings, setCmsJobListings] = useState<JobListingItem[]>([]);
   const [jobsLoading, setJobsLoading] = useState(true);
+  const [openJobId, setOpenJobId] = useState<string | null>(null);
 
   useEffect(() => {
     fetchJobListings(20)
@@ -188,19 +231,12 @@ export default function Recruit() {
             <SectionHeading en="OPENINGS" ja="募集要項" />
             <div className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-6">
               {jobListings.map((job) => (
-                <div key={job.role} className="bg-white border border-[#E0E0E0] p-6 hover:shadow-md transition-shadow">
-                  <span className="inline-block bg-[#C8102E] text-white text-[11px] font-bold px-3 py-1 tracking-[0.08em] mb-4">
-                    {job.type}
-                  </span>
-                  <h4 className="text-[16px] font-bold text-[#3D3D3D] mb-2">{job.role}</h4>
-                  <p className="text-[11px] text-[#888] mb-2">📍 {job.location}</p>
-                  <p className="text-[13px] text-[#666] leading-relaxed">{job.detail}</p>
-                  <Link href="/contact">
-                    <button className="mt-6 w-full border border-[#C8102E] text-[#C8102E] text-[12px] font-bold py-2.5 hover:bg-[#C8102E] hover:text-white transition-all duration-200">
-                      応募・詳細を見る
-                    </button>
-                  </Link>
-                </div>
+                <JobCard
+                  key={job.id}
+                  job={job}
+                  isOpen={openJobId === job.id}
+                  onToggle={() => setOpenJobId(openJobId === job.id ? null : job.id)}
+                />
               ))}
             </div>
           </div>
