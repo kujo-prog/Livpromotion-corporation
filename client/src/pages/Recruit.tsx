@@ -3,9 +3,13 @@ import Footer from "@/components/Footer";
 import SectionHeading from "@/components/SectionHeading";
 import { Link } from "wouter";
 import { Play } from "lucide-react";
+import { useState, useEffect } from "react";
+import { fetchJobListings, type JobListingItem } from "@/lib/microcms";
 
-const jobListings = [
+// 静的フォールバックデータ（microCMSにデータがない場合に使用）
+const fallbackJobListings: JobListingItem[] = [
   {
+    id: "1", createdAt: "", updatedAt: "", publishedAt: "", revisedAt: "",
     type: "正社員",
     role: "展示会営業スタッフ",
     location: "広島・全国各地",
@@ -13,6 +17,7 @@ const jobListings = [
     status: "募集中",
   },
   {
+    id: "2", createdAt: "", updatedAt: "", publishedAt: "", revisedAt: "",
     type: "正社員",
     role: "セールスプロモーションリーダー",
     location: "広島・全国各地",
@@ -20,6 +25,7 @@ const jobListings = [
     status: "募集中",
   },
   {
+    id: "3", createdAt: "", updatedAt: "", publishedAt: "", revisedAt: "",
     type: "アルバイト",
     role: "イベントスタッフ",
     location: "広島・岡山・山口",
@@ -27,6 +33,7 @@ const jobListings = [
     status: "募集中",
   },
   {
+    id: "4", createdAt: "", updatedAt: "", publishedAt: "", revisedAt: "",
     type: "業務委託",
     role: "Webデザイナー・コーダー",
     location: "リモート可",
@@ -52,14 +59,32 @@ const shortVideos = [
 ];
 
 export default function Recruit() {
+  const [cmsJobListings, setCmsJobListings] = useState<JobListingItem[]>([]);
+  const [jobsLoading, setJobsLoading] = useState(true);
+
+  useEffect(() => {
+    fetchJobListings(20)
+      .then((res) => {
+        if (res.contents.length > 0) {
+          setCmsJobListings(res.contents);
+        } else {
+          setCmsJobListings(fallbackJobListings);
+        }
+      })
+      .catch(() => setCmsJobListings(fallbackJobListings))
+      .finally(() => setJobsLoading(false));
+  }, []);
+
+  const jobListings = cmsJobListings.length > 0 ? cmsJobListings : fallbackJobListings;
+
   return (
     <div className="min-h-screen flex flex-col font-['Noto_Sans_JP',sans-serif]">
       <Header />
       <main className="flex-1 pt-[72px]">
         {/* Hero */}
         <div
-          className="relative py-28 bg-cover bg-center"
-          style={{ backgroundImage: "url('/manus-storage/recruit_team_c3cb5669.jpg')" }}
+         className="relative py-28 bg-cover bg-center"
+          style={{ backgroundImage: "url('/manus-storage/recruit_team_fixed_e7858a31.png')" }}
         >
           <div className="absolute inset-0 bg-[#3D3D3D]/75" />
           <div className="relative max-w-[1280px] mx-auto px-6 lg:px-10">

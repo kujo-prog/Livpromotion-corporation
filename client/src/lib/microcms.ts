@@ -135,3 +135,22 @@ export function fetchExpertContents(limit = 10) {
 export function fetchCases(limit = 10) {
   return fetchMicroCMS<MicroCMSListResponse<CaseItem>>("cases", { limit });
 }
+/** 募集要項 */
+export interface JobListingItem extends MicroCMSBase {
+  type: string;        // 雇用形態（正社員・アルバイト・業務委託 など）
+  role: string;        // 職種名
+  location: string;    // 勤務地
+  detail: string;      // 仕事内容
+  status: string;      // 募集状況（募集中・募集終了 など）
+}
+
+/** 導入事例 */
+/** 募集要項一覧取得 */
+export function fetchJobListings(limit = 20) {
+  return fetchMicroCMS<MicroCMSListResponse<JobListingItem>>("job-listings", {
+    limit,
+    orders: "-publishedAt",
+  });
+}
+
+/** 導入事例一覧取得 */
