@@ -3,11 +3,20 @@ import Footer from "@/components/Footer";
 import SectionHeading from "@/components/SectionHeading";
 import { Link } from "wouter";
 import { Play, ChevronDown } from "lucide-react";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { fetchJobListings, type JobListingItem } from "@/lib/microcms";
 
 // アコーディオン形式の求人カード
 function JobCard({ job, isOpen, onToggle }: { job: JobListingItem; isOpen: boolean; onToggle: () => void }) {
+  const contentRef = useRef<HTMLDivElement>(null);
+  const [contentHeight, setContentHeight] = useState(0);
+
+  useEffect(() => {
+    if (contentRef.current) {
+      setContentHeight(contentRef.current.scrollHeight);
+    }
+  }, [job.detail]);
+
   return (
     <div className="bg-white border border-[#E0E0E0] hover:shadow-md transition-shadow">
       {/* ヘッダー部分（常時表示） */}
@@ -33,9 +42,9 @@ function JobCard({ job, isOpen, onToggle }: { job: JobListingItem; isOpen: boole
       {/* アコーディオン展開部分 */}
       <div
         className="overflow-hidden transition-all duration-300 ease-out"
-        style={{ maxHeight: isOpen ? "400px" : "0px" }}
+        style={{ maxHeight: isOpen ? `${contentHeight}px` : "0px" }}
       >
-        <div className="px-6 pb-6 border-t border-[#E0E0E0]">
+        <div ref={contentRef} className="px-6 pb-6 border-t border-[#E0E0E0]">
           <p className="text-[13px] text-[#666] leading-relaxed pt-4 whitespace-pre-line">{job.detail}</p>
           <Link href="/contact">
             <button className="mt-5 w-full bg-[#C8102E] text-white text-[12px] font-bold py-2.5 hover:bg-[#A00D24] active:scale-[0.97] transition-all duration-200">
