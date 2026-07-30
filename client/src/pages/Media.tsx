@@ -139,14 +139,18 @@ export default function Media() {
       <Header />
 
       {/* ===== HERO ===== */}
-      <section className="pt-[72px] bg-[#1A1A1A]">
-        <div className="max-w-[1280px] mx-auto px-6 lg:px-10 py-16 lg:py-24">
+      <section
+        className="pt-[72px] relative bg-cover bg-center bg-no-repeat"
+        style={{ backgroundImage: "url('/manus-storage/media_hero_bg_fc4ad27f.jpg')" }}
+      >
+        <div className="absolute inset-0 bg-[#1A1A1A]/65" />
+        <div className="relative max-w-[1280px] mx-auto px-6 lg:px-10 py-20 lg:py-32">
           <p className="text-[11px] font-bold tracking-[0.2em] text-[#C8102E] mb-4">MEDIA & PRESS</p>
           <h1 className="text-[32px] lg:text-[52px] font-black text-white leading-tight mb-6">
             取材・掲載を<br className="lg:hidden" />
             <span className="text-[#C8102E]">ご検討のメディア</span>の方へ
           </h1>
-          <p className="text-[15px] text-[#aaa] max-w-2xl leading-[2] mb-10">
+          <p className="text-[15px] text-white/80 max-w-2xl leading-[2] mb-10">
             リブプロモーションは、展示会営業・Web集客・採用ブランディングの専門家として、
             中小企業の現場に根ざした実践的なノウハウをお伝えできます。
             取材テーマ・代表経歴・出演実績など、企画に必要な情報をこのページにまとめています。
@@ -163,7 +167,7 @@ export default function Media() {
               <a
                 key={nav.label}
                 href={nav.href}
-                className="text-[12px] font-bold tracking-[0.05em] text-white border border-white/30 px-4 py-2 hover:border-[#C8102E] hover:text-[#C8102E] transition-colors"
+                className="text-[12px] font-bold tracking-[0.05em] text-white border border-white/40 px-4 py-2 hover:border-[#C8102E] hover:text-[#C8102E] hover:bg-white/10 transition-colors"
               >
                 {nav.label}
               </a>
