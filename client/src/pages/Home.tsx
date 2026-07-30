@@ -227,7 +227,7 @@ export default function Home() {
                   titleNode: (<><span className="text-[#C8102E] text-[22px] font-black">売れる</span>人材育成</>),
                  sub: "HR Development",
                   desc: "ニューロマーケティング認定コンサルタントが、脳科学に基づく再現性の高い営業スキルを体系的に伝承します。",
-                  image: "/manus-storage/recruit_team_c3cb5669.jpg",
+                  image: "/manus-storage/recruit_team_fixed_e7858a31.png",
                 },
               ].map((s, i) => (
                 <FadeIn key={s.num} delay={i * 100} className="border-r border-[#E0E0E0] last:border-r-0 group">
@@ -378,7 +378,7 @@ export default function Home() {
         {/* ===== RECRUIT TEASER ===== */}
         <section
           className="relative py-24 bg-cover bg-center"
-          style={{ backgroundImage: "url('/manus-storage/recruit_team_c3cb5669.jpg')" }}
+          style={{ backgroundImage: "url('/manus-storage/recruit_team_fixed_e7858a31.png')" }}
         >
           <div className="absolute inset-0 bg-[#3D3D3D]/80" />
           <div className="relative max-w-[1280px] mx-auto px-6 lg:px-10">
