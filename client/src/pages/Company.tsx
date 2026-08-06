@@ -153,16 +153,24 @@ export default function Company() {
                   />
                   <p className="text-[11px] text-[#888] text-center leading-tight">プライバシーマーク<br />（27000319）</p>
                 </div>
-                <div className="flex flex-col items-center gap-2">
-                  <img
-                    src="/manus-storage/kenko_mark_59fe0067.png"
-                    alt="ひろしま企業健康宣言 健康づくり優良事業所 令和7年度"
-                    className="h-24 object-contain"
-                  />
-                  <p className="text-[11px] text-[#888] text-center leading-tight">ひろしま企業健康宣言<br />健康づくり優良事業所</p>
-                </div>
-              </div>
-            </div>
+               <div className="flex flex-col items-center gap-2">
+                 <img
+                   src="/manus-storage/kenko_mark_59fe0067.png"
+                   alt="ひろしま企業健康宣言 健康づくり優良事業所 令和7年度"
+                   className="h-24 object-contain"
+                 />
+                 <p className="text-[11px] text-[#888] text-center leading-tight">ひろしま企業健康宣言<br />健康づくり優良事業所</p>
+               </div>
+               <div className="flex flex-col items-center gap-2">
+                 <img
+                   src="/manus-storage/ryoritsu_mark_847828ff.webp"
+                   alt="仕事と家庭の両立支援"
+                   className="w-20 h-20 object-contain"
+                 />
+                 <p className="text-[11px] text-[#888] text-center leading-tight">仕事と家庭の<br />両立支援</p>
+               </div>
+             </div>
+           </div>
             </div>
             <div>
               <div className="flex items-end justify-between mb-8">
