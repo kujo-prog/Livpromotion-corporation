@@ -118,13 +118,12 @@ export default function Contact() {
             <div className="mt-8">
               <p className="text-[12px] text-[#aaa] mb-3 tracking-[0.08em]">LINEでも気軽にご相談いただけます</p>
               <a
-                href="https://lin.ee/XXXXXXX"
+                href="https://lin.ee/x4cYw8T"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-3 bg-[#06C755] hover:bg-[#05a848] active:scale-[0.97] transition-all duration-200 px-6 py-3"
+                className="inline-block hover:opacity-80 active:scale-[0.97] transition-all duration-200"
               >
-                <img src="/manus-storage/line_icon_3d8f621e.png" alt="LINE" className="w-6 h-6 object-contain" />
-                <span className="text-white text-[14px] font-bold tracking-[0.05em]">LINEで相談する</span>
+                <img src="https://scdn.line-apps.com/n/line_add_friends/btn/ja.png" alt="友だち追加" height="36" style={{border: 0}} />
               </a>
             </div>
           </div>
@@ -185,14 +184,20 @@ export default function Contact() {
                     <p className="text-[11px] text-[#666]">返信スピードが最も速い窓口です</p>
                   </div>
                 </div>
+                {/* PC向けQRコード */}
+                <div className="hidden md:flex flex-col items-center mb-3 gap-1">
+                  <a href="https://lin.ee/x4cYw8T" target="_blank" rel="noopener noreferrer">
+                    <img src="/manus-storage/line_qr_57264659.png" alt="LINE QRコード" className="w-28 h-28 object-contain" />
+                  </a>
+                  <p className="text-[11px] text-[#999]">QRコードを読み取って友だち追加</p>
+                </div>
                 <a
-                  href="https://lin.ee/XXXXXXX"
+                  href="https://lin.ee/x4cYw8T"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center justify-center gap-2 w-full bg-[#06C755] hover:bg-[#05a848] active:scale-[0.97] transition-all duration-200 text-white text-[13px] font-bold py-3"
+                  className="flex items-center justify-center w-full hover:opacity-80 active:scale-[0.97] transition-all duration-200 py-2"
                 >
-                  <img src="/manus-storage/line_icon_3d8f621e.png" alt="" className="w-5 h-5 object-contain" />
-                  友だち追加してメッセージを送る
+                  <img src="https://scdn.line-apps.com/n/line_add_friends/btn/ja.png" alt="友だち追加" height="36" style={{border: 0}} />
                 </a>
               </div>
             </div>

@@ -616,7 +616,7 @@ export default function Media() {
               </Link>
               <div className="flex gap-4">
                 <a
-                  href="https://lin.ee/XXXXXXX"
+                  href="https://lin.ee/x4cYw8T"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex-1 bg-[#06C755] hover:bg-[#05a848] active:scale-[0.97] transition-all duration-200 text-white text-[13px] font-bold py-3 flex items-center justify-center gap-2"
