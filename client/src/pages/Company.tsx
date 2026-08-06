@@ -161,18 +161,36 @@ export default function Company() {
                  />
                  <p className="text-[11px] text-[#888] text-center leading-tight">ひろしま企業健康宣言<br />健康づくり優良事業所</p>
                </div>
-               <div className="flex flex-col items-center gap-2">
-                 <img
-                   src="/manus-storage/ryoritsu_mark_847828ff.webp"
-                   alt="仕事と家庭の両立支援"
-                   className="w-20 h-20 object-contain"
-                 />
-                 <p className="text-[11px] text-[#888] text-center leading-tight">仕事と家庭の<br />両立支援</p>
-               </div>
-             </div>
-           </div>
+              <div className="flex flex-col items-center gap-2">
+                <img
+                  src="/manus-storage/ryoritsu_mark_847828ff.webp"
+                  alt="仕事と家庭の両立支援"
+                  className="w-20 h-20 object-contain"
+                />
+                <p className="text-[11px] text-[#888] text-center leading-tight">仕事と家庭の<br />両立支援</p>
+              </div>
             </div>
-            <div>
+          </div>
+
+            {/* アクセスマップ */}
+            <div className="mt-10">
+              <p className="text-[11px] font-bold tracking-[0.2em] text-[#888] mb-4">ACCESS｜アクセス</p>
+              <div className="overflow-hidden border border-[#E0E0E0]">
+                <iframe
+                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3239.051878877329!2d132.45357031594624!3d34.39403222706039!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x355aa34a2435cc01%3A0xe2397ceba46b8891!2z44CSNzMwLTAwNTIg5bqD5bO255yM5bqD5bO25biC5Lit5Yy65aSn5omL55S677yS!5e0!3m2!1sja!2sjp!4v1706900000000!5m2!1sja!2sjp"
+                  width="100%"
+                  height="300"
+                  style={{ border: 0 }}
+                  allowFullScreen
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  title="リブプロモーション株式会社 地図"
+                />
+              </div>
+              <p className="mt-2 text-[12px] text-[#888]">〒730-0051 広島県広島市中区大手町一丁目7番21号 THE CUBE OTEMACHI 302号室</p>
+            </div>
+           </div>
+           <div>
               <div className="flex items-end justify-between mb-8">
                 <SectionHeading en="NEWS" ja="ニュース・プレスリリース" />
                 <Link href="/news">
