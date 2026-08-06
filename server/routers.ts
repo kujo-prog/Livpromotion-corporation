@@ -70,7 +70,7 @@ export const appRouter = router({
   <p style="font-size: 12px; color: #666;">
     リブプロモーション株式会社<br>
     MAIL：kanribu@livpromotion.com<br>
-    URL：https://livpromo-3bg8rdx7.manus.space
+    URL：https://livpromotion.com
   </p>
 </div>
           `,
