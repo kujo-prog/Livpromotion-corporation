@@ -131,7 +131,6 @@ export default function Home() {
             <div className="grid grid-cols-2 md:grid-cols-4 divide-x divide-[#555]">
               {[
               { label: "知りたい", sub: "サービス・料金を見る", href: "/services" },
-              { label: "取材したい", sub: "企業情報・実績を見る", href: "/media" },
               { label: "一緒に働きたい", sub: "採用情報を見る", href: "/recruit" },
               { label: "規律を見たい", sub: "ガバナンスを確認する", href: "/governance" },
               ].map((item) => (

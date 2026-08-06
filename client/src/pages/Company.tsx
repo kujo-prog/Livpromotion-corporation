@@ -217,11 +217,6 @@ export default function Company() {
               <p className="text-[13px] text-[#888] mb-1">メディア・取材・業務提携のご相談</p>
               <p className="text-[18px] font-bold text-[#1A1A1A]">リブプロモーションと一緒に動きませんか。</p>
             </div>
-            <Link href="/media">
-              <button className="bg-[#C8102E] text-white text-[13px] font-bold tracking-[0.08em] px-8 py-3 hover:bg-[#A00D24] active:scale-[0.97] transition-all duration-200 whitespace-nowrap">
-                メディア・JV窓口へ
-              </button>
-            </Link>
           </div>
         </div>
       </main>

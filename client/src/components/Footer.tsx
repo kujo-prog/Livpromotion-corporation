@@ -64,12 +64,11 @@ export default function Footer() {
             <h4 className="text-[11px] font-bold tracking-[0.15em] text-[#C8102E] mb-4">COMPANY</h4>
             <ul className="space-y-2">
               {[
-                { label: "企業情報", href: "/company" },
-                { label: "社会活動", href: "/csr" },
-                { label: "ガバナンス", href: "/governance" },
-                { label: "採用情報", href: "/recruit" },
-                { label: "メディア・取材", href: "/media" },
-              ].map((item) => (
+              { label: "企業情報", href: "/company" },
+              { label: "社会活動", href: "/csr" },
+              { label: "ガバナンス", href: "/governance" },
+              { label: "採用情報", href: "/recruit" },
+            ].map((item) => (
                 <li key={item.href}>
                   <Link href={item.href} className="text-[13px] text-[#ccc] hover:text-white transition-colors">
                     {item.label}
@@ -93,7 +92,6 @@ export default function Footer() {
               <Link href="/privacy-policy" className="block text-[12px] text-[#aaa] hover:text-white transition-colors">プライバシーポリシー</Link>
               <Link href="/security-policy" className="block text-[12px] text-[#aaa] hover:text-white transition-colors">情報セキュリティ基本方針</Link>
               <Link href="/dx-strategy" className="block text-[12px] text-[#aaa] hover:text-white transition-colors">DX推進戦略</Link>
-              <Link href="/media" className="block text-[12px] text-[#aaa] hover:text-white transition-colors">メディア・取材窓口</Link>
             </div>
           </div>
         </div>
