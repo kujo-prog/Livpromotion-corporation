@@ -134,7 +134,7 @@ export default function Contact() {
         <div className="border-b border-[#E0E0E0] bg-white">
           <div className="max-w-[1280px] mx-auto px-6 lg:px-10 py-5">
             <div className="flex flex-wrap gap-8">
-              {["Pマーク取得企業", "健康経営優良法人認定", "全国対応可能", "2営業日以内に返信"].map((t) => (
+              {["Pマーク取得企業", "ひろしま健康経営 健康づくり優良事業所", "全国対応可能", "2営業日以内に返信"].map((t) => (
                 <div key={t} className="flex items-center gap-2 text-[13px] text-[#666]">
                   <span className="w-1.5 h-1.5 bg-[#C8102E] rounded-full" />
                   {t}
@@ -163,7 +163,7 @@ export default function Contact() {
                   "ホームページを持っていない・古い",
                   "イベント・販促施策を強化したい",
                   "採用・人材育成に課題がある",
-                  "VMD・売場改善をしたい",
+                  "メディア関係者の方",
                 ].map((item) => (
                   <li key={item} className="flex items-start gap-3 text-[14px] text-[#666]">
                     <span className="text-[#C8102E] font-bold mt-0.5 shrink-0">→</span>
@@ -182,7 +182,7 @@ export default function Contact() {
                   <img src="/manus-storage/line_icon_3d8f621e.png" alt="LINE" className="w-8 h-8 object-contain" />
                   <div>
                     <p className="text-[13px] font-bold text-[#1A1A1A]">LINEで気軽に相談</p>
-                    <p className="text-[11px] text-[#666]">返信スピードが最も速い窓口です</p>
+                    <p className="text-[11px] text-[#666]">スマホから問い合わせはこちらが便利</p>
                   </div>
                 </div>
                 <a
@@ -226,7 +226,7 @@ export default function Contact() {
                     { label: "お名前", key: "name", type: "text", required: true },
                     { label: "会社名・屋号", key: "company", type: "text", required: false },
                     { label: "メールアドレス", key: "email", type: "email", required: true },
-                    { label: "電話番号", key: "tel", type: "tel", required: false },
+                    { label: "電話番号", key: "tel", type: "tel", required: true },
                   ].map((field) => (
                     <div key={field.key}>
                       <label className="block text-[13px] font-bold text-[#3D3D3D] mb-2">
