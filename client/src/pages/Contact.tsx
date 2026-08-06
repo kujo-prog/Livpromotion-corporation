@@ -5,19 +5,6 @@ import { useState, useEffect, useRef } from "react";
 import { ArrowRight } from "lucide-react";
 import { trpc } from "@/lib/trpc";
 
-const RECAPTCHA_SITE_KEY = "6Ldh-GUtAAAAAIcnGtrM0qeABg3E3ZHIVaDzagVj";
-
-// reCAPTCHA v3 token取得
-function executeRecaptcha(action: string): Promise<string> {
-  return new Promise((resolve, reject) => {
-    const w = window as unknown as { grecaptcha?: { ready: (cb: () => void) => void; execute: (key: string, opts: { action: string }) => Promise<string> } };
-    if (!w.grecaptcha) { reject(new Error("reCAPTCHA not loaded")); return; }
-    w.grecaptcha.ready(() => {
-      w.grecaptcha!.execute(RECAPTCHA_SITE_KEY, { action }).then(resolve).catch(reject);
-    });
-  });
-}
-
 const privacyItems = [
   { num: "1", title: "事業者の氏名または名称", body: "リブプロモーション株式会社" },
   { num: "2", title: "個人情報保護管理者（若しくはその代理人）の氏名又は職名、所属及び連絡先", body: "個人情報保護管理者：笹田\n連絡先：当社のHPに掲載している問合せフォームよりご連絡くださいませ" },
@@ -77,16 +64,9 @@ export default function Contact() {
       return;
     }
 
-    // ❹ reCAPTCHA v3
+    // ❹ tRPC経由でサーバーに送信（Resendでメール送信）
     setIsSubmitting(true);
     try {
-      const token = await executeRecaptcha("contact_submit");
-      if (!token) {
-        setSpamError("reCAPTCHAの検証に失敗しました。ページを再読み込みしてお試しください。");
-        setIsSubmitting(false);
-        return;
-      }
-      // tRPC経由でサーバーに送信（Resendでメール送信）
       await submitContact.mutateAsync({
         name: form.name,
         company: form.company || undefined,
@@ -306,14 +286,6 @@ export default function Contact() {
                       上記の「個人情報の取扱いについて」を読み、内容に同意の上で送信します。<span className="text-[#C8102E] ml-1">*</span>
                     </label>
                   </div>
-
-                  {/* reCAPTCHA バッジ説明 */}
-                  <p className="text-[11px] text-[#999] leading-relaxed">
-                    このサイトはreCAPTCHAによって保護されており、Googleの
-                    <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" className="underline hover:text-[#C8102E]">プライバシーポリシー</a>と
-                    <a href="https://policies.google.com/terms" target="_blank" rel="noopener noreferrer" className="underline hover:text-[#C8102E]">利用規約</a>が適用されます。
-                  </p>
-
                   {spamError && (
                     <p className="text-[13px] text-[#C8102E] bg-[#FFF0F0] border border-[#C8102E]/30 px-4 py-3">{spamError}</p>
                   )}
