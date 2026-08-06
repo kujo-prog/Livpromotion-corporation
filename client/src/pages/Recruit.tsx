@@ -175,19 +175,16 @@ export default function Recruit() {
         {/* Short Videos — 縦型動画 */}
         <div className="py-16 bg-[#F7F7F7]">
           <div className="max-w-[1280px] mx-auto px-6 lg:px-10">
-            <SectionHeading en="CULTURE" ja="社内の雰囲気・リアルな声" />
-            <p className="mt-4 text-[13px] text-[#888] mb-10">※ デモ動画です。実際の動画URLに差し替えてください。</p>
+           <SectionHeading en="CULTURE" ja="社内の雰囲気・リアルな声" />
+            <p className="mt-4 text-[13px] text-[#888] mb-10">動画は近日公開予定です。</p>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
               {shortVideos.map((v, i) => (
                 <div key={i} className="bg-white border border-[#E0E0E0] overflow-hidden">
                   <div className="relative" style={{ paddingBottom: "177.78%" }}>
-                    <iframe
-                      src={v.url}
-                      title={v.title}
-                      className="absolute inset-0 w-full h-full"
-                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                      allowFullScreen
-                    />
+                    <div className="absolute inset-0 w-full h-full bg-[#1A1A1A] flex flex-col items-center justify-center gap-3">
+                      <Play size={32} className="text-[#C8102E] opacity-60" />
+                      <span className="text-white text-[13px] font-bold tracking-[0.15em]">COMING SOON</span>
+                    </div>
                   </div>
                   <div className="p-4 flex items-center gap-2">
                     <Play size={14} className="text-[#C8102E]" />
