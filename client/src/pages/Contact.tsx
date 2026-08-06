@@ -3,6 +3,7 @@ import Footer from "@/components/Footer";
 import SectionHeading from "@/components/SectionHeading";
 import { useState, useEffect, useRef } from "react";
 import { ArrowRight } from "lucide-react";
+import { trpc } from "@/lib/trpc";
 
 const RECAPTCHA_SITE_KEY = "6Ldh-GUtAAAAAIcnGtrM0qeABg3E3ZHIVaDzagVj";
 
@@ -40,6 +41,15 @@ export default function Contact() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const formLoadTime = useRef<number>(Date.now());
 
+  const submitContact = trpc.contact.submit.useMutation({
+    onSuccess: () => {
+      setSubmitted(true);
+    },
+    onError: (err) => {
+      setSpamError(err.message || "送信中にエラーが発生しました。しばらくしてから再度お試しください。");
+    },
+  });
+
   useEffect(() => {
     formLoadTime.current = Date.now();
   }, []);
@@ -76,9 +86,15 @@ export default function Contact() {
         setIsSubmitting(false);
         return;
       }
-      // ここで実際の送信処理（formspree等）を行う
-      // 現在はフロントエンドのみのデモ送信
-      setSubmitted(true);
+      // tRPC経由でサーバーに送信（Resendでメール送信）
+      await submitContact.mutateAsync({
+        name: form.name,
+        company: form.company || undefined,
+        email: form.email,
+        tel: form.tel || undefined,
+        type: form.type,
+        message: form.message,
+      });
     } catch {
       setSpamError("送信中にエラーが発生しました。しばらくしてから再度お試しください。");
     } finally {
