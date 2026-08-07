@@ -68,6 +68,7 @@ export default function Footer() {
               { label: "社会活動", href: "/csr" },
               { label: "ガバナンス", href: "/governance" },
               { label: "採用情報", href: "/recruit" },
+              { label: "メディア", href: "/media" },
             ].map((item) => (
                 <li key={item.href}>
                   <Link href={item.href} className="text-[13px] text-[#ccc] hover:text-white transition-colors">
