@@ -33,9 +33,9 @@ export default function InterviewTopicDetail() {
         ) : notFound || !topic ? (
           <div className="py-32 text-center">
             <p className="text-[16px] text-[#666] mb-6">取材テーマが見つかりませんでした。</p>
-            <Link href="/media">
+            <Link href="/">
               <span className="inline-flex items-center gap-2 text-[13px] font-bold text-[#C8102E] hover:underline">
-                <ArrowLeft size={14} /> メディア向けページに戻る
+                <ArrowLeft size={14} /> トップページに戻る
               </span>
             </Link>
           </div>
@@ -45,8 +45,6 @@ export default function InterviewTopicDetail() {
             <div className="border-b border-[#E0E0E0]">
               <div className="max-w-[900px] mx-auto px-6 lg:px-10 py-3 flex items-center gap-2 text-[12px] text-[#999]">
                 <Link href="/"><span className="hover:text-[#C8102E] transition-colors cursor-pointer">TOP</span></Link>
-                <ChevronRight size={12} />
-                <Link href="/media"><span className="hover:text-[#C8102E] transition-colors cursor-pointer">メディア向けページ</span></Link>
                 <ChevronRight size={12} />
                 <span className="text-[#666] truncate max-w-[300px]">{topic.title}</span>
               </div>
@@ -97,9 +95,9 @@ export default function InterviewTopicDetail() {
             {/* 戻るリンク */}
             <div className="border-t border-[#E0E0E0] py-10">
               <div className="max-w-[900px] mx-auto px-6 lg:px-10">
-                <Link href="/media">
+                <Link href="/">
                   <span className="inline-flex items-center gap-2 text-[13px] font-bold text-[#C8102E] hover:underline cursor-pointer">
-                    <ArrowLeft size={14} /> メディア向けページに戻る
+                    <ArrowLeft size={14} /> トップページに戻る
                   </span>
                 </Link>
               </div>
