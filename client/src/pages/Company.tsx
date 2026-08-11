@@ -232,15 +232,10 @@ export default function Company() {
         <div className="bg-[#F7F7F7] border-t border-[#E0E0E0] py-12">
           <div className="max-w-[1280px] mx-auto px-6 lg:px-10 flex flex-col md:flex-row items-center justify-between gap-6">
             <div>
-              <p className="text-[13px] text-[#888] mb-1">メディア・取材・業務提携のご相談</p>
+              <p className="text-[13px] text-[#888] mb-1">業務提携のご相談</p>
               <p className="text-[18px] font-bold text-[#1A1A1A]">リブプロモーションと一緒に動きませんか。</p>
             </div>
             <div className="flex flex-col sm:flex-row gap-3">
-              <Link href="/media">
-                <button className="border border-[#C8102E] text-[#C8102E] text-[13px] font-bold tracking-[0.08em] px-6 py-2.5 hover:bg-[#C8102E] hover:text-white active:scale-[0.97] transition-all duration-200">
-                  メディア・取材情報
-                </button>
-              </Link>
               <Link href="/contact">
                 <button className="bg-[#C8102E] text-white text-[13px] font-bold tracking-[0.08em] px-6 py-2.5 hover:bg-[#A00D24] active:scale-[0.97] transition-all duration-200">
                   お問い合わせ
