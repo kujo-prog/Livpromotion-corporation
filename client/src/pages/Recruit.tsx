@@ -102,12 +102,7 @@ const benefits = [
   { icon: "🤝", title: "副業・社内起業OK", desc: "本業と並行して自分のビジネスを持てる" },
 ];
 
-// デモ用の縦型動画URL（YouTube Shorts）
-const shortVideos = [
-  { url: "https://www.youtube.com/embed/dQw4w9WgXcQ", title: "社内の雰囲気" },
-  { url: "https://www.youtube.com/embed/dQw4w9WgXcQ", title: "1日の流れ" },
-  { url: "https://www.youtube.com/embed/dQw4w9WgXcQ", title: "先輩社員の声" },
-];
+const cultureVideoTitles = ["社内の雰囲気", "1日の流れ", "先輩社員の声"];
 
 export default function Recruit() {
   const [cmsJobListings, setCmsJobListings] = useState<JobListingItem[]>([]);
@@ -178,8 +173,8 @@ export default function Recruit() {
            <SectionHeading en="CULTURE" ja="社内の雰囲気・リアルな声" />
             <p className="mt-4 text-[13px] text-[#888] mb-10">動画は近日公開予定です。</p>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
-              {shortVideos.map((v, i) => (
-                <div key={i} className="bg-white border border-[#E0E0E0] overflow-hidden">
+              {cultureVideoTitles.map((title) => (
+                <div key={title} className="bg-white border border-[#E0E0E0] overflow-hidden">
                   <div className="relative" style={{ paddingBottom: "177.78%" }}>
                     <div className="absolute inset-0 w-full h-full bg-[#1A1A1A] flex flex-col items-center justify-center gap-3">
                       <Play size={32} className="text-[#C8102E] opacity-60" />
@@ -188,7 +183,7 @@ export default function Recruit() {
                   </div>
                   <div className="p-4 flex items-center gap-2">
                     <Play size={14} className="text-[#C8102E]" />
-                    <span className="text-[13px] font-medium text-[#3D3D3D]">{v.title}</span>
+                    <span className="text-[13px] font-medium text-[#3D3D3D]">{title}</span>
                   </div>
                 </div>
               ))}

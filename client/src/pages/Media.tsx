@@ -8,7 +8,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import SectionHeading from "@/components/SectionHeading";
 import { useState, useEffect } from "react";
-import { ExternalLink, Download, Mail, Youtube, FileText, Mic, BookOpen, Twitter, Instagram, ChevronRight, Newspaper, Radio, Globe, ArrowRight, ChevronDown } from "lucide-react";
+import { ExternalLink, Download, Mail, FileText, Newspaper, Radio, Globe, ArrowRight, ChevronDown, ChevronRight } from "lucide-react";
 import { Link } from "wouter";
 import {
   fetchMediaAppearances,
@@ -54,39 +54,23 @@ const mediaTopics = [
 const expertContents = [
   {
     type: "YouTube",
-    icon: Youtube,
-    color: "#FF0000",
     title: "展示会で成果を出す営業術【完全解説】",
     desc: "展示会ブースで1日100件の名刺を集めるための声がけ・導線設計・フォロー方法を全公開",
-    url: "https://www.youtube.com/@livpromotion",
-    label: "動画を見る",
   },
   {
     type: "note",
-    icon: BookOpen,
-    color: "#41C9B4",
     title: "中小企業がホームページで問い合わせを増やす7つの法則",
     desc: "「作って終わり」のホームページから脱却し、毎月安定した問い合わせを生む設計の考え方",
-    url: "https://note.com/livpromotion",
-    label: "コラムを読む",
   },
   {
     type: "StandFM",
-    icon: Mic,
-    color: "#6C5CE7",
     title: "毎朝5分の営業ラジオ「今日から使える営業ネタ」",
     desc: "現場で実践できる営業のヒントを毎朝5分で配信。",
-    url: "https://stand.fm/channels/livpromotion",
-    label: "ラジオを聴く",
   },
   {
     type: "X (Twitter)",
-    icon: Twitter,
-    color: "#1DA1F2",
     title: "フォロワー〇〇人に届く営業・集客の最新ノウハウ",
     desc: "展示会・Web集客・採用に関する実践的なノウハウを毎日発信。業界の最新動向も随時シェア",
-    url: "https://twitter.com/livpromotion",
-    label: "フォローする",
   },
 ];
 
@@ -500,27 +484,15 @@ export default function Media() {
               ))
             ) : (
               expertContents.map((content) => (
-                <a
+                <div
                   key={content.type}
-                  href={content.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
                   className="border border-[#E0E0E0] p-6 hover:border-[#C8102E] hover:shadow-sm transition-all group flex flex-col gap-4"
                 >
-                  <div className="flex items-center gap-3">
-                    <div className="w-8 h-8 flex items-center justify-center" style={{ color: content.color }}>
-                      <content.icon size={20} />
-                    </div>
-                    <span className="text-[12px] font-bold tracking-[0.1em] text-[#888]">{content.type}</span>
-                  </div>
                   <div className="flex-1">
                     <h3 className="text-[15px] font-bold text-[#1A1A1A] mb-2 group-hover:text-[#C8102E] transition-colors leading-snug">{content.title}</h3>
                     <p className="text-[13px] text-[#666] leading-relaxed">{content.desc}</p>
                   </div>
-                  <span className="text-[12px] font-bold text-[#C8102E] flex items-center gap-1 group-hover:gap-2 transition-all">
-                    {content.label} <ChevronRight size={12} />
-                  </span>
-                </a>
+                </div>
               ))
             )}
           </div>
@@ -614,19 +586,10 @@ export default function Media() {
                   取材のお問い合わせフォームへ
                 </button>
               </Link>
-              <div className="flex gap-4">
-                <a
-                  href="https://lin.ee/x4cYw8T"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex-1 bg-[#06C755] hover:bg-[#05a848] active:scale-[0.97] transition-all duration-200 text-white text-[13px] font-bold py-3 flex items-center justify-center gap-2"
-                >
-                  <img src="/manus-storage/line_icon_3d8f621e.png" alt="LINE" className="w-5 h-5 object-contain" />
-                  LINEで相談する
-                </a>
+              <div>
                 <a
                   href="mailto:press@livpromotion.com"
-                  className="flex-1 border border-white/30 text-white text-[13px] font-bold py-3 hover:border-white hover:bg-white/10 active:scale-[0.97] transition-all duration-200 flex items-center justify-center gap-2"
+                  className="w-full border border-white/30 text-white text-[13px] font-bold py-3 hover:border-white hover:bg-white/10 active:scale-[0.97] transition-all duration-200 flex items-center justify-center gap-2"
                 >
                   <Mail size={14} />
                   メールで問い合わせ

@@ -3,15 +3,6 @@
  * Dark charcoal background, white text, red accent
  */
 import { Link } from "wouter";
-import { Youtube, BookOpen, Mic, Twitter, Instagram } from "lucide-react";
-
-const snsLinks = [
-  { icon: Twitter, href: "https://twitter.com/livpromotion", label: "X (Twitter)" },
-  { icon: Youtube, href: "https://www.youtube.com/@livpromotion", label: "YouTube" },
-  { icon: Instagram, href: "https://www.instagram.com/livpromotion", label: "Instagram" },
-  { icon: BookOpen, href: "https://note.com/livpromotion", label: "note" },
-  { icon: Mic, href: "https://stand.fm/channels/livpromotion", label: "StandFM" },
-];
 
 export default function Footer() {
   return (
@@ -28,21 +19,6 @@ export default function Footer() {
             <p className="text-[13px] text-[#aaa] leading-relaxed">
               セールスと集客ができれば、<br />怖いものはない。
             </p>
-            {/* SNS Links */}
-            <div className="mt-6 flex items-center gap-3 flex-wrap">
-              {snsLinks.map((sns) => (
-                <a
-                  key={sns.label}
-                  href={sns.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={sns.label}
-                  className="w-8 h-8 border border-[#555] flex items-center justify-center hover:border-[#C8102E] hover:text-[#C8102E] transition-colors"
-                >
-                  <sns.icon size={14} />
-                </a>
-              ))}
-            </div>
           </div>
 
           {/* Services */}
