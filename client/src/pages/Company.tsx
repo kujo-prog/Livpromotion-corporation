@@ -169,6 +169,14 @@ export default function Company() {
                 />
                 <p className="text-[11px] text-[#888] text-center leading-tight">仕事と家庭の<br />両立支援</p>
               </div>
+              <div className="flex flex-col items-center gap-2">
+                <img
+                  src="/manus-storage/dx_certification_mark_c235a624.png"
+                  alt="DX認定"
+                  className="w-28 h-20 object-contain"
+                />
+                <p className="text-[11px] text-[#888] text-center leading-tight">DX認定</p>
+              </div>
             </div>
           </div>
 
