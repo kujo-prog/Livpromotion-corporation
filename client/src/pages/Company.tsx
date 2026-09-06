@@ -17,6 +17,7 @@ const companyInfo = [
   { label: "顧問", value: "遠藤 貴則" },
   { label: "所在地", value: "〒730-0051 広島県広島市中区大手町一丁目7番21号\nTHE CUBE OTEMACHI 302号室" },
   { label: "事業内容", value: "売れるセールスプロモーション / 売れるホームページ制作・運用 / 売れる人材育成" },
+  { label: "加入団体", value: "広島商工会議所" },
 ];
 
 const values = [
