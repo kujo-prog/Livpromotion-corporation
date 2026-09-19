@@ -156,8 +156,8 @@ export default function Company() {
                 </div>
                <div className="flex flex-col items-center gap-2">
                  <img
-                   src="/manus-storage/kenko_mark_59fe0067.png"
-                   alt="ひろしま企業健康宣言 健康づくり優良事業所 令和7年度"
+                   src="/manus-storage/IMG_0520_f5b3be65.PNG"
+                   alt="ひろしま企業健康宣言 健康づくり優良事業所 令和8年度"
                    className="h-24 object-contain"
                  />
                  <p className="text-[11px] text-[#888] text-center leading-tight">ひろしま企業健康宣言<br />健康づくり優良事業所</p>

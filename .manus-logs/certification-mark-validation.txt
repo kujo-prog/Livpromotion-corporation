@@ -1,0 +1,6 @@
+2026-09-19 validation
+- Company page opened at the active development preview.
+- The certification section renders an image with alt text: ひろしま企業健康宣言 健康づくり優良事業所 令和8年度.
+- The image source is /manus-storage/IMG_0520_f5b3be65.PNG.
+- TypeScript compilation and git diff whitespace validation completed successfully.
+- The page validation also confirms that the updated image is listed alongside the existing Privacy Mark, work-family balance support mark, and DX certification mark.
