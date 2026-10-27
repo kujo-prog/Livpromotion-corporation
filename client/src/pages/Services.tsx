@@ -16,8 +16,8 @@ const services = [
     num: "02",
     title: "売れるホームページ制作・運用",
     subtitle: "Web Production",
-    desc: "初期制作費0円・月額管理費1万円〜という圧倒的なコストパフォーマンスで、集客力の高いホームページを制作・運用します。SEO対策・AEO対策・コンテンツ更新・分析レポートまで一括対応。",
-    features: ["ホームページ制作（初期費0円）", "SEO対策・AEO対策・コンテンツ更新", "月次アクセス解析レポート", "LP・バナー制作"],
+    desc: "制作費15万円〜・月額管理費1万円〜で、集客力の高いホームページを制作・運用します。SEO対策・AEO対策・コンテンツ更新・分析レポートまで一括対応。",
+    features: ["ホームページ制作（15万円〜）", "SEO対策・AEO対策・コンテンツ更新", "月次アクセス解析レポート", "LP・バナー制作"],
     image: "/manus-storage/service_web_fe02ed0a.jpg",
   },
   {
@@ -31,7 +31,7 @@ const services = [
 ];
 
 const pricing = [
-  { service: "ホームページ制作", initial: "0円", monthly: "10,000円〜", note: "3ページまでの構成" },
+  { service: "ホームページ制作", initial: "150,000円〜", monthly: "10,000円〜", note: "3ページまでの構成" },
   { service: "LP（ランディングページ）制作", initial: "88,000円〜", monthly: "8,000円〜", note: "1ページ集中型" },
   { service: "セールスプロモーション", initial: "要相談", monthly: "要相談", note: "満員御礼によりご紹介のみ対応" },
   { service: "人材育成", initial: "550,000円〜", monthly: "10,000円〜", note: "訪問回数・内容により異なります" },

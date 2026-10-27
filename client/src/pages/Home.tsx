@@ -214,10 +214,10 @@ export default function Home() {
                 },
                {
                  num: "02",
-                  title: "売れるホームページ制作・運用",
+                 title: "売れるホームページ制作・運用",
                   titleNode: (<><span className="text-[#C8102E] text-[22px] font-black">売れる</span>ホームページ制作・運用</>),
                  sub: "Web Production",
-                 desc: "初期制作費0円・月額1万円〜の集客ホームページ。SEO対策・更新・分析まで代行。",
+                 desc: "制作費15万円〜・月額1万円〜の集客ホームページ。SEO対策・更新・分析まで代行。",
                   image: "/manus-storage/service_web_fe02ed0a.jpg",
                 },
                {
