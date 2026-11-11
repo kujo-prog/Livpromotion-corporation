@@ -1,8 +1,8 @@
 import Header from "@/components/Header";
-import { useState, useEffect, useRef } from "react";
+import { useState, useRef } from "react";
 import Footer from "@/components/Footer";
 import SectionHeading from "@/components/SectionHeading";
-import { fetchCases, type CaseItem } from "@/lib/microcms";
+import { cmsQueries, useCmsList } from "@/lib/microcms";
 import { ChevronDown, Building2, TrendingUp, Tag } from "lucide-react";
 
 /** カテゴリに対応するカラーを返す */
@@ -171,16 +171,10 @@ function CaseCard({ c, index }: { c: DisplayCase; index: number }) {
 }
 
 export default function CaseStudies() {
-  const [cmsCases, setCmsCases] = useState<CaseItem[]>([]);
-  const [casesLoading, setCasesLoading] = useState(true);
+  const casesQuery = useCmsList(cmsQueries.cases);
+  const cmsCases = casesQuery.data?.contents ?? [];
+  const casesLoading = casesQuery.isPending;
   const [activeCategory, setActiveCategory] = useState<string>("すべて");
-
-  useEffect(() => {
-    fetchCases(20)
-      .then((res) => setCmsCases(res.contents))
-      .catch(() => setCmsCases([]))
-      .finally(() => setCasesLoading(false));
-  }, []);
 
   const displayCases: DisplayCase[] = cmsCases.length > 0 ? cmsCases : fallbackCases;
 
@@ -203,7 +197,7 @@ export default function CaseStudies() {
         {/* ヒーロー */}
         <div className="bg-[#F7F7F7] py-16 border-b border-[#E8E8E8]">
           <div className="max-w-[1280px] mx-auto px-6 lg:px-10">
-            <SectionHeading en="CASE STUDIES" ja="導入事例・お客様の声" />
+            <SectionHeading as="h1" en="CASE STUDIES" ja="導入事例・お客様の声" />
             <p className="mt-4 text-[14px] text-[#666] max-w-[560px] leading-relaxed">
               リブプロモーションのサービスを導入いただいたお客様の実績をご紹介します。
               カードをクリックすると詳細が展開されます。

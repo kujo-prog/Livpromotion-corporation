@@ -44,6 +44,11 @@ async function startServer() {
       createContext,
     })
   );
+  // Registered tRPC/OAuth/storage routes stay ahead of SSR. Unknown API URLs
+  // must not fall through to a marketing-page HTML 200 response.
+  app.use("/api", (_req, res) => {
+    res.status(404).json({ error: "Not found" });
+  });
   // development mode uses Vite, production mode uses static files
   if (process.env.NODE_ENV === "development") {
     await setupVite(app, server);

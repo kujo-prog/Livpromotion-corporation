@@ -1,9 +1,8 @@
 import Header from "@/components/Header";
-import { useState, useEffect } from "react";
 import Footer from "@/components/Footer";
 import SectionHeading from "@/components/SectionHeading";
 import { Link } from "wouter";
-import { fetchNews, type NewsItem } from "@/lib/microcms";
+import { cmsQueries, useCmsList } from "@/lib/microcms";
 
 const companyInfo = [
   { label: "会社名", value: "リブプロモーション株式会社" },
@@ -30,15 +29,9 @@ const values = [
 ];
 
 export default function Company() {
-  const [newsItems, setNewsItems] = useState<NewsItem[]>([]);
-  const [newsLoading, setNewsLoading] = useState(true);
-
-  useEffect(() => {
-    fetchNews(10)
-      .then((res) => setNewsItems(res.contents))
-      .catch(() => setNewsItems([]))
-      .finally(() => setNewsLoading(false));
-  }, []);
+  const newsQuery = useCmsList(cmsQueries.companyNews);
+  const newsItems = newsQuery.data?.contents ?? [];
+  const newsLoading = newsQuery.isPending;
 
   // microCMSのデータがない場合はデフォルトデータを使用
   const defaultNews = [
@@ -58,7 +51,7 @@ export default function Company() {
         >
           <div className="absolute inset-0 bg-[#3D3D3D]/70" />
           <div className="relative max-w-[1280px] mx-auto px-6 lg:px-10">
-            <SectionHeading en="COMPANY" ja="企業情報" light />
+            <SectionHeading as="h1" en="COMPANY" ja="企業情報" light />
           </div>
         </div>
 
@@ -216,7 +209,7 @@ export default function Company() {
                     <Link key={news.id} href={`/news/${news.id}`}>
                       <div className="flex items-start gap-4 py-4 border-b border-[#E0E0E0] hover:bg-[#F7F7F7] transition-colors px-2 -mx-2 cursor-pointer group">
                         <span className="text-[12px] text-[#999] shrink-0 mt-0.5">
-                          {news.publishedAt ? new Date(news.publishedAt).toLocaleDateString("ja-JP", { year: "numeric", month: "2-digit" }).replace("/", ".") : ""}
+                          {news.publishedAt ? new Date(news.publishedAt).toLocaleDateString("ja-JP", { timeZone: "Asia/Tokyo", year: "numeric", month: "2-digit" }).replace("/", ".") : ""}
                         </span>
                         <span className="text-[11px] font-bold text-[#C8102E] border border-[#C8102E] px-2 py-0.5 shrink-0">{news.category}</span>
                         <span className="text-[14px] text-[#3D3D3D] group-hover:text-[#C8102E] transition-colors">{news.title}</span>

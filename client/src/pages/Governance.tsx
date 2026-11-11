@@ -9,7 +9,7 @@ export default function Governance() {
       <Header />
       <main className="flex-1 pt-[72px]">
         <div className="max-w-[1280px] mx-auto px-6 lg:px-10 py-20">
-          <SectionHeading en="GOVERNANCE" ja="ガバナンス・コンプライアンス" />
+          <SectionHeading as="h1" en="GOVERNANCE" ja="ガバナンス・コンプライアンス" />
           <div className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-8">
             {[
               { title: "プライバシーポリシー", desc: "お客様の個人情報を適切に管理・保護するための方針を定めています。", href: "/privacy-policy" },

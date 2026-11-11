@@ -89,7 +89,7 @@ export default function Contact() {
         {/* Hero */}
         <div className="bg-[#3D3D3D] py-16">
           <div className="max-w-[1280px] mx-auto px-6 lg:px-10">
-            <SectionHeading en="CONTACT" ja="相談・見積りの依頼" light />
+            <SectionHeading as="h1" en="CONTACT" ja="相談・見積りの依頼" light />
             <p className="mt-4 text-[14px] text-[#ccc] max-w-[600px] leading-relaxed">
               サービス内容・費用・対応範囲について、まず話を聞くだけでも構いません。<br />
               2営業日以内に担当者よりご連絡します。

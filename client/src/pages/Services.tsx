@@ -45,7 +45,7 @@ export default function Services() {
         {/* Hero */}
         <div className="bg-[#3D3D3D] py-20">
           <div className="max-w-[1280px] mx-auto px-6 lg:px-10">
-            <SectionHeading en="SERVICE" ja="サービス案内" light />
+            <SectionHeading as="h1" en="SERVICE" ja="サービス案内" light />
             <p className="mt-4 text-[14px] text-[#ccc] max-w-[600px] leading-relaxed">
               セールスと集客の課題を、3つのサービスで解決します。
             </p>

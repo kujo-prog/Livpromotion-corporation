@@ -1,25 +1,18 @@
 /**
  * News Page — ニュース一覧
  */
-import { useEffect, useState } from "react";
 import { Link } from "wouter";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import SectionHeading from "@/components/SectionHeading";
-import { fetchNews, type NewsItem } from "@/lib/microcms";
+import { cmsQueries, useCmsList } from "@/lib/microcms";
 import { ArrowRight, ChevronRight } from "lucide-react";
 
 export default function News() {
-  const [newsItems, setNewsItems] = useState<NewsItem[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(false);
-
-  useEffect(() => {
-    fetchNews(50)
-      .then((res) => setNewsItems(res.contents))
-      .catch(() => setError(true))
-      .finally(() => setLoading(false));
-  }, []);
+  const newsQuery = useCmsList(cmsQueries.news);
+  const newsItems = newsQuery.data?.contents ?? [];
+  const loading = newsQuery.isPending;
+  const error = newsQuery.isError;
 
   return (
     <div className="min-h-screen flex flex-col bg-white font-['Noto_Sans_JP',sans-serif]">
@@ -56,7 +49,7 @@ export default function News() {
                       <div className="shrink-0 mt-0.5">
                         <span className="text-[12px] text-[#999] font-mono">
                           {news.publishedAt
-                            ? new Date(news.publishedAt).toLocaleDateString("ja-JP", {
+                            ? new Date(news.publishedAt).toLocaleDateString("ja-JP", { timeZone: "Asia/Tokyo",
                                 year: "numeric",
                                 month: "2-digit",
                                 day: "2-digit",

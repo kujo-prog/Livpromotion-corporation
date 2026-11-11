@@ -46,7 +46,7 @@ export default function DxStrategy() {
         {/* Hero */}
         <div className="bg-[#F5F5F5] py-16 border-b border-[#E0E0E0]">
           <div className="max-w-[1280px] mx-auto px-6 lg:px-10">
-            <SectionHeading en="DX STRATEGY" ja="DX推進戦略" />
+            <SectionHeading as="h1" en="DX STRATEGY" ja="DX推進戦略" />
             <p className="mt-2 text-[12px] text-[#888] tracking-[0.1em]">デジタルガバナンス・コードに基づく公開情報</p>
           </div>
         </div>

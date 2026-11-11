@@ -9,7 +9,7 @@ import Footer from "@/components/Footer";
 import SectionHeading from "@/components/SectionHeading";
 import { ArrowRight, CheckCircle2, Shield, Heart, Award } from "lucide-react";
 import { Building2, TrendingUp, Tag } from "lucide-react";
-import { fetchCases, fetchNews, type CaseItem, type NewsItem } from "@/lib/microcms";
+import { cmsQueries, useCmsList } from "@/lib/microcms";
 
 function getCategoryColor(category?: string): string {
   const map: Record<string, string> = {
@@ -24,10 +24,10 @@ function getCategoryColor(category?: string): string {
 // Intersection observer hook for scroll animations
 function useInView(threshold = 0.15) {
   const ref = useRef<HTMLDivElement>(null);
-  const [inView, setInView] = useState(false);
+  const [inView, setInView] = useState(true);
   useEffect(() => {
     const el = ref.current;
-    if (!el) return;
+    if (!el || typeof IntersectionObserver === "undefined") return;
     const obs = new IntersectionObserver(([e]) => { if (e.isIntersecting) setInView(true); }, { threshold });
     obs.observe(el);
     return () => obs.disconnect();
@@ -53,28 +53,12 @@ function FadeIn({ children, delay = 0, className = "" }: { children: React.React
 }
 
 export default function Home() {
-  const [heroLoaded, setHeroLoaded] = useState(false);
-  const [cmsCases, setCmsCases] = useState<CaseItem[]>([]);
-  const [latestNews, setLatestNews] = useState<NewsItem[]>([]);
-  const [newsLoading, setNewsLoading] = useState(true);
-
-  useEffect(() => {
-    const timer = setTimeout(() => setHeroLoaded(true), 100);
-    return () => clearTimeout(timer);
-  }, []);
-
-  useEffect(() => {
-    fetchCases(3)
-      .then((res) => setCmsCases(res.contents))
-      .catch(() => setCmsCases([]));
-  }, []);
-
-  useEffect(() => {
-    fetchNews(5)
-      .then((res) => setLatestNews(res.contents))
-      .catch(() => setLatestNews([]))
-      .finally(() => setNewsLoading(false));
-  }, []);
+  const heroLoaded = true;
+  const casesQuery = useCmsList(cmsQueries.homeCases);
+  const newsQuery = useCmsList(cmsQueries.homeNews);
+  const cmsCases = casesQuery.data?.contents ?? [];
+  const latestNews = newsQuery.data?.contents ?? [];
+  const newsLoading = newsQuery.isPending;
 
   return (
     <div className="min-h-screen flex flex-col">
@@ -172,7 +156,7 @@ export default function Home() {
                     <div className="flex items-center gap-4 py-3 hover:bg-[#F7F7F7] transition-colors px-2 -mx-2 cursor-pointer group">
                       <span className="text-[12px] text-[#999] shrink-0 font-mono w-[90px]">
                         {news.publishedAt
-                          ? new Date(news.publishedAt).toLocaleDateString("ja-JP", {
+                          ? new Date(news.publishedAt).toLocaleDateString("ja-JP", { timeZone: "Asia/Tokyo",
                               year: "numeric",
                               month: "2-digit",
                               day: "2-digit",

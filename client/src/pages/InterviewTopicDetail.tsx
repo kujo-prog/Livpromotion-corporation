@@ -1,28 +1,18 @@
 /**
  * InterviewTopicDetail Page — 取材テーマ詳細
  */
-import { useEffect, useState } from "react";
 import { Link, useParams } from "wouter";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import { fetchInterviewTopicById, type InterviewTopicItem } from "@/lib/microcms";
+import { useCmsDetail } from "@/lib/microcms";
 import { ArrowLeft, ChevronRight, Mic } from "lucide-react";
 
 export default function InterviewTopicDetail() {
   const params = useParams<{ id: string }>();
-  const [topic, setTopic] = useState<InterviewTopicItem | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [notFound, setNotFound] = useState(false);
-
-  useEffect(() => {
-    if (!params.id) return;
-    fetchInterviewTopicById(params.id)
-      .then((data) => setTopic(data))
-      .catch((err: Error) => {
-        if (err.message.includes("404")) setNotFound(true);
-      })
-      .finally(() => setLoading(false));
-  }, [params.id]);
+  const topicQuery = useCmsDetail("interview-topics", params.id ?? "");
+  const topic = topicQuery.data;
+  const loading = topicQuery.isPending;
+  const notFound = topic === null;
 
   return (
     <div className="min-h-screen flex flex-col bg-white font-['Noto_Sans_JP',sans-serif]">
@@ -30,6 +20,10 @@ export default function InterviewTopicDetail() {
       <main className="flex-1 pt-[72px]">
         {loading ? (
           <div className="py-32 text-center text-[14px] text-[#999]">読み込み中...</div>
+        ) : topicQuery.isError && !topic ? (
+          <div className="py-32 text-center text-[14px] text-[#999]">
+            コンテンツを読み込めませんでした。しばらくしてから再度お試しください。
+          </div>
         ) : notFound || !topic ? (
           <div className="py-32 text-center">
             <p className="text-[16px] text-[#666] mb-6">取材テーマが見つかりませんでした。</p>

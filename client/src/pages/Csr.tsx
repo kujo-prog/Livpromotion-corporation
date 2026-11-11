@@ -1,7 +1,6 @@
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import { useState, useEffect } from "react";
-import { fetchNewsByCategory, type NewsItem } from "@/lib/microcms";
+import { cmsQueries, useCmsList } from "@/lib/microcms";
 import { Link } from "wouter";
 import { ArrowRight, Calendar, ExternalLink } from "lucide-react";
 
@@ -10,15 +9,9 @@ const CSR_FUTABA_IMAGE = "/manus-storage/csr-futaba_950f6e4f.jpg";
 const CSR_THANKYOU_IMAGE = "/manus-storage/csr-thankyou_5f31bf1e.jpg";
 
 export default function Csr() {
-  const [articles, setArticles] = useState<NewsItem[]>([]);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    fetchNewsByCategory("社会活動", 20)
-      .then((res) => setArticles(res.contents))
-      .catch(() => setArticles([]))
-      .finally(() => setLoading(false));
-  }, []);
+  const newsQuery = useCmsList(cmsQueries.csrNews);
+  const articles = newsQuery.data?.contents ?? [];
+  const loading = newsQuery.isPending;
 
   return (
     <div className="min-h-screen flex flex-col">
@@ -165,7 +158,7 @@ export default function Csr() {
                     <div className="flex items-center gap-1.5 shrink-0">
                       <Calendar size={12} className="text-[#999]" />
                       <span className="text-[12px] text-[#999] w-[90px]">
-                        {new Date(article.publishedAt).toLocaleDateString("ja-JP", {
+                        {new Date(article.publishedAt).toLocaleDateString("ja-JP", { timeZone: "Asia/Tokyo",
                           year: "numeric",
                           month: "2-digit",
                           day: "2-digit",

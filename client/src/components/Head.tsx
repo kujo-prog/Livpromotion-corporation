@@ -1,0 +1,49 @@
+import { useEffect } from "react";
+import { useLocation } from "wouter";
+import { useQueryClient } from "@tanstack/react-query";
+import { getQueryKey } from "@trpc/react-query";
+import { trpc } from "@/lib/trpc";
+import { matchPageRoute, metaForPath, SITE_ORIGIN } from "@shared/site";
+
+export default function Head() {
+  const [location] = useLocation();
+  const queryClient = useQueryClient();
+  useEffect(() => {
+    const sync = () => {
+      const match = matchPageRoute(location);
+      let record: { title?: string; body?: string; description?: string } | null | undefined;
+      if (match?.id && (match.route.key === "newsDetail" || match.route.key === "interviewDetail")) {
+        const endpoint = match.route.key === "newsDetail" ? "news" : "interview-topics";
+        record = queryClient.getQueryData(getQueryKey(trpc.publicCms.get, { endpoint, id: match.id }, "query"));
+      }
+      const meta = metaForPath(location, record, record === null);
+      document.title = meta.title;
+      const setMeta = (key: string, value: string, property = false) => {
+        const attr = property ? "property" : "name";
+        let element = document.head.querySelector<HTMLMetaElement>(`meta[${attr}="${key}"]`);
+        if (!element) { element = document.createElement("meta"); element.setAttribute(attr, key); document.head.appendChild(element); }
+        element.content = value;
+      };
+      setMeta("description", meta.description);
+      setMeta("og:title", meta.title, true);
+      setMeta("og:description", meta.description, true);
+      setMeta("og:type", meta.ogType || "website", true);
+      setMeta("twitter:title", meta.title);
+      setMeta("twitter:description", meta.description);
+      setMeta("robots", meta.noindex || meta.notFound ? "noindex, follow" : "index, follow");
+      const url = meta.canonicalPath ? SITE_ORIGIN + meta.canonicalPath : undefined;
+      let canonical = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+      if (url) {
+        if (!canonical) { canonical = document.createElement("link"); canonical.rel = "canonical"; document.head.appendChild(canonical); }
+        canonical.href = url;
+        setMeta("og:url", url, true);
+      } else {
+        canonical?.remove(); document.head.querySelector('meta[property="og:url"]')?.remove();
+      }
+    };
+    sync();
+    const unsubscribe = queryClient.getQueryCache().subscribe(sync);
+    return unsubscribe;
+  }, [location, queryClient]);
+  return null;
+}

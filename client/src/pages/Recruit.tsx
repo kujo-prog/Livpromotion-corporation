@@ -4,7 +4,7 @@ import SectionHeading from "@/components/SectionHeading";
 import { Link } from "wouter";
 import { Play, ChevronDown } from "lucide-react";
 import { useState, useEffect, useRef } from "react";
-import { fetchJobListings, type JobListingItem } from "@/lib/microcms";
+import { cmsQueries, useCmsList, type JobListingItem } from "@/lib/microcms";
 
 // アコーディオン形式の求人カード
 function JobCard({ job, isOpen, onToggle }: { job: JobListingItem; isOpen: boolean; onToggle: () => void }) {
@@ -105,22 +105,9 @@ const benefits = [
 const cultureVideoTitles = ["社内の雰囲気", "1日の流れ", "先輩社員の声"];
 
 export default function Recruit() {
-  const [cmsJobListings, setCmsJobListings] = useState<JobListingItem[]>([]);
-  const [jobsLoading, setJobsLoading] = useState(true);
+  const jobsQuery = useCmsList(cmsQueries.jobs);
+  const cmsJobListings = jobsQuery.data?.contents ?? [];
   const [openJobId, setOpenJobId] = useState<string | null>(null);
-
-  useEffect(() => {
-    fetchJobListings(20)
-      .then((res) => {
-        if (res.contents.length > 0) {
-          setCmsJobListings(res.contents);
-        } else {
-          setCmsJobListings(fallbackJobListings);
-        }
-      })
-      .catch(() => setCmsJobListings(fallbackJobListings))
-      .finally(() => setJobsLoading(false));
-  }, []);
 
   const jobListings = cmsJobListings.length > 0 ? cmsJobListings : fallbackJobListings;
 
@@ -135,7 +122,7 @@ export default function Recruit() {
         >
           <div className="absolute inset-0 bg-[#3D3D3D]/75" />
           <div className="relative max-w-[1280px] mx-auto px-6 lg:px-10">
-            <SectionHeading en="RECRUIT" ja="採用情報" light />
+            <SectionHeading as="h1" en="RECRUIT" ja="採用情報" light />
             <p className="mt-4 text-[18px] lg:text-[24px] font-bold text-white max-w-[700px] leading-relaxed">
               学歴・コネ・スキル不問。<br />
               <span className="text-[#C8102E]">営業力</span>が、最高のスタートライン。

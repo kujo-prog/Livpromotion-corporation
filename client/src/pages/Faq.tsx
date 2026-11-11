@@ -1,7 +1,6 @@
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import SectionHeading from "@/components/SectionHeading";
-import { useState } from "react";
 import { ChevronDown } from "lucide-react";
 
 const faqs = [
@@ -48,23 +47,18 @@ const faqs = [
 ];
 
 function FaqItem({ q, a }: { q: string; a: string }) {
-  const [open, setOpen] = useState(false);
   return (
-    <div className="border-b border-[#E0E0E0]">
-      <button
-        className="w-full flex items-start justify-between gap-4 py-5 text-left"
-        onClick={() => setOpen(!open)}
-      >
+    <details className="group border-b border-[#E0E0E0]">
+      <summary className="w-full flex items-start justify-between gap-4 py-5 text-left cursor-pointer list-none [&::-webkit-details-marker]:hidden">
         <span className="flex items-start gap-3">
           <span className="text-[#C8102E] font-bold text-[14px] mt-0.5 shrink-0">Q.</span>
           <span className="text-[15px] font-medium text-[#3D3D3D]">{q}</span>
         </span>
         <ChevronDown
           size={18}
-          className={`shrink-0 mt-0.5 text-[#999] transition-transform duration-200 ${open ? "rotate-180" : ""}`}
+          className="shrink-0 mt-0.5 text-[#999] transition-transform duration-200 group-open:rotate-180"
         />
-      </button>
-      {open && (
+      </summary>
         <div className="pb-5 pl-7 pr-6">
           <span className="text-[#C8102E] font-bold text-[14px] mr-2">A.</span>
           <span className="text-[14px] text-[#666] leading-relaxed">
@@ -73,8 +67,7 @@ function FaqItem({ q, a }: { q: string; a: string }) {
             ))}
           </span>
         </div>
-      )}
-    </div>
+    </details>
   );
 }
 
@@ -85,7 +78,7 @@ export default function Faq() {
       <main className="flex-1 pt-[72px]">
         <div className="bg-[#F7F7F7] py-16">
           <div className="max-w-[1280px] mx-auto px-6 lg:px-10">
-            <SectionHeading en="FAQ" ja="よくあるご質問" />
+            <SectionHeading as="h1" en="FAQ" ja="よくあるご質問" />
             <p className="mt-4 text-[14px] text-[#666]">各カテゴリ別によくいただくご質問をまとめました。</p>
           </div>
         </div>
