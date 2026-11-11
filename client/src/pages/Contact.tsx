@@ -92,7 +92,9 @@ export default function Contact() {
             <SectionHeading as="h1" en="CONTACT" ja="相談・見積りの依頼" light />
             <p className="mt-4 text-[14px] text-[#ccc] max-w-[600px] leading-relaxed">
               サービス内容・費用・対応範囲について、まず話を聞くだけでも構いません。<br />
-              2営業日以内に担当者よりご連絡します。
+              2営業日以内に担当者よりご連絡します。<br />
+              対応できる地域・日程・人数は、サービスと案件の条件を確認のうえご案内します。<br />
+              セールスプロモーションは、現在、ご紹介によるご相談のみ受け付けています。
             </p>
           </div>
         </div>
@@ -101,7 +103,7 @@ export default function Contact() {
         <div className="border-b border-[#E0E0E0] bg-white">
           <div className="max-w-[1280px] mx-auto px-6 lg:px-10 py-5">
             <div className="flex flex-wrap gap-8">
-              {["Pマーク取得企業", "ひろしま健康経営 健康づくり優良事業所", "全国対応可能", "2営業日以内に返信"].map((t) => (
+              {["Pマーク取得企業", "ひろしま健康経営 健康づくり優良事業所", "全国から相談可能", "2営業日以内に返信"].map((t) => (
                 <div key={t} className="flex items-center gap-2 text-[13px] text-[#666]">
                   <span className="w-1.5 h-1.5 bg-[#C8102E] rounded-full" />
                   {t}

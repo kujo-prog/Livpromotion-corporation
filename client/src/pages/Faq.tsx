@@ -2,7 +2,23 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import SectionHeading from "@/components/SectionHeading";
 import { ChevronDown } from "lucide-react";
-import { faqs } from "@shared/faq-content";
+import { Link } from "wouter";
+import { faqs, FAQ_UPDATED_DATE } from "@shared/faq-content";
+
+const categoryLinks: Record<string, { text: string; href: string }[]> = {
+  "サービスについて": [
+    { text: "サービス内容・料金を見る", href: "/services" },
+    { text: "相談・見積りを依頼する", href: "/contact" },
+  ],
+  "採用情報について": [
+    { text: "採用情報を見る", href: "/recruit" },
+  ],
+  "企業情報について": [
+    { text: "企業情報を見る", href: "/company" },
+    { text: "個人情報保護の方針を見る", href: "/privacy-policy" },
+    { text: "情報セキュリティ基本方針を見る", href: "/security-policy" },
+  ],
+};
 
 function FaqItem({ q, a }: { q: string; a: string }) {
   return (
@@ -38,6 +54,7 @@ export default function Faq() {
           <div className="max-w-[1280px] mx-auto px-6 lg:px-10">
             <SectionHeading as="h1" en="FAQ" ja="よくあるご質問" />
             <p className="mt-4 text-[14px] text-[#666]">各カテゴリ別によくいただくご質問をまとめました。</p>
+            <time dateTime={FAQ_UPDATED_DATE} className="block mt-4 text-[12px] text-[#999]">最終更新日：{FAQ_UPDATED_DATE}</time>
           </div>
         </div>
         <div className="max-w-[900px] mx-auto px-6 lg:px-10 py-16">
@@ -46,6 +63,13 @@ export default function Faq() {
               <div className="flex items-center gap-3 mb-6">
                 <div className="w-1 h-6 bg-[#C8102E]" />
                 <h3 className="text-[16px] font-bold text-[#3D3D3D]">{section.category}</h3>
+              </div>
+              <div className="flex flex-wrap gap-x-6 gap-y-3 mb-6">
+                {(categoryLinks[section.category] || []).map((link) => (
+                  <Link key={link.href} href={link.href} className="text-[13px] text-[#C8102E] underline underline-offset-4 hover:text-[#A00D24] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">
+                    {link.text}
+                  </Link>
+                ))}
               </div>
               {section.items.map((item) => (
                 <FaqItem key={item.q} q={item.q} a={item.a} />

@@ -352,7 +352,7 @@ describe("structured data: original services, offers and FAQ", () => {
     }
   );
 
-  it("preserves all 25 FAQ question/answer strings verbatim, including every paragraph break", () => {
+  it("preserves all 29 FAQ strings and original 25 paragraph breaks, including the four exact approved single-paragraph additions", () => {
     const graph = requiredGraph("/faq");
     const expected = faqs.flatMap(section =>
       section.items.map(item => ({
@@ -361,16 +361,52 @@ describe("structured data: original services, offers and FAQ", () => {
         acceptedAnswer: { "@type": "Answer", text: item.a },
       }))
     );
-    expect(expected).toHaveLength(25);
+    const approvedAdditions = [
+      {
+        q: "セールスプロモーションの新規依頼は受け付けていますか？",
+        a: "セールスプロモーションは、現在、ご紹介によるご依頼のみ対応しています。具体的な対応の可否や費用は、業務内容・地域・日程・必要人数などを確認したうえでご案内します。",
+      },
+      {
+        q: "ホームページ制作・運用の料金はいくらですか？",
+        a: "ホームページ制作は、3ページまでの構成で初期費用150,000円〜、月額費用10,000円〜です（いずれも税抜き）。具体的な制作内容と費用は、サービス案内の料金を目安に、ご相談内容に応じて個別にお見積もりします。",
+      },
+      {
+        q: "LP（ランディングページ）制作の料金はいくらですか？",
+        a: "LP（ランディングページ）制作は、1ページ集中型で初期費用88,000円〜、月額費用8,000円〜です（いずれも税抜き）。具体的な制作内容と費用は、ご相談内容に応じて個別にお見積もりします。",
+      },
+      {
+        q: "人材育成サービスの料金はいくらですか？",
+        a: "人材育成サービスは、初期費用550,000円〜、月額費用10,000円〜です（いずれも税抜き）。費用は訪問回数・内容により異なるため、ご希望を確認したうえで個別にお見積もりします。",
+      },
+    ];
+    expect(faqs.map(section => section.items.length)).toEqual([12, 10, 7]);
+    expect(expected).toHaveLength(29);
+    expect(new Set(expected.map(item => item.name)).size).toBe(29);
+    expect(faqs[0]!.items.slice(8)).toEqual(approvedAdditions);
+    expect(expected.slice(8, 12)).toEqual(
+      approvedAdditions.map(item => ({
+        "@type": "Question",
+        name: item.q,
+        acceptedAnswer: { "@type": "Answer", text: item.a },
+      }))
+    );
+    expect(faqs[0]!.items[4]!.a).toBe(
+      "料金は、サービス案内に掲載した料金を目安に、ご依頼内容に応じて個別にお見積もりします。初回のご相談とお見積もりは無料です。\n\n費用は、業務内容、必要人数、稼働日数、稼働時間、実施地域、スタッフに求められる経験やスキル、事前研修の内容などによって変わります。\n\nご契約前に、業務範囲と費用の内訳をご説明します。具体的な依頼内容が決まっていない段階でも、お気軽にご相談ください。"
+    );
     expect(onlyNode(graph, "FAQPage").mainEntity).toEqual(expected);
     expect(
       JSON.parse(serializeStructuredData(graph))["@graph"].find(
         (node: JsonLdNode) => node["@type"] === "FAQPage"
       ).mainEntity
     ).toEqual(expected);
+    const originalItems = [...expected.slice(0, 8), ...expected.slice(12)];
+    expect(originalItems).toHaveLength(25);
     expect(
-      expected.every(item => item.acceptedAnswer.text.includes("\n\n"))
+      originalItems.every(item => item.acceptedAnswer.text.includes("\n\n"))
     ).toBe(true);
+    for (const item of expected.slice(8, 12)) {
+      expect(item.acceptedAnswer.text).not.toMatch(/[\r\n]/);
+    }
   });
 });
 
