@@ -4,6 +4,8 @@ import { useQueryClient } from "@tanstack/react-query";
 import { getQueryKey } from "@trpc/react-query";
 import { trpc } from "@/lib/trpc";
 import { matchPageRoute, metaForPath, SITE_ORIGIN } from "@shared/site";
+import type { NewsItem } from "@shared/cms";
+import { buildStructuredData, serializeStructuredData } from "@shared/structured-data";
 
 export default function Head() {
   const [location] = useLocation();
@@ -40,6 +42,12 @@ export default function Head() {
       } else {
         canonical?.remove(); document.head.querySelector('meta[property="og:url"]')?.remove();
       }
+      const graph = buildStructuredData(location, meta, match?.route.key === "newsDetail" ? record as NewsItem | null | undefined : undefined);
+      let structured = document.head.querySelector<HTMLScriptElement>('script#site-structured-data');
+      if (graph) {
+        if (!structured) { structured = document.createElement("script"); structured.id = "site-structured-data"; structured.type = "application/ld+json"; document.head.appendChild(structured); }
+        structured.textContent = serializeStructuredData(graph);
+      } else structured?.remove();
     };
     sync();
     const unsubscribe = queryClient.getQueryCache().subscribe(sync);

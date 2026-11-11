@@ -1,5 +1,6 @@
 import type { HeadMeta } from "../shared/site";
 import { SITE_NAME, SITE_ORIGIN } from "../shared/site";
+import { serializeStructuredData } from "../shared/structured-data";
 import superjson from "superjson";
 
 export function escapeHtml(value: string): string {
@@ -23,6 +24,9 @@ export function buildHeadTags(meta: HeadMeta): string {
     `<meta name="robots" content="${meta.noindex || meta.notFound ? "noindex, follow" : "index, follow"}" />`,
   ];
   if (url) tags.push(`<link rel="canonical" href="${escapeHtml(url)}" />`, `<meta property="og:url" content="${escapeHtml(url)}" />`);
+  if (meta.structuredData && !meta.noindex && !meta.notFound) {
+    tags.push(`<script type="application/ld+json" id="site-structured-data">${serializeStructuredData(meta.structuredData)}</script>`);
+  }
   return tags.join("\n");
 }
 export function composeHtml(template: string, html: string, head: HeadMeta, state: unknown): string {

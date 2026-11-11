@@ -5,6 +5,7 @@ import { httpBatchLink } from "@trpc/client";
 import superjson from "superjson";
 import { trpc } from "@/lib/trpc";
 import { metaForPath, matchPageRoute } from "@shared/site";
+import { buildStructuredData } from "@shared/structured-data";
 import { prefetchContentForPath, type CmsLoader } from "./ssr/content";
 import App from "./App";
 
@@ -17,6 +18,7 @@ export async function render(url: string, load: CmsLoader) {
   // Do not query CMS for unknown paths, assets, API or any private data.
   const content = matched ? await prefetchContentForPath(ssrPath, queryClient, load) : {};
   const head = metaForPath(ssrPath, content.newsDetail || content.interviewDetail, content.notFound);
+  head.structuredData = buildStructuredData(ssrPath, head, content.newsDetail);
   const trpcClient = trpc.createClient({ links: [httpBatchLink({ url: "/api/trpc", transformer: superjson })] });
   try {
     const html = renderToString(

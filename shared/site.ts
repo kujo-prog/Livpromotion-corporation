@@ -1,4 +1,5 @@
 // Public navigation, SSR classification and sitemap share one explicit route registry.
+import type { JsonLdGraph } from "./structured-data";
 export const SITE_ORIGIN = "https://livpromotion.com";
 export const SITE_NAME = "リブプロモーション株式会社";
 export const SITE_DESCRIPTION = "リブプロモーションは、セールスプロモーション・Web制作・人材育成の3つの軸で、企業の売上と集客を支援します。";
@@ -41,7 +42,7 @@ export function matchPageRoute(pathname: string): { route: PageRoute; id?: strin
   return undefined;
 }
 
-export type HeadMeta = { title: string; description: string; canonicalPath?: string; ogType?: "website" | "article"; noindex?: boolean; notFound?: boolean };
+export type HeadMeta = { title: string; description: string; canonicalPath?: string; ogType?: "website" | "article"; noindex?: boolean; notFound?: boolean; structuredData?: JsonLdGraph };
 export function metaForPath(path: string, article?: { title?: string; body?: string; description?: string } | null, missing = false): HeadMeta {
   const matched = matchPageRoute(path);
   if (!matched || matched.route.key === "notFound" || missing) {
