@@ -3,6 +3,14 @@ import type { JsonLdGraph } from "./structured-data";
 export const SITE_ORIGIN = "https://livpromotion.com";
 export const SITE_NAME = "リブプロモーション株式会社";
 export const SITE_DESCRIPTION = "リブプロモーションは、セールスプロモーション・Web制作・人材育成の3つの軸で、企業の売上と集客を支援します。";
+export type OgImage = { url: string; type: "image/png"; width: 1200; height: 630; alt: string };
+// Owner-approved, byte-identical static cards. Share URLs never expire or redirect.
+export const OG_IMAGES: Record<"default" | "services" | "faq" | "news", OgImage> = {
+  default: { url: `${SITE_ORIGIN}/og/og-default-v1.png`, type: "image/png", width: 1200, height: 630, alt: "リブプロモーション株式会社。セールスと集客ができれば、怖いものはない。" },
+  services: { url: `${SITE_ORIGIN}/og/og-services-v1.png`, type: "image/png", width: 1200, height: 630, alt: "リブプロモーション株式会社。売上と集客を支える、3つのサービス。" },
+  faq: { url: `${SITE_ORIGIN}/og/og-faq-v1.png`, type: "image/png", width: 1200, height: 630, alt: "リブプロモーション株式会社。よくある質問。サービス・採用・企業情報について。" },
+  news: { url: `${SITE_ORIGIN}/og/og-news-v1.png`, type: "image/png", width: 1200, height: 630, alt: "リブプロモーション株式会社。お知らせ。ニュース・活動情報。" },
+};
 export const PAGE_ROUTES = [
   { path: "/", key: "home", label: "セールスと集客のプロフェッショナル", description: SITE_DESCRIPTION, indexable: true },
   { path: "/services", key: "services", label: "サービス案内・料金", description: "セールスプロモーション、ホームページ制作・運用、人材育成の3つのサービスをご案内します。ホームページ制作は15万円〜、月額管理費1万円〜。表示価格は税抜きです。", indexable: true },
@@ -42,7 +50,7 @@ export function matchPageRoute(pathname: string): { route: PageRoute; id?: strin
   return undefined;
 }
 
-export type HeadMeta = { title: string; description: string; canonicalPath?: string; ogType?: "website" | "article"; noindex?: boolean; notFound?: boolean; structuredData?: JsonLdGraph };
+export type HeadMeta = { title: string; description: string; canonicalPath?: string; ogType?: "website" | "article"; ogImage?: OgImage; noindex?: boolean; notFound?: boolean; structuredData?: JsonLdGraph };
 export function metaForPath(path: string, article?: { title?: string; body?: string; description?: string } | null, missing = false): HeadMeta {
   const matched = matchPageRoute(path);
   if (!matched || matched.route.key === "notFound" || missing) {
@@ -59,6 +67,7 @@ export function metaForPath(path: string, article?: { title?: string; body?: str
     description: excerpt ? Array.from(excerpt).slice(0, 160).join("") : route.description,
     canonicalPath,
     ogType: route.key === "newsDetail" ? "article" : "website",
+    ogImage: route.indexable ? OG_IMAGES[route.key === "services" ? "services" : route.key === "faq" ? "faq" : route.key === "news" || route.key === "newsDetail" ? "news" : "default"] : undefined,
     noindex: !route.indexable,
   };
 }

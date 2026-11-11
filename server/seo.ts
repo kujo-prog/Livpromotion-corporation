@@ -10,6 +10,7 @@ export function buildHeadTags(meta: HeadMeta): string {
   const title = escapeHtml(meta.title);
   const description = escapeHtml(meta.description);
   const url = meta.canonicalPath ? SITE_ORIGIN + meta.canonicalPath : undefined;
+  const image = !meta.noindex && !meta.notFound ? meta.ogImage : undefined;
   const tags = [
     `<title>${title}</title>`,
     `<meta name="description" content="${description}" />`,
@@ -18,11 +19,20 @@ export function buildHeadTags(meta: HeadMeta): string {
     `<meta property="og:type" content="${meta.ogType || "website"}" />`,
     `<meta property="og:locale" content="ja_JP" />`,
     `<meta property="og:site_name" content="${escapeHtml(SITE_NAME)}" />`,
-    `<meta name="twitter:card" content="summary" />`,
+    `<meta name="twitter:card" content="${image ? "summary_large_image" : "summary"}" />`,
     `<meta name="twitter:title" content="${title}" />`,
     `<meta name="twitter:description" content="${description}" />`,
     `<meta name="robots" content="${meta.noindex || meta.notFound ? "noindex, follow" : "index, follow"}" />`,
   ];
+  if (image) tags.push(
+    `<meta property="og:image" content="${escapeHtml(String(image.url))}" />`,
+    `<meta property="og:image:type" content="${escapeHtml(String(image.type))}" />`,
+    `<meta property="og:image:width" content="${escapeHtml(String(image.width))}" />`,
+    `<meta property="og:image:height" content="${escapeHtml(String(image.height))}" />`,
+    `<meta property="og:image:alt" content="${escapeHtml(String(image.alt))}" />`,
+    `<meta name="twitter:image" content="${escapeHtml(String(image.url))}" />`,
+    `<meta name="twitter:image:alt" content="${escapeHtml(String(image.alt))}" />`,
+  );
   if (url) tags.push(`<link rel="canonical" href="${escapeHtml(url)}" />`, `<meta property="og:url" content="${escapeHtml(url)}" />`);
   if (meta.structuredData && !meta.noindex && !meta.notFound) {
     tags.push(`<script type="application/ld+json" id="site-structured-data">${serializeStructuredData(meta.structuredData)}</script>`);

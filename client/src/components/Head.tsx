@@ -30,6 +30,27 @@ export default function Head() {
       setMeta("og:title", meta.title, true);
       setMeta("og:description", meta.description, true);
       setMeta("og:type", meta.ogType || "website", true);
+      // Only OGP/X image fields are normalized. Existing unrelated head data
+      // and JSON-LD remain owned by their unchanged synchronization below.
+      const setImageMeta = (key: string, value: string | undefined, property = false) => {
+        const elements = Array.from(document.head.querySelectorAll<HTMLMetaElement>(`meta[property="${key}"],meta[name="${key}"]`));
+        if (value === undefined) { elements.forEach(element => element.remove()); return; }
+        const element = elements.shift() || document.createElement("meta");
+        element.setAttribute(property ? "property" : "name", key);
+        element.removeAttribute(property ? "name" : "property");
+        element.content = value;
+        if (!element.parentNode) document.head.appendChild(element);
+        elements.forEach(duplicate => duplicate.remove());
+      };
+      const image = !meta.noindex && !meta.notFound ? meta.ogImage : undefined;
+      setImageMeta("og:image", image?.url, true);
+      setImageMeta("og:image:type", image?.type, true);
+      setImageMeta("og:image:width", image ? String(image.width) : undefined, true);
+      setImageMeta("og:image:height", image ? String(image.height) : undefined, true);
+      setImageMeta("og:image:alt", image?.alt, true);
+      setImageMeta("twitter:image", image?.url);
+      setImageMeta("twitter:image:alt", image?.alt);
+      setImageMeta("twitter:card", image ? "summary_large_image" : "summary");
       setMeta("twitter:title", meta.title);
       setMeta("twitter:description", meta.description);
       setMeta("robots", meta.noindex || meta.notFound ? "noindex, follow" : "index, follow");
