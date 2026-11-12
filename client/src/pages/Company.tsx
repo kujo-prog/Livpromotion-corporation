@@ -197,7 +197,7 @@ export default function Company() {
                 <SectionHeading en="NEWS" ja="ニュース・プレスリリース" />
                 <Link href="/news">
                   <span className="hidden md:flex items-center gap-1 text-[12px] font-bold text-[#C8102E] hover:gap-2 transition-all whitespace-nowrap">
-                    すべて見る →
+                    お知らせ一覧を見る →
                   </span>
                 </Link>
               </div>

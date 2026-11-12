@@ -141,7 +141,7 @@ export default function Home() {
               </div>
               <Link href="/news">
                 <span className="flex items-center gap-1 text-[12px] font-bold text-[#C8102E] hover:gap-2 transition-all whitespace-nowrap">
-                  すべて見る <ArrowRight size={12} />
+                  お知らせ一覧を見る <ArrowRight size={12} />
                 </span>
               </Link>
             </div>
@@ -193,6 +193,7 @@ export default function Home() {
                   title: "売れるセールスプロモーション",
                   titleNode: (<><span className="text-[#C8102E] text-[22px] font-black">売れる</span>セールスプロモーション</>),
                  sub: "Sales Promotion",
+                 linkText: "セールスプロモーションの詳細",
                  desc: "携帯キャリアショップ向けのイベント企画・運営。販売員育成から当日運営まで一括対応。",
                   image: "/manus-storage/service_sales_580a1afe.jpg",
                 },
@@ -201,6 +202,7 @@ export default function Home() {
                  title: "売れるホームページ制作・運用",
                   titleNode: (<><span className="text-[#C8102E] text-[22px] font-black">売れる</span>ホームページ制作・運用</>),
                  sub: "Web Production",
+                 linkText: "ホームページ制作・運用の詳細",
                  desc: "制作費15万円〜・月額1万円〜の集客ホームページ。SEO対策・更新・分析まで代行。",
                   image: "/manus-storage/service_web_fe02ed0a.jpg",
                 },
@@ -209,6 +211,7 @@ export default function Home() {
                   title: "売れる人材育成",
                   titleNode: (<><span className="text-[#C8102E] text-[22px] font-black">売れる</span>人材育成</>),
                  sub: "HR Development",
+                 linkText: "人材育成の詳細",
                   desc: "ニューロマーケティング認定コンサルタントが、脳科学に基づく再現性の高い営業スキルを体系的に伝承します。",
                   image: "/manus-storage/recruit_team_fixed_e7858a31.png",
                 },
@@ -228,7 +231,7 @@ export default function Home() {
                     <p className="text-[13px] text-[#666] leading-relaxed">{s.desc}</p>
                     <Link href="/services">
                       <span className="inline-flex items-center gap-1 mt-5 text-[12px] font-bold text-[#C8102E] hover:gap-2 transition-all">
-                        詳しく見る <ArrowRight size={12} />
+                        {s.linkText} <ArrowRight size={12} />
                       </span>
                     </Link>
                   </div>
