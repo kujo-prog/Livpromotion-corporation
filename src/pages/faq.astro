@@ -1,0 +1,76 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Cta from '../components/Cta.astro';
+import { FAQ_CATEGORIES, type FaqCategory } from '../consts';
+import { breadcrumb, faqPage, plain, webPage } from '../lib/jsonld';
+
+const title = 'よくある質問';
+const description = '営業の成約率、商談化、新人育成、属人化、KPI、AI活用など、営業の悩みに対する考え方と手順を、質問と答えの形でまとめています。サービスと会社についての質問にもお答えします。';
+const crumbs = [{ name: 'トップ', path: '/' }, { name: title, path: '/faq/' }];
+
+const all = (await getCollection('faq')).sort((a, b) => a.data.order - b.data.order);
+const items = await Promise.all(all.map(async (e) => ({ e, Content: (await render(e)).Content })));
+const cats = Object.keys(FAQ_CATEGORIES) as FaqCategory[];
+const updated = new Date(Math.max(...all.map((e) => e.data.updated.getTime())));
+const fmt = (d: Date) => `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`;
+const ld = faqPage(Astro.site!, '/faq/', all.map((e) => ({ question: e.data.question, answer: plain(e.body ?? '') })));
+---
+
+<Base title={title} description={description} jsonld={[webPage(Astro.site!, { path: '/faq/', title, description }), breadcrumb(Astro.site!, crumbs), ld]}>
+  <PageHero en="FAQ" title="営業の問いに、一つずつ答える。" lead="営業に悩む方がよく抱える問いを集め、考え方と手順をまとめました。当社の考え方に依る部分は「当社では」と明記しています。" crumbs={crumbs} />
+
+  <section class="section--tight">
+    <div class="wrap faq-layout">
+      <nav class="faq-nav" aria-label="カテゴリ">
+        <ul>
+          {cats.map((c) => (<li><a class="link" href={`#${c}`}>{FAQ_CATEGORIES[c].label}</a></li>))}
+        </ul>
+        <p class="mono" style="margin-top:32px">最終更新 <time datetime={updated.toISOString()}>{fmt(updated)}</time></p>
+      </nav>
+      <div>
+        {cats.map((c) => {
+          const list = items.filter((i) => i.e.data.category === c);
+          return (
+            <section class="faq-cat" id={c} aria-labelledby={`${c}-h`}>
+              <p class="label">{FAQ_CATEGORIES[c].en}</p>
+              <h2 class="h-section" id={`${c}-h`} style="margin:16px 0 32px">{FAQ_CATEGORIES[c].label}</h2>
+              <div class="faq">
+                {list.map(({ e, Content }, i) => (
+                  <details id={e.id} name={`faq-${c}`}>
+                    <summary>
+                      <span class="mono">Q.{String(i + 1).padStart(2, '0')}</span>
+                      <h3 style="font:inherit;letter-spacing:inherit">{e.data.question}</h3>
+                      <span class="faq__icon" aria-hidden="true"></span>
+                    </summary>
+                    <div class="faq__a"><Content /></div>
+                  </details>
+                ))}
+              </div>
+            </section>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+  <Cta />
+</Base>
+
+<script>
+  // #id つきで開いたとき、該当の質問を開く
+  const open = () => {
+    const el = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (el instanceof HTMLDetailsElement) el.open = true;
+  };
+  open();
+  addEventListener('hashchange', open);
+</script>
+
+<style>
+  .faq-layout { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: 48px 24px; }
+  .faq-nav { position: sticky; top: calc(var(--header-h) + 32px); align-self: start; }
+  .faq-nav li + li { margin-top: 16px; }
+  .faq-cat + .faq-cat { margin-top: clamp(72px, 10vw, 140px); }
+  @media (max-width: 828px) { .faq-layout { grid-template-columns: 1fr; } .faq-nav { position: static; } }
+</style>

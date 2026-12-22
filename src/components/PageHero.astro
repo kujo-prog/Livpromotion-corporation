@@ -1,0 +1,17 @@
+---
+interface Props { en: string; title: string; lead?: string; crumbs: { name: string; path: string }[] }
+const { en, title, lead, crumbs } = Astro.props;
+---
+
+<section class="page-hero">
+  <div class="wrap">
+    <nav aria-label="パンくず">
+      <ol class="crumbs mono">
+        {crumbs.map((c, i) => <li>{i < crumbs.length - 1 ? <a href={c.path}>{c.name}</a> : <span aria-current="page">{c.name}</span>}</li>)}
+      </ol>
+    </nav>
+    <p class="label" data-reveal>{en}</p>
+    <h1 data-reveal>{title}</h1>
+    {lead && <p class="lead" data-reveal>{lead}</p>}
+  </div>
+</section>

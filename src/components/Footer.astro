@@ -1,0 +1,34 @@
+---
+import { NAV, SITE, COMPANY } from '../consts';
+const year = new Date().getFullYear();
+---
+
+<footer class="footer night">
+  <div class="wrap">
+    <p class="footer__big" aria-hidden="true">Invent Sales<i>.</i></p>
+    <div class="footer__cols">
+      <div>
+        <h2 class="mono">Company</h2>
+        <p>{SITE.name}</p>
+        <address class="footer__addr">
+          〒{COMPANY.postalCode} {COMPANY.region}{COMPANY.locality}<br />{COMPANY.street}
+        </address>
+      </div>
+      <nav class="footer__nav" aria-label="フッター">
+        <h2 class="mono">Contents</h2>
+        <ul>
+          {NAV.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+          <li><a href="/contact/">相談する</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2 class="mono">Mission</h2>
+        <p class="mincho" style="font-size:1.25rem;line-height:1.9">営業で、<br />世界の挑戦を加速する。</p>
+      </div>
+    </div>
+    <div class="footer__bottom mono">
+      <span>© {year} {SITE.nameEn}</span>
+      <span><a href="/rss.xml">RSS</a>　<a href="/llms.txt">llms.txt</a>　<a href="/sitemap-index.xml">Sitemap</a></span>
+    </div>
+  </div>
+</footer>

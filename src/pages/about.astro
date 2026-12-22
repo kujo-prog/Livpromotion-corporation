@@ -1,0 +1,92 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionHead from '../components/SectionHead.astro';
+import Cta from '../components/Cta.astro';
+import { COMPANY, MVV, VALUES } from '../consts';
+import { breadcrumb, webPage } from '../lib/jsonld';
+
+const title = '私たちについて';
+const description = 'リブプロモーション株式会社の Mission・Vision・Value と会社概要。営業で、世界の挑戦を加速する。営業を研究し、発明する会社です。';
+const crumbs = [{ name: 'トップ', path: '/' }, { name: title, path: '/about/' }];
+const order = [
+  ['法令・契約・権利・安全', '適用されるルールを守り、個人情報、機密情報、知的財産を保護します。'],
+  ['顧客の利益と信頼', '支援先企業にとっての実益と、その先の買い手が納得して選べることを守ります。短期の成約のために、重要な条件の説明を省いたり、過度に勧誘したりしません。'],
+  ['検証の誠実さ', '成果を裏づける根拠、比較条件、件数、限界を示します。情報が足りない場合は、仮説として扱い、確かめ方を示します。'],
+  ['成果の持続性とチームでの再現性', 'お客様が使い続けられ、別の担当者にも引き継げる方法を選びます。その条件を満たす範囲で、速度、費用、規模を最適化します。'],
+];
+---
+
+<Base title={title} description={description} jsonld={[webPage(Astro.site!, { path: '/about/', title, description, type: 'AboutPage' }), breadcrumb(Astro.site!, crumbs)]}>
+  <PageHero en="About" title="営業を研究し、発明する会社。" lead="私たちは、営業の方法を経験や勘のまま渡しません。現場で確かめ、条件を添えて、使い続けられる形にして届けます。" crumbs={crumbs} />
+
+  <section class="section--tight">
+    <div class="wrap">
+      <dl class="mvv">
+        <div data-reveal>
+          <dt class="label">Mission</dt>
+          <dd class="mincho mvv__big">{MVV.mission}</dd>
+        </div>
+        <div data-reveal>
+          <dt class="label">Vision</dt>
+          <dd class="mincho mvv__big">{MVV.vision}</dd>
+        </div>
+        <div data-reveal>
+          <dt class="label">Near-term Vision</dt>
+          <dd class="mvv__mid">{MVV.visionNear}</dd>
+          <dd class="mvv__note">{MVV.statement}</dd>
+          <dd class="mono" style="margin-top:20px;text-transform:none">※「世界で一番」は当社が目指す姿を表す言葉であり、現時点の順位や実績を示すものではありません。</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <SectionHead en="Values" index="05 Values">5つの Value</SectionHead>
+      <ol class="rows">
+        {VALUES.map((v) => (
+          <li class="row" data-reveal>
+            <span class="mono row__no">{v.no}</span>
+            <h3 class="row__title">{v.title}<span class="row__en">{v.en}</span></h3>
+            <p class="row__body">{v.body}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section night">
+    <div class="wrap">
+      <SectionHead en="Decision Order" index="Priority 1 → 4">迷ったときの、判断の順番。</SectionHead>
+      <ol class="rows">
+        {order.map(([t, b], i) => (
+          <li class="row" data-reveal>
+            <span class="mono row__no">{String(i + 1).padStart(2, '0')}</span>
+            <h3 class="row__title">{t}</h3>
+            <p class="row__body">{b}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" id="company">
+    <div class="wrap">
+      <SectionHead en="Company" index="Overview">会社概要</SectionHead>
+      <dl class="dl" data-reveal>
+        {COMPANY.rows.map(([k, v]) => (<div><dt>{k}</dt><dd>{v}</dd></div>))}
+      </dl>
+    </div>
+  </section>
+  <Cta />
+</Base>
+
+<style>
+  .mvv > div { padding-block: clamp(40px, 6vw, 80px); border-top: 1px solid var(--line); display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: 16px 24px; }
+  .mvv dd { grid-column: 2; }
+  .mvv__big { font-size: clamp(1.75rem, 4.4vw, 3.75rem); line-height: 1.5; }
+  .mvv__mid { font-size: clamp(1.25rem, 2.3vw, 2rem); font-weight: 700; line-height: 1.8; }
+  .mvv__note { margin-top: 24px; max-width: 34em; color: var(--ink-soft); }
+  @media (max-width: 828px) { .mvv > div { grid-template-columns: 1fr; } .mvv dd { grid-column: 1; } }
+</style>

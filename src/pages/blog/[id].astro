@@ -1,0 +1,57 @@
+---
+import Base from '../../layouts/Base.astro';
+import Cta from '../../components/Cta.astro';
+import { formatDate, getPosts, renderLocal, type Post } from '../../lib/blog';
+import { blogPosting, breadcrumb } from '../../lib/jsonld';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post) => ({ params: { id: post.id }, props: { post } }));
+}
+
+interface Props { post: Post }
+const { post } = Astro.props;
+const path = `/blog/${post.id}/`;
+const crumbs = [{ name: 'トップ', path: '/' }, { name: 'ブログ', path: '/blog/' }, { name: post.title, path }];
+const Local = post.source === 'local' && post.entryId ? (await renderLocal(post.entryId)).Content : null;
+const site = Astro.site!;
+---
+
+<Base
+  title={post.title}
+  description={post.description}
+  type="article"
+  image={post.image?.url}
+  publishedAt={post.publishedAt}
+  updatedAt={post.updatedAt}
+  jsonld={[blogPosting(site, { path, title: post.title, description: post.description, publishedAt: post.publishedAt, updatedAt: post.updatedAt, image: post.image?.url }), breadcrumb(site, crumbs)]}
+>
+  <article>
+    <header class="page-hero">
+      <div class="wrap">
+        <nav aria-label="パンくず">
+          <ol class="crumbs mono">
+            <li><a href="/">トップ</a></li>
+            <li><a href="/blog/">ブログ</a></li>
+          </ol>
+        </nav>
+        <p class="mono">
+          <time datetime={post.publishedAt.toISOString()}>{formatDate(post.publishedAt)}</time>
+          {post.category && <span>　／　{post.category}</span>}
+          {post.updatedAt && <span>　／　更新 {formatDate(post.updatedAt)}</span>}
+        </p>
+        <h1 style="font-size:clamp(1.75rem,4vw,3.25rem);max-width:22em">{post.title}</h1>
+        <p class="lead">{post.description}</p>
+      </div>
+    </header>
+    <div class="wrap" style="padding-bottom:var(--section)">
+      <span class="rule" data-line style="margin-bottom:clamp(40px,6vw,80px)"></span>
+      {post.image && <img src={`${post.image.url}?w=1600&fm=webp`} width={post.image.width} height={post.image.height} alt="" style="margin-bottom:56px;height:auto" />}
+      <div class="prose">
+        {Local ? <Local /> : <Fragment set:html={post.html} />}
+      </div>
+      <p style="margin-top:72px"><a class="link" href="/blog/">記事の一覧へ</a></p>
+    </div>
+  </article>
+  <Cta />
+</Base>

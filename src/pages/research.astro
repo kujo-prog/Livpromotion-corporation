@@ -1,0 +1,77 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionHead from '../components/SectionHead.astro';
+import Cta from '../components/Cta.astro';
+import { CYCLE } from '../consts';
+import { breadcrumb, webPage } from '../lib/jsonld';
+
+const title = '研究の進め方';
+const description = '観察、仮説、小規模な検証、比較・評価、提供、導入後の確認。リブプロモーションが営業方法をつくり、お客様に届けるまでの6つの工程と、記録するもの、お渡しするものを説明します。';
+const crumbs = [{ name: 'トップ', path: '/' }, { name: title, path: '/research/' }];
+const deliver = [
+  ['確かめられた結果', '対象、期間、件数、比較の基準とともにお伝えします。'],
+  ['適用できる条件', 'どの商材・買い手・体制で確かめたのか。当てはまらない条件も添えます。'],
+  ['実施手順', '営業手順、教材、チェックリストなど、担当者が日々の業務で使える形にします。'],
+  ['導入後の測り方', '成果を測る指標、進み具合を見る指標、確認する副作用を決めます。'],
+];
+const promises = [
+  '架空のデータ、顧客の声、実績をつくりません。成果を保証しません。',
+  '少数の事例や単純な前後比較だけで、因果関係や他社での効果を断定しません。',
+  '商談の録音、顧客データ、事例の利用は、許諾と利用範囲を確かめてから行います。',
+  '許諾が取れない、お客様に不利益が生じる、決めておいた停止の基準を超える場合は、実行を止めます。',
+];
+const howTo = {
+  '@type': 'HowTo',
+  name: '営業方法を研究し、確かめて提供する6つの工程',
+  description,
+  step: CYCLE.map((c, i) => ({ '@type': 'HowToStep', position: i + 1, name: c.title, text: c.body })),
+};
+---
+
+<Base title={title} description={description} jsonld={[webPage(Astro.site!, { path: '/research/', title, description }), breadcrumb(Astro.site!, crumbs), howTo]}>
+  <PageHero en="Research" title="確かめてから、渡す。" lead="営業の方法は、成果を出した人の経験として語られがちです。私たちは、それを別の人・別の会社でも使えるかどうか、現場で確かめてから届けます。" crumbs={crumbs} />
+
+  <section class="section--tight">
+    <div class="wrap">
+      <SectionHead en="Six Steps" index="06 Steps">6つの工程</SectionHead>
+      <ol class="rows">
+        {CYCLE.map((c) => (
+          <li class="row" data-reveal>
+            <span class="mono row__no">{c.no}</span>
+            <h3 class="row__title">{c.title}<span class="row__en">{c.en}</span></h3>
+            <div class="row__body">
+              <p>{c.body}</p>
+              <p class="mono" style="margin-top:14px;text-transform:none">記録するもの — {c.record}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section night">
+    <div class="wrap">
+      <SectionHead en="Deliverables" index="04 Items">お渡しするもの</SectionHead>
+      <ol class="rows">
+        {deliver.map(([t, b], i) => (
+          <li class="row" data-reveal>
+            <span class="mono row__no">{String(i + 1).padStart(2, '0')}</span>
+            <h3 class="row__title">{t}</h3>
+            <p class="row__body">{b}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <SectionHead en="Integrity" index="Promise">検証の誠実さについて</SectionHead>
+      <ul class="prose" data-reveal>
+        {promises.map((p) => <li>{p}</li>)}
+      </ul>
+    </div>
+  </section>
+  <Cta />
+</Base>

@@ -1,0 +1,52 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { breadcrumb, webPage } from '../lib/jsonld';
+
+const title = '相談する';
+const description = '営業の課題についてのご相談、サービス内容・費用のお問い合わせはこちらのフォームから。何が課題か定まっていない段階でもご相談いただけます。';
+const crumbs = [{ name: 'トップ', path: '/' }, { name: title, path: '/contact/' }];
+// Google フォームの埋め込みURL（…/viewform?embedded=true）。未設定のときは案内文を表示する。
+const formUrl = import.meta.env.PUBLIC_GOOGLE_FORM_URL as string | undefined;
+const openUrl = formUrl?.replace(/[?&]embedded=true/, '');
+---
+
+<Base title={title} description={description} jsonld={[webPage(Astro.site!, { path: '/contact/', title, description, type: 'ContactPage' }), breadcrumb(Astro.site!, crumbs)]}>
+  <PageHero en="Contact" title="一緒に確かめるところから。" lead="目指す成果と、いまの状況をお聞かせください。最初に確かめることを一緒に決めます。" crumbs={crumbs} />
+
+  <section class="section--tight">
+    <div class="wrap contact">
+      <div class="contact__side">
+        <h2 class="mono">ご記入いただきたいこと</h2>
+        <ul class="prose" style="margin-top:16px">
+          <li>目指している成果</li>
+          <li>商材と、主な買い手</li>
+          <li>いま困っていること</li>
+          <li>ご希望の時期</li>
+        </ul>
+        <p class="mono" style="margin-top:32px;text-transform:none">お客様や取引先の個人情報・機密情報は、フォームには記入しないでください。</p>
+      </div>
+      <div class="contact__form">
+        {formUrl ? (
+          <>
+            <iframe src={formUrl} title="お問い合わせフォーム（Google フォーム）" loading="lazy" data-lenis-prevent>読み込んでいます…</iframe>
+            <p class="mono" style="margin-top:16px;text-transform:none">フォームが表示されない場合は <a href={openUrl} target="_blank" rel="noopener" style="text-decoration:underline">こちらから別画面で開いて</a> ください。</p>
+          </>
+        ) : (
+          <div class="contact__empty">
+            <p class="label">Setup required</p>
+            <p style="margin-top:16px">お問い合わせフォーム（Google フォーム）は準備中です。</p>
+            <p class="mono" style="margin-top:16px;text-transform:none">開発者向け：環境変数 PUBLIC_GOOGLE_FORM_URL に、Google フォームの埋め込みURLを設定すると、ここにフォームが表示されます。</p>
+          </div>
+        )}
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .contact { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 48px 24px; padding-bottom: var(--section); }
+  .contact__form iframe { width: 100%; height: 1200px; border: 1px solid var(--line); background: var(--surface); }
+  .contact__empty { padding: clamp(32px, 5vw, 72px); border: 1px dashed var(--mute); }
+  @media (max-width: 828px) { .contact { grid-template-columns: 1fr; } }
+</style>

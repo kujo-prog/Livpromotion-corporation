@@ -1,0 +1,32 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import PostCard from '../../components/PostCard.astro';
+import Cta from '../../components/Cta.astro';
+import { getPosts } from '../../lib/blog';
+import { breadcrumb, webPage } from '../../lib/jsonld';
+
+const title = 'ブログ｜営業研究ノート';
+const description = '営業を研究する中で確かめたこと、考え方、手順を記録するリブプロモーションのブログです。成約率、指標、検証の進め方、育成などを扱います。';
+const crumbs = [{ name: 'トップ', path: '/' }, { name: 'ブログ', path: '/blog/' }];
+const posts = await getPosts();
+const site = Astro.site!;
+const blog = {
+  '@type': 'Blog',
+  '@id': new URL('/blog/#blog', site).href,
+  name: '営業研究ノート',
+  description,
+  publisher: { '@id': new URL('/#organization', site).href },
+  blogPost: posts.map((p) => ({ '@type': 'BlogPosting', headline: p.title, url: new URL(`/blog/${p.id}/`, site).href, datePublished: p.publishedAt.toISOString() })),
+};
+---
+
+<Base title={title} description={description} jsonld={[webPage(site, { path: '/blog/', title, description, type: 'CollectionPage' }), breadcrumb(site, crumbs), blog]}>
+  <PageHero en="Journal" title="営業研究ノート" lead="研究の中で確かめたこと、考え方、手順を記録します。" crumbs={crumbs} />
+  <section class="section--tight" style="padding-bottom:var(--section)">
+    <div class="wrap">
+      {posts.length ? <div class="posts">{posts.map((post) => <PostCard post={post} />)}</div> : <p>記事は準備中です。</p>}
+    </div>
+  </section>
+  <Cta />
+</Base>

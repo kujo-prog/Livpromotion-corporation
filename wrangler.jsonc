@@ -1,0 +1,11 @@
+{
+  // Cloudflare Workers（静的アセット配信）。`npm run build` の出力 dist/ をそのまま配信する。
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "livpromotion-corporate-site",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page",
+    "html_handling": "force-trailing-slash"
+  }
+}

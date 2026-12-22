@@ -1,0 +1,67 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionHead from '../components/SectionHead.astro';
+import Cta from '../components/Cta.astro';
+import { FIELDS, PRICING, SERVICES } from '../consts';
+import { breadcrumb, service, webPage } from '../lib/jsonld';
+
+const title = 'サービス';
+const description = 'リブプロモーションの研究領域と提供サービス、料金（税抜）。買い手の理解、営業プロセスの改善、営業人材の育成、現場検証、研究成果の提供。セールスプロモーション、ホームページ制作・運用、人材育成。';
+const crumbs = [{ name: 'トップ', path: '/' }, { name: title, path: '/services/' }];
+---
+
+<Base title={title} description={description} jsonld={[webPage(Astro.site!, { path: '/services/', title, description }), breadcrumb(Astro.site!, crumbs), ...SERVICES.map((s) => service(Astro.site!, { name: s.title, description: s.body }))]}>
+  <PageHero en="Services" title="会社に合った方法を、つくる。" lead="商材、買い手、営業体制、人員、予算、現場の負担。お客様の条件に合わせて方法を設計し、担当者が日々の業務で使い続けられる手順にします。" crumbs={crumbs} />
+
+  <section class="section--tight">
+    <div class="wrap">
+      <SectionHead en="Research Fields" index="05 Fields">研究する領域</SectionHead>
+      <ol class="rows">
+        {FIELDS.map((f) => (
+          <li class="row" data-reveal>
+            <span class="mono row__no">{f.no}</span>
+            <h3 class="row__title">{f.title}<span class="row__en">{f.en}</span></h3>
+            <p class="row__body">{f.body}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section night">
+    <div class="wrap">
+      <SectionHead en="What We Provide" index="03 Services">提供しているサービス</SectionHead>
+      <ol class="rows">
+        {SERVICES.map((s) => (
+          <li class="row" data-reveal>
+            <span class="mono row__no">{s.no}</span>
+            <h3 class="row__title">{s.title}<span class="row__en">{s.en}</span></h3>
+            <div class="row__body">
+              <p>{s.body}</p>
+              <ul class="mono" style="margin-top:16px;text-transform:none;display:flex;flex-wrap:wrap;gap:6px 20px">
+                {s.features.map((f) => <li>— {f}</li>)}
+              </ul>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" id="pricing">
+    <div class="wrap">
+      <SectionHead en="Pricing" index="税抜">料金</SectionHead>
+      <div class="table-scroll" data-reveal>
+        <table class="table">
+          <thead><tr><th scope="col">Service</th><th scope="col">初期費用</th><th scope="col">月額費用</th><th scope="col">備考</th></tr></thead>
+          <tbody>
+            {PRICING.map((p) => (<tr><th scope="row">{p.service}</th><td>{p.initial}</td><td>{p.monthly}</td><td>{p.note}</td></tr>))}
+          </tbody>
+        </table>
+      </div>
+      <p class="mono" style="margin-top:20px;text-transform:none" data-reveal>※ 表示価格はすべて税抜です。実際の費用は、ご依頼の内容に応じて個別にお見積もりします。</p>
+    </div>
+  </section>
+  <Cta />
+</Base>

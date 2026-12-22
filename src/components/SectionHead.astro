@@ -1,0 +1,12 @@
+---
+interface Props { en: string; index?: string; as?: 'h1' | 'h2' }
+const { en, index, as: Tag = 'h2' } = Astro.props;
+---
+
+<header class="sec-head">
+  <div>
+    <p class="label" data-reveal>{en}</p>
+    <Tag class="sec-head__title h-section" data-reveal><slot /></Tag>
+  </div>
+  {index && <p class="sec-head__index mono" data-reveal>{index}</p>}
+</header>

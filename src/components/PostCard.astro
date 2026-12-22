@@ -1,0 +1,15 @@
+---
+import { formatDate, type Post } from '../lib/blog';
+interface Props { post: Post }
+const { post } = Astro.props;
+---
+
+<a class="post-card" href={`/blog/${post.id}/`} data-reveal>
+  <p class="post-card__meta mono">
+    <time datetime={post.publishedAt.toISOString()}>{formatDate(post.publishedAt)}</time>
+    {post.category && <span>{post.category}</span>}
+  </p>
+  <h3 class="post-card__title">{post.title}</h3>
+  <p class="post-card__desc">{post.description}</p>
+  <span class="post-card__more mono">Read</span>
+</a>

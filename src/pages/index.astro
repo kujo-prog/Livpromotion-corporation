@@ -1,0 +1,705 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import SectionHead from '../components/SectionHead.astro';
+import PostCard from '../components/PostCard.astro';
+import Cta from '../components/Cta.astro';
+import { CYCLE, FIELDS, SITE, VALUES } from '../consts';
+import { getPosts } from '../lib/blog';
+import { webPage } from '../lib/jsonld';
+
+const posts = (await getPosts()).slice(0, 3);
+const faqs = (await getCollection('faq'))
+  .filter((f) => f.data.category === 'sales')
+  .sort((a, b) => a.data.order - b.data.order);
+const picked = faqs.slice(0, 6);
+const typed = faqs.map((f) => f.data.question);
+
+// 研究サイクルの図：中心(260,260)・半径200 の円周に6工程を置く
+const R = 200;
+const nodes = CYCLE.map((c, i) => {
+  const a = ((-90 + i * 60) * Math.PI) / 180;
+  return { ...c, x: 260 + R * Math.cos(a), y: 260 + R * Math.sin(a), lx: 260 + (R + 30) * Math.cos(a), ly: 260 + (R + 30) * Math.sin(a) };
+});
+const marquee = ['Invent Sales', 'Observe', 'Hypothesize', 'Test small', 'Compare', 'Deliver', 'Follow up'];
+---
+
+<Base jsonld={[webPage(Astro.site!, { path: '/', title: SITE.name, description: SITE.description })]}>
+  <!-- ── HERO ─────────────────────────────────────────── -->
+  <section class="hero" data-hero>
+    <canvas class="hero__canvas" aria-hidden="true"></canvas>
+    <div class="wrap hero__inner">
+      <p class="mono hero__kicker" data-hero-in>Sales Research Company — Hiroshima, Japan</p>
+      <h1 class="hero__title" data-hero-title>営業で、<br />世界の挑戦を<br />加速する。</h1>
+      <p class="hero__lead" data-hero-in>
+        リブプロモーションは、営業を研究し、発明する会社です。<br class="pc" />
+        現場を観察し、仮説を立て、小さく確かめた方法だけを、<br class="pc" />
+        お客様が使い続けられる形で届けます。
+      </p>
+      <div class="hero__actions" data-hero-in>
+        <a class="btn" href="/research/">研究の進め方を見る<span class="btn__dot"></span></a>
+        <a class="link" href="/contact/">相談する</a>
+      </div>
+    </div>
+    <div class="wrap hero__foot" data-hero-in>
+      <p class="mono hero__legend"><span class="hero__legend-dot"></span>= 一つの観察　／　Fig.01 観察から、法則を見つける</p>
+      <p class="mono hero__scroll">Scroll</p>
+    </div>
+  </section>
+
+  <!-- ── MANIFESTO ────────────────────────────────────── -->
+  <section class="section manifesto">
+    <div class="wrap grid">
+      <div class="manifesto__side">
+        <p class="label" data-reveal>Vision</p>
+        <p class="mono" style="margin-top:20px" data-reveal>私たちが目指す姿</p>
+      </div>
+      <div class="manifesto__main" data-fill>
+        <h2 class="manifesto__vision mincho">
+          <span data-fill-part class="ib">世界で一番、</span><span data-fill-part class="ib">営業を発明する</span><span data-fill-part class="ib">会社になる。</span>
+        </h2>
+        <span class="rule" data-line style="margin-block:clamp(40px,6vw,80px)"></span>
+        <p class="mono" data-reveal>直近の Vision</p>
+        <p class="manifesto__near">
+          <span data-fill-part>営業の研究成果を顧客に提供するために、</span><span data-fill-part>営業を世界で一番研究する。</span>
+        </p>
+        <p class="manifesto__body">
+          <span data-fill-part>現場を観察して仮説を立て、</span><span data-fill-part>実践で確かめた知見を、</span><span data-fill-part>顧客が使える営業方法として届ける。</span><span data-fill-part>導入後の成果を確かめ、</span><span data-fill-part>その結果を次の研究に戻す。</span>
+        </p>
+        <p style="margin-top:48px" data-reveal><a class="link" href="/about/">私たちについて</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── RESEARCH CYCLE ───────────────────────────────── -->
+  <section class="cycle night" data-cycle aria-labelledby="cycle-title">
+    <div class="cycle__stage" data-cycle-stage>
+      <div class="wrap cycle__grid">
+        <div class="cycle__left">
+          <p class="label">Research Cycle</p>
+          <h2 class="h-section cycle__title" id="cycle-title"><span class="ib">確かめてから、</span><span class="ib">渡す。</span></h2>
+          <div class="cycle__figure" aria-hidden="true">
+            <svg viewBox="0 0 520 520" role="presentation">
+              <circle cx="260" cy="260" r={R} class="cycle__ring"></circle>
+              <circle cx="260" cy="260" r={R} class="cycle__arc" data-cycle-arc transform="rotate(-90 260 260)"></circle>
+              {
+                nodes.map((n) => (
+                  <g class="cycle__node" data-cycle-node>
+                    <circle cx={n.x} cy={n.y} r="5"></circle>
+                    <text x={n.lx} y={n.ly} text-anchor="middle" dominant-baseline="middle">{n.no}</text>
+                  </g>
+                ))
+              }
+              <g data-cycle-orbit>
+                <circle cx="260" cy={260 - R} r="16" class="cycle__halo"></circle>
+                <circle cx="260" cy={260 - R} r="8" class="cycle__dot"></circle>
+              </g>
+            </svg>
+            <div class="cycle__center">
+              <span class="cycle__no" data-cycle-no>01</span>
+              <span class="cycle__name" data-cycle-name>{CYCLE[0].title}</span>
+            </div>
+          </div>
+        </div>
+        <ol class="cycle__list" data-cycle-list>
+          {
+            CYCLE.map((c) => (
+              <li class="cycle__step" data-cycle-step data-title={c.title}>
+                <p class="cycle__step-head">
+                  <span class="mono">Step {c.no} / 06</span>
+                  <span class="cycle__step-en">{c.en}</span>
+                </p>
+                <h3 class="cycle__step-title">{c.title}</h3>
+                <div class="cycle__step-more">
+                  <div>
+                    <p class="cycle__step-body">{c.body}</p>
+                    <p class="mono cycle__step-rec">記録するもの — {c.record}</p>
+                  </div>
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FIELDS ───────────────────────────────────────── -->
+  <section class="section">
+    <div class="wrap">
+      <SectionHead en="Research Fields" index="05 Fields">
+        <span class="ib">研究するのは、</span><span class="ib">成果につながる工程。</span>
+      </SectionHead>
+      <ol class="rows">
+        {
+          FIELDS.map((f) => (
+            <li class="row" data-reveal>
+              <span class="mono row__no">{f.no}</span>
+              <h3 class="row__title">
+                {f.title}
+                <span class="row__en">{f.en}</span>
+              </h3>
+              <p class="row__body">{f.body}</p>
+            </li>
+          ))
+        }
+      </ol>
+      <p style="margin-top:56px" data-reveal><a class="link" href="/services/">サービスを見る</a></p>
+    </div>
+  </section>
+
+  <!-- ── MARQUEE ──────────────────────────────────────── -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee__track" data-marquee>
+      {[0, 1].map(() => marquee.map((m) => <span>{m}<i></i></span>))}
+    </div>
+  </div>
+
+  <!-- ── VALUES ───────────────────────────────────────── -->
+  <section class="section">
+    <div class="wrap">
+      <SectionHead en="Values" index="05 Values">
+        <span class="ib">発明のしかたを、</span><span class="ib">5つの約束にした。</span>
+      </SectionHead>
+      <ol class="values">
+        {
+          VALUES.map((v) => (
+            <li class="value" data-reveal>
+              <span class="value__no" aria-hidden="true">{v.no}</span>
+              <div>
+                <h3 class="value__title">{v.title}</h3>
+                <p class="value__en">{v.en}</p>
+                <p class="value__body">{v.body}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- ── QUESTIONS（AIO導線） ──────────────────────────── -->
+  <section class="section questions">
+    <div class="wrap">
+      <SectionHead en="Questions" index={`${faqs.length} Questions`}>
+        <span class="ib">営業の問いに、</span><span class="ib">一つずつ答える。</span>
+      </SectionHead>
+      <div class="typer" data-typer data-questions={JSON.stringify(typed)} aria-hidden="true" data-reveal>
+        <span class="mono typer__label">Q.</span>
+        <p class="typer__text"><span data-typer-out></span><span class="typer__cursor"></span></p>
+      </div>
+      <ul class="qlist">
+        {
+          picked.map((f, i) => (
+            <li data-reveal>
+              <a href={`/faq/#${f.id}`}>
+                <span class="mono">Q.{String(i + 1).padStart(2, '0')}</span>
+                <span>{f.data.question}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <p style="margin-top:56px" data-reveal><a class="link" href="/faq/">すべての質問と答えを見る</a></p>
+    </div>
+  </section>
+
+  <!-- ── JOURNAL ──────────────────────────────────────── -->
+  <section class="section">
+    <div class="wrap">
+      <SectionHead en="Journal" index="Research Notes">
+        <span class="ib">営業研究ノート</span>
+      </SectionHead>
+      <div class="posts">
+        {posts.map((post) => <PostCard post={post} />)}
+      </div>
+      <p style="margin-top:56px" data-reveal><a class="link" href="/blog/">記事の一覧を見る</a></p>
+    </div>
+  </section>
+
+  <Cta />
+</Base>
+
+<style>
+  .pc {
+    display: none;
+  }
+  @media (min-width: 1100px) {
+    .pc {
+      display: inline;
+    }
+  }
+
+  /* HERO */
+  .hero {
+    position: relative;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding-top: calc(var(--header-h) + clamp(40px, 9vh, 110px));
+    overflow: hidden;
+  }
+  .hero__canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .hero__inner,
+  .hero__foot {
+    position: relative;
+  }
+  .hero__title {
+    margin-top: clamp(20px, 3vh, 36px);
+    font-size: clamp(2.75rem, 7.4vw, 6.75rem);
+    line-height: 1.24;
+    letter-spacing: 0.01em;
+  }
+  html.js .hero__title {
+    visibility: hidden;
+  }
+  .hero__lead {
+    margin-top: clamp(28px, 4vh, 48px);
+    max-width: 34em;
+    color: var(--ink-soft);
+    font-size: clamp(0.9375rem, 1.15vw, 1.0625rem);
+  }
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px 32px;
+    margin-top: clamp(28px, 4vh, 48px);
+  }
+  .hero__foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding-block: clamp(24px, 4vh, 40px);
+  }
+  .hero__legend {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .hero__legend-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--red);
+  }
+  .hero__scroll {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .hero__scroll::after {
+    content: '';
+    width: 56px;
+    height: 1px;
+    background: currentColor;
+    transform-origin: left;
+    animation: scrollLine 2.4s var(--ease) infinite;
+  }
+  @keyframes scrollLine {
+    0% {
+      transform: scaleX(0);
+    }
+    60%,
+    100% {
+      transform: scaleX(1);
+      opacity: 0;
+    }
+  }
+  @media (max-width: 828px) {
+    .hero {
+      padding-top: calc(var(--header-h) + 32px);
+    }
+    .hero__foot {
+      padding-top: 38vh;
+    }
+    .hero__scroll {
+      display: none;
+    }
+    .hero__kicker {
+      font-size: 10px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html.js .hero__title {
+      visibility: visible;
+    }
+  }
+
+  /* MANIFESTO */
+  .manifesto__side {
+    grid-column: 1 / span 3;
+  }
+  .manifesto__main {
+    grid-column: 5 / span 8;
+  }
+  .manifesto__vision {
+    font-size: clamp(2rem, 5.2vw, 4.75rem);
+    line-height: 1.5;
+  }
+  .manifesto__near {
+    margin-top: 20px;
+    font-size: clamp(1.25rem, 2.3vw, 2rem);
+    font-weight: 700;
+    line-height: 1.8;
+    font-feature-settings: 'palt';
+  }
+  .manifesto__body {
+    margin-top: 36px;
+    max-width: 32em;
+    font-size: clamp(1rem, 1.3vw, 1.1875rem);
+    line-height: 2.2;
+  }
+  @media (max-width: 828px) {
+    .manifesto__side,
+    .manifesto__main {
+      grid-column: 1 / -1;
+    }
+    .manifesto__main {
+      margin-top: 40px;
+    }
+  }
+
+  /* CYCLE */
+  .cycle__stage {
+    min-height: 100svh;
+    display: flex;
+    align-items: center;
+    padding-block: calc(var(--header-h) + 16px) 40px;
+  }
+  .cycle__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+    gap: clamp(32px, 6vw, 96px);
+    align-items: center;
+  }
+  .cycle__title {
+    margin-top: 20px;
+  }
+  .cycle__figure {
+    position: relative;
+    width: min(100%, 58vh, 520px);
+    margin-top: clamp(16px, 3vh, 40px);
+  }
+  .cycle__figure svg {
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+  .cycle__ring {
+    fill: none;
+    stroke: var(--night-line);
+    stroke-width: 1;
+    stroke-dasharray: 2 6;
+  }
+  .cycle__arc {
+    fill: none;
+    stroke: #f1f1ee;
+    stroke-width: 1.25;
+  }
+  .cycle__node circle {
+    fill: var(--night);
+    stroke: #6b6e73;
+    stroke-width: 1;
+    transition:
+      fill 0.4s,
+      stroke 0.4s;
+  }
+  .cycle__node text {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    fill: #6b6e73;
+    transition: fill 0.4s;
+  }
+  .cycle__node.is-done circle,
+  .cycle__node.is-active circle {
+    fill: #f1f1ee;
+    stroke: #f1f1ee;
+  }
+  .cycle__node.is-done text,
+  .cycle__node.is-active text {
+    fill: #f1f1ee;
+  }
+  .cycle__dot {
+    fill: var(--red);
+  }
+  .cycle__halo {
+    fill: none;
+    stroke: var(--red);
+    stroke-opacity: 0.45;
+  }
+  .cycle__center {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    pointer-events: none;
+  }
+  .cycle__no {
+    font-family: var(--font-en);
+    font-weight: 300;
+    font-size: clamp(3.5rem, 9vh, 6.5rem);
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+  .cycle__name {
+    font-family: var(--font-mincho);
+    font-size: clamp(1.125rem, 2.4vh, 1.625rem);
+    letter-spacing: 0.1em;
+  }
+  .cycle__list {
+    border-top: 1px solid var(--night-line);
+  }
+  .cycle__step {
+    padding-block: clamp(12px, 2vh, 20px);
+    border-bottom: 1px solid var(--night-line);
+    transition: opacity 0.5s;
+  }
+  .cycle__step-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+  }
+  .cycle__step-en {
+    font-family: var(--font-en);
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    color: var(--night-mute);
+  }
+  .cycle__step-title {
+    font-size: clamp(1.125rem, 1.9vw, 1.5rem);
+    line-height: 1.6;
+  }
+  .cycle__step-body {
+    padding-top: 8px;
+    color: #c9cbcf;
+    font-size: 15px;
+    line-height: 1.95;
+  }
+  .cycle__step-rec {
+    margin-top: 12px;
+    padding-bottom: 6px;
+    text-transform: none;
+  }
+  .cycle__step-more {
+    display: grid;
+    grid-template-rows: 1fr;
+    transition: grid-template-rows 0.6s var(--ease);
+  }
+  .cycle__step-more > div {
+    overflow: hidden;
+  }
+  /* 固定表示のとき：現在の工程だけを開く */
+  .is-pinned .cycle__step {
+    opacity: 0.38;
+    cursor: pointer;
+  }
+  .is-pinned .cycle__step.is-active {
+    opacity: 1;
+  }
+  .is-pinned .cycle__step:not(.is-active) .cycle__step-more {
+    grid-template-rows: 0fr;
+  }
+  @media (max-width: 828px) {
+    .cycle__stage {
+      padding-block: var(--section);
+    }
+    .cycle__grid {
+      grid-template-columns: 1fr;
+    }
+    .cycle__figure {
+      width: min(78vw, 340px);
+      margin-inline: auto;
+      position: sticky;
+      top: calc(var(--header-h) + 8px);
+    }
+    .cycle__left {
+      display: contents;
+    }
+    .cycle__title {
+      margin-top: 0;
+    }
+    .cycle__figure {
+      position: relative;
+      top: auto;
+    }
+    html.js .cycle__step {
+      opacity: 0.55;
+    }
+    html.js .cycle__step.is-active {
+      opacity: 1;
+    }
+  }
+
+  /* MARQUEE */
+  .marquee {
+    overflow: hidden;
+    border-block: 1px solid var(--line);
+    padding-block: clamp(20px, 3vw, 40px);
+  }
+  .marquee__track {
+    display: flex;
+    width: max-content;
+    font-family: var(--font-en);
+    font-weight: 300;
+    font-size: clamp(2.5rem, 7vw, 6.5rem);
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+  .marquee__track span {
+    display: inline-flex;
+    align-items: center;
+  }
+  .marquee__track i {
+    width: 0.16em;
+    height: 0.16em;
+    margin-inline: 0.5em;
+    border-radius: 50%;
+    background: var(--red);
+  }
+
+  /* VALUES */
+  .values {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    border-top: 1px solid var(--ink);
+  }
+  .value {
+    grid-column: span 2;
+    display: flex;
+    flex-direction: column;
+    gap: clamp(32px, 5vw, 72px);
+    padding: clamp(24px, 3vw, 40px) clamp(20px, 2.6vw, 40px) clamp(32px, 4vw, 56px) 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .value + .value {
+    padding-left: clamp(20px, 2.6vw, 40px);
+    border-left: 1px solid var(--line);
+  }
+  .value:nth-child(4),
+  .value:nth-child(5) {
+    grid-column: span 3;
+  }
+  .value + .value:nth-child(4) {
+    padding-left: 0;
+    border-left: 0;
+  }
+  .value__no {
+    font-family: var(--font-en);
+    font-weight: 300;
+    font-size: clamp(3rem, 6vw, 5.5rem);
+    line-height: 1;
+    letter-spacing: -0.02em;
+    color: var(--liv-grey);
+  }
+  .value__title {
+    font-size: clamp(1.1875rem, 1.9vw, 1.5rem);
+  }
+  .value__en {
+    margin-top: 6px;
+    font-family: var(--font-en);
+    font-size: 14px;
+    letter-spacing: 0.06em;
+    color: var(--mute);
+  }
+  .value__body {
+    margin-top: 20px;
+    font-size: 15px;
+    color: var(--ink-soft);
+  }
+  @media (max-width: 828px) {
+    .values {
+      grid-template-columns: 1fr;
+    }
+    .value,
+    .value:nth-child(n) {
+      grid-column: 1 / -1;
+      padding-inline: 0;
+      border-left: 0;
+      gap: 20px;
+    }
+  }
+
+  /* QUESTIONS */
+  .questions {
+    background: var(--surface);
+  }
+  .typer {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 20px;
+    align-items: baseline;
+    min-height: clamp(150px, 16vw, 230px);
+    padding: clamp(24px, 3.4vw, 48px);
+    border: 1px solid var(--ink);
+    border-radius: clamp(20px, 2.4vw, 36px);
+  }
+  .typer__label {
+    color: var(--red);
+    font-size: 14px;
+  }
+  .typer__text {
+    font-size: clamp(1.25rem, 3vw, 2.5rem);
+    font-weight: 700;
+    line-height: 1.6;
+    font-feature-settings: 'palt';
+  }
+  .typer__cursor {
+    display: inline-block;
+    width: 0.3em;
+    height: 0.3em;
+    margin-left: 0.2em;
+    border-radius: 50%;
+    background: var(--red);
+    animation: blink 1s steps(2, start) infinite;
+  }
+  @keyframes blink {
+    to {
+      visibility: hidden;
+    }
+  }
+  .qlist {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 48px;
+    margin-top: clamp(32px, 4vw, 56px);
+  }
+  .qlist a {
+    display: grid;
+    grid-template-columns: 56px minmax(0, 1fr);
+    gap: 8px;
+    padding-block: 22px;
+    border-bottom: 1px solid var(--line);
+    font-weight: 500;
+    line-height: 1.8;
+    transition: padding 0.5s var(--ease);
+  }
+  .qlist a .mono {
+    padding-top: 0.6em;
+  }
+  .qlist a:hover {
+    padding-left: 12px;
+  }
+  @media (max-width: 828px) {
+    .qlist {
+      grid-template-columns: 1fr;
+    }
+    .typer {
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+  }
+</style>
