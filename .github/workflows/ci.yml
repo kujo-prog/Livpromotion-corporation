@@ -69,7 +69,10 @@ jobs:
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: versions upload --message "PR #${{ github.event.pull_request.number }}"
+          command: versions upload --message "pull-request-${{ github.event.pull_request.number }}"
       - name: プレビューURLを記録
         if: env.CLOUDFLARE_API_TOKEN != ''
-        run: echo "プレビュー: ${{ steps.preview.outputs.deployment-url }}" >> "$GITHUB_STEP_SUMMARY"
+        env:
+          PREVIEW_URL: ${{ steps.preview.outputs.deployment-url }}
+        run: |
+          echo "プレビュー $PREVIEW_URL" >> "$GITHUB_STEP_SUMMARY"
