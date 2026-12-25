@@ -1,0 +1,143 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { breadcrumbLd } from '../site';
+---
+<Layout
+  title="会社情報"
+  description="リブプロモーション株式会社の会社情報。Mission・Vision・大切にしていること、会社概要、所在地をご案内します。展示会営業を研究し、出展企業に、商談と受注につながる営業方法を提供する会社です。"
+  path="/company"
+  current="company"
+  ld={[breadcrumbLd([{ name: 'ホーム', path: '/' }, { name: '会社情報', path: '/company' }])]}
+>
+<div class="pad" style="padding-top: 18px; font-size: 13px; color: #3a3a3a"><a href="/">ホーム</a>　／　会社情報</div>
+<section class="pad" style="padding-top: clamp(40px,5vw,72px); padding-bottom: clamp(32px,4vw,56px)">
+<div class="cd" style="color: var(--red); font-size: clamp(30px,4vw,56px)">Company</div>
+<h1 class="hv" style="margin: 20px 0 20px; font-size: clamp(34px,5.4vw,80px); line-height: 1.25">会社情報</h1>
+<p style="margin: 0; max-width: 760px; font-weight: 500; font-size: 17px">リブプロモーション株式会社は、展示会営業を研究し、出展企業に、商談と受注につながる営業方法を提供する会社です。</p>
+</section>
+<svg aria-hidden="true" viewBox="0 0 1440 200" preserveAspectRatio="none" style="display: block; width: 100%; height: clamp(70px,9vw,130px)">
+<defs>
+<linearGradient id="coa" x1="0" x2="1"><stop offset="0" stop-color="#f6c400"></stop><stop offset=".45" stop-color="#f08300"></stop><stop offset="1" stop-color="#e8380d"></stop></linearGradient>
+<linearGradient id="cob" x1="0" x2="1"><stop offset="0" stop-color="#e8380d"></stop><stop offset=".6" stop-color="#d6006c"></stop><stop offset="1" stop-color="#7b2d8e"></stop></linearGradient>
+</defs>
+<path fill="url(#coa)" opacity=".94" d="M0,120 C300,40 520,190 820,90 C1060,20 1260,70 1440,20 L1440,80 C1260,130 1060,90 820,150 C520,240 300,100 0,180 Z"></path>
+<path fill="url(#cob)" opacity=".9" d="M0,80 C260,10 440,150 740,70 C1020,0 1220,10 1440,70 L1440,130 C1220,70 1020,60 740,130 C440,210 260,70 0,140 Z"></path>
+</svg>
+
+<section class="pad sec" style="display: flex; flex-wrap: wrap; gap: 40px 72px">
+<div style="flex: 1 1 420px; min-width: 0; border-top: 3px solid var(--red); padding-top: 20px">
+<div class="cd" style="font-size: 16px; color: #a3210a">Mission</div>
+<h2 class="hv" style="margin: 14px 0 0; font-size: clamp(28px,3.6vw,50px); line-height: 1.4">営業で、<br>世界の挑戦を加速する。</h2>
+</div>
+<div style="flex: 1 1 420px; min-width: 0; border-top: 3px solid #111111; padding-top: 20px">
+<div class="cd" style="font-size: 16px; color: #a3210a">Vision</div>
+<h2 class="hv" style="margin: 14px 0 0; font-size: clamp(28px,3.6vw,50px); line-height: 1.4">世界で一番、<br>営業を発明する会社になる。</h2>
+</div>
+</section>
+
+<section class="pad sec" style="background: #f4f2ef">
+<div class="cd" style="font-size: 16px; color: #a3210a">Values</div>
+<h2 class="hv" style="margin: 10px 0 24px; font-size: clamp(28px,3.8vw,54px); line-height: 1.35">大切にする、五つのこと。</h2>
+<ol style="list-style: none; margin: 0; padding: 0">
+
+<li style="display: flex; align-items: baseline; gap: 28px; padding: 22px 0; border-top: 1px solid #111111">
+<span class="cd" style="flex: 0 0 48px; font-size: 34px; color: var(--red)">01</span>
+<span class="hv" style="font-size: clamp(20px,2.4vw,32px); line-height: 1.45">成果が出るまでが、発明。</span>
+</li>
+
+<li style="display: flex; align-items: baseline; gap: 28px; padding: 22px 0; border-top: 1px solid #111111">
+<span class="cd" style="flex: 0 0 48px; font-size: 34px; color: var(--red)">02</span>
+<span class="hv" style="font-size: clamp(20px,2.4vw,32px); line-height: 1.45">顧客観点で、自ら確かめる。</span>
+</li>
+
+<li style="display: flex; align-items: baseline; gap: 28px; padding: 22px 0; border-top: 1px solid #111111">
+<span class="cd" style="flex: 0 0 48px; font-size: 34px; color: var(--red)">03</span>
+<span class="hv" style="font-size: clamp(20px,2.4vw,32px); line-height: 1.45">会社に合った方法を、つくる。</span>
+</li>
+
+<li style="display: flex; align-items: baseline; gap: 28px; padding: 22px 0; border-top: 1px solid #111111">
+<span class="cd" style="flex: 0 0 48px; font-size: 34px; color: var(--red)">04</span>
+<span class="hv" style="font-size: clamp(20px,2.4vw,32px); line-height: 1.45">速く、小さく、何度も試す。</span>
+</li>
+
+<li style="display: flex; align-items: baseline; gap: 28px; padding: 22px 0; border-top: 1px solid #111111">
+<span class="cd" style="flex: 0 0 48px; font-size: 34px; color: var(--red)">05</span>
+<span class="hv" style="font-size: clamp(20px,2.4vw,32px); line-height: 1.45">チームで発明し、会社の力にする。</span>
+</li>
+
+</ol>
+</section>
+
+
+
+<section class="pad sec" style="background: #f4f2ef; display: flex; flex-wrap: wrap; gap: 32px 72px">
+<div style="flex: 0 1 320px">
+<div class="cd" style="font-size: 16px; color: #a3210a">Outline</div>
+<h2 class="hv" style="margin: 10px 0 0; font-size: clamp(28px,3.8vw,54px); line-height: 1.35">会社概要</h2>
+</div>
+<dl style="flex: 1 1 520px; min-width: 0; margin: 0">
+
+<div style="display: flex; flex-wrap: wrap; gap: 2px 24px; padding: 14px 0; border-top: 1px solid #111111">
+<dt style="flex: 0 0 130px; font-weight: 700; font-size: 14px">会社名</dt>
+<dd style="flex: 1 1 260px; margin: 0; font-size: 15px">リブプロモーション株式会社</dd>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 2px 24px; padding: 14px 0; border-top: 1px solid #111111">
+<dt style="flex: 0 0 130px; font-weight: 700; font-size: 14px">英語名</dt>
+<dd style="flex: 1 1 260px; margin: 0; font-size: 15px">Liv Promotion Co., Ltd.</dd>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 2px 24px; padding: 14px 0; border-top: 1px solid #111111">
+<dt style="flex: 0 0 130px; font-weight: 700; font-size: 14px">設立</dt>
+<dd style="flex: 1 1 260px; margin: 0; font-size: 15px">2020年4月1日</dd>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 2px 24px; padding: 14px 0; border-top: 1px solid #111111">
+<dt style="flex: 0 0 130px; font-weight: 700; font-size: 14px">資本金</dt>
+<dd style="flex: 1 1 260px; margin: 0; font-size: 15px">10,000,000円</dd>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 2px 24px; padding: 14px 0; border-top: 1px solid #111111">
+<dt style="flex: 0 0 130px; font-weight: 700; font-size: 14px">代表取締役</dt>
+<dd style="flex: 1 1 260px; margin: 0; font-size: 15px">横山 貴行</dd>
+</div>
+
+
+
+<div style="display: flex; flex-wrap: wrap; gap: 2px 24px; padding: 14px 0; border-top: 1px solid #111111">
+<dt style="flex: 0 0 130px; font-weight: 700; font-size: 14px">所在地</dt>
+<dd style="flex: 1 1 260px; margin: 0; font-size: 15px">〒730-0051 広島県広島市中区大手町一丁目7番21号 THE CUBE OTEMACHI 302号室</dd>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 2px 24px; padding: 14px 0; border-top: 1px solid #111111">
+<dt style="flex: 0 0 130px; font-weight: 700; font-size: 14px">事業内容</dt>
+<dd style="flex: 1 1 260px; margin: 0; font-size: 15px">展示会営業の研究と支援</dd>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 2px 24px; padding: 14px 0; border-top: 1px solid #111111">
+<dt style="flex: 0 0 130px; font-weight: 700; font-size: 14px">加入団体</dt>
+<dd style="flex: 1 1 260px; margin: 0; font-size: 15px">広島商工会議所</dd>
+</div>
+
+</dl>
+</section>
+
+<section class="pad sec" style="display: flex; flex-wrap: wrap; gap: 40px 72px">
+
+<div style="flex: 1 1 380px; min-width: 0">
+<div class="cd" style="font-size: 16px; color: #a3210a">Access</div>
+<h2 class="hv" style="margin: 10px 0 16px; font-size: clamp(24px,2.8vw,38px); line-height: 1.4">アクセス</h2>
+<p style="margin: 0 0 16px; font-size: 15px">〒730-0051<br>広島県広島市中区大手町一丁目7番21号<br>THE CUBE OTEMACHI 302号室</p>
+<a href="https://www.google.com/maps/search/?api=1&query=%E5%BA%83%E5%B3%B6%E7%9C%8C%E5%BA%83%E5%B3%B6%E5%B8%82%E4%B8%AD%E5%8C%BA%E5%A4%A7%E6%89%8B%E7%94%BA1-7-21+THE+CUBE+OTEMACHI" target="_blank" rel="noopener" style="text-decoration: underline; font-size: 15px">Googleマップで開く</a>
+</div>
+</section>
+<section style="background: #111111; color: #ffffff">
+<div class="pad sec" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 28px 56px">
+<h2 class="hv" style="margin: 0; font-size: clamp(28px,3.8vw,54px); line-height: 1.3">次の展示会<span class="sm">を、</span><br>成果の出る場に。</h2>
+<div style="flex: 0 1 440px">
+<p style="margin: 0 0 20px; color: #dcdcdc">次の出展で得たい成果、いまの現状、最初に試す一歩。この三つを整理するところから始めます。</p>
+<a href="/contact" style="display: inline-block; background: var(--red); color: #ffffff; padding: 16px 40px; font-weight: 900">展示会営業について相談する</a>
+</div>
+</div>
+</section>
+</Layout>

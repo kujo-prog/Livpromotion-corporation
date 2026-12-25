@@ -1,0 +1,21 @@
+# 検索エンジンとAIアシスタントのクローラーを、すべて受け入れます。
+User-agent: *
+Allow: /
+Disallow: /api/
+
+# AI検索・AIアシスタント（明示的に許可）
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: CCBot
+Allow: /
+Disallow: /api/
+
+Sitemap: https://livpromotion.com/sitemap.xml

@@ -1,0 +1,33 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { breadcrumbLd } from '../site';
+---
+<Layout
+  title="情報セキュリティ基本方針"
+  description="リブプロモーション株式会社の情報セキュリティ基本方針。経営陣による主導、社内体制の構築、従業員の育成、法令・規約の遵守、リスク管理について定めています。"
+  path="/security-policy"
+  ld={[breadcrumbLd([{ name: 'ホーム', path: '/' }, { name: '情報セキュリティ基本方針', path: '/security-policy' }])]}
+>
+<div class="pad" style="padding-top: 18px; font-size: 13px; color: #3a3a3a"><a href="/">ホーム</a>　／　情報セキュリティ基本方針</div>
+<section class="pad" style="padding-top: clamp(40px,5vw,72px); padding-bottom: clamp(24px,3vw,40px)">
+<div class="cd" style="color: var(--red); font-size: clamp(26px,3.4vw,44px)">Security Policy</div>
+<h1 class="hv" style="margin: 20px 0 0; font-size: clamp(30px,4.4vw,62px); line-height: 1.3">情報セキュリティ基本方針</h1>
+</section>
+<section class="pad" style="padding-bottom: clamp(64px,8vw,120px)">
+<div class="legal">
+<p>リブプロモーション株式会社（以下、「当社」という。）は、コンサルティング業務、営業支援業務、および社内管理業務を通じて、多くの顧客の重要な情報資産を預かっている。これらの情報資産を事故・災害・犯罪などの脅威から守り抜くことは、当社の社会的責任であり、経営の最重要課題の一つである。当社は、顧客をはじめとするすべてのステークホルダーの皆様からの信頼に応えるため、以下の方針を定め、全社を挙げて情報セキュリティの維持・向上を追求する。</p>
+<h2>01　経営陣による主導</h2>
+<p>当社の経営陣は、情報セキュリティの重要性を深く認識し、自らが主導して組織的かつ継続的な体制の強化・改善に努める。</p>
+<h2>02　確固たる社内体制の構築</h2>
+<p>セキュリティ対策を単なる努力目標に留めず、明確な社内規則として義務化し、それを機能させるための体制を整備する。</p>
+<h2>03　従業員の育成と責任感の醸成</h2>
+<p>当社で働くすべてのメンバーに対し、必要な知識・技術の習得を支援し、情報資産を扱うプロフェッショナルとしての自覚を促す。</p>
+<h2>04　法令・規約の厳格な遵守</h2>
+<p>セキュリティに関する法令やガイドライン、および顧客との契約を誠実に守り、期待を超える安心を提供する。</p>
+<h2>05　誠実なリスク管理と再発防止</h2>
+<p>万が一、セキュリティ上の問題や事故が発生した（またはその兆候が見られた）場合は、ただちに適正な措置を講じて被害を最小限に抑えるとともに、徹底した原因究明と再発防止を行う。</p>
+<p class="meta" style="margin-top: 48px">制定日：2026年6月29日</p>
+<p class="meta">リブプロモーション株式会社　代表取締役　横山貴行</p>
+</div>
+</section>
+</Layout>

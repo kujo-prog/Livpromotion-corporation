@@ -1,0 +1,25 @@
+{
+  // Cloudflare Workers の設定。静的ファイル（dist/）と、お問い合わせ用の処理（worker/index.ts）をまとめて配信する。
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "livpromotion-site",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-06-01",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "html_handling": "drop-trailing-slash",
+    "not_found_handling": "404-page",
+    "run_worker_first": true
+  },
+  "observability": { "enabled": true },
+  "vars": {
+    "PROD_HOST": "livpromotion.com",
+    "CONTACT_TO": "kanribu@livpromotion.com",
+    "CONTACT_FROM": "リブプロモーション株式会社 <noreply@livpromotion.com>"
+  }
+  // 本番ドメインに切り替えるときは、次の routes を有効にする（Cloudflare に livpromotion.com のゾーンが必要）。
+  // "routes": [
+  //   { "pattern": "livpromotion.com", "custom_domain": true },
+  //   { "pattern": "www.livpromotion.com", "custom_domain": true }
+  // ]
+}

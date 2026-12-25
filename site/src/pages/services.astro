@@ -1,0 +1,158 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { serviceLd, breadcrumbLd } from '../site';
+---
+<Layout
+  title="展示会営業の支援サービス｜出展前・会期中・会期後"
+  description="名刺で終わる展示会を、商談と受注につながる展示会へ。リブプロモーションは、出展前のブース設計、会期中の集客と対応、会期後のフォローまでを一つの流れとして支援し、商談と受注で成果を確かめます。"
+  path="/services"
+  current="services"
+  ld={[serviceLd, breadcrumbLd([{ name: 'ホーム', path: '/' }, { name: 'サービス', path: '/services' }])]}
+>
+<div class="pad" style="padding-top: 18px; font-size: 13px; color: #3a3a3a"><a href="/">ホーム</a>　／　サービス</div>
+<section class="pad" style="padding-top: clamp(40px,5vw,72px); padding-bottom: clamp(32px,4vw,56px)">
+<div class="cd" style="color: var(--red); font-size: clamp(30px,4vw,56px)">Service</div>
+<h1 class="hv" style="margin: 20px 0 20px; font-size: clamp(34px,5.4vw,80px); line-height: 1.25">名刺で終わる展示会を、<br>商談と受注につながる展示会へ。</h1>
+<p style="margin: 0; max-width: 760px; font-weight: 500; font-size: 17px">リブプロモーションは、展示会営業を研究し、出展企業に、商談と受注につながる営業方法を提供します。出展前の準備から、会期中のブース対応、会期後のフォローまでを一つの流れとして扱います。</p>
+</section>
+<svg aria-hidden="true" viewBox="0 0 1440 200" preserveAspectRatio="none" style="display: block; width: 100%; height: clamp(70px,9vw,130px)">
+<defs>
+<linearGradient id="sva" x1="0" x2="1"><stop offset="0" stop-color="#f6c400"></stop><stop offset=".45" stop-color="#f08300"></stop><stop offset="1" stop-color="#e8380d"></stop></linearGradient>
+<linearGradient id="svb" x1="0" x2="1"><stop offset="0" stop-color="#e8380d"></stop><stop offset=".6" stop-color="#d6006c"></stop><stop offset="1" stop-color="#7b2d8e"></stop></linearGradient>
+</defs>
+<path fill="url(#sva)" opacity=".94" d="M0,120 C300,40 520,190 820,90 C1060,20 1260,70 1440,20 L1440,80 C1260,130 1060,90 820,150 C520,240 300,100 0,180 Z"></path>
+<path fill="url(#svb)" opacity=".9" d="M0,80 C260,10 440,150 740,70 C1020,0 1220,10 1440,70 L1440,130 C1220,70 1020,60 740,130 C440,210 260,70 0,140 Z"></path>
+</svg>
+
+<section class="pad sec">
+<div class="cd" style="font-size: 16px; color: #a3210a">What we do</div>
+<h2 class="hv" style="margin: 10px 0 24px; font-size: clamp(28px,3.8vw,54px); line-height: 1.35">出展前から会期後まで、<br>三つの場面で支援します。</h2>
+<p class="hv" style="margin: 0 0 36px; font-size: clamp(19px,1.9vw,25px); line-height: 1.6; color: var(--red)">リブプロモーションは、タイミングとスピードを大事にします。</p>
+
+<div style="display: flex; flex-wrap: wrap; gap: 16px 56px; padding: 36px 0; border-top: 3px solid #111111">
+<div style="flex: 0 0 240px">
+<div class="cd" style="font-size: 56px; color: var(--red)">01</div>
+<h3 class="hv" style="margin: 12px 0 0; font-size: clamp(26px,3vw,40px); line-height: 1.3">出展前</h3>
+</div>
+<div style="flex: 1 1 520px; min-width: 0">
+<p class="hv" style="margin: 0 0 14px; font-size: clamp(20px,2vw,27px); line-height: 1.55">ブースの位置と小間から、人の流れを設計する。</p>
+<p style="margin: 0; max-width: 720px">ブースの位置と小間の条件から、来場者の流入経路を設計します。どのような連携で足を止めていただくかまで、最適な展示をご提案するところから始めます。場合によってはアメニティの企画も含め、目的を達成するための仕組みをトータルでご提案します。</p>
+</div>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 16px 56px; padding: 36px 0; border-top: 3px solid #111111">
+<div style="flex: 0 0 240px">
+<div class="cd" style="font-size: 56px; color: var(--red)">02</div>
+<h3 class="hv" style="margin: 12px 0 0; font-size: clamp(26px,3vw,40px); line-height: 1.3">会期中</h3>
+</div>
+<div style="flex: 1 1 520px; min-width: 0">
+<p class="hv" style="margin: 0 0 14px; font-size: clamp(20px,2vw,27px); line-height: 1.55">集客は会期前に始まり、商談化率は会期中に決まる。</p>
+<p style="margin: 0; max-width: 720px">会期中の集客は、会期前から始まっています。そして会期後の商談化率は、会期中に決まっていきます。その流れを設計し、ご支援します。</p>
+</div>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 16px 56px; padding: 36px 0; border-top: 3px solid #111111">
+<div style="flex: 0 0 240px">
+<div class="cd" style="font-size: 56px; color: var(--red)">03</div>
+<h3 class="hv" style="margin: 12px 0 0; font-size: clamp(26px,3vw,40px); line-height: 1.3">会期後</h3>
+</div>
+<div style="flex: 1 1 520px; min-width: 0">
+<p class="hv" style="margin: 0 0 14px; font-size: clamp(20px,2vw,27px); line-height: 1.55">鉄は、熱いうちに打つ。</p>
+<p style="margin: 0; max-width: 720px">せっかく集めたリードも、アクションが遅くなるほど実りません。会期後すぐに動ける形で、ご支援します。</p>
+</div>
+</div>
+
+</section>
+
+<section class="pad sec" style="background: #f4f2ef; display: flex; flex-wrap: wrap; gap: 40px 72px">
+<div style="flex: 1 1 380px; min-width: 0">
+<div class="cd" style="font-size: 16px; color: #a3210a">Measure</div>
+<h2 class="hv" style="margin: 10px 0 16px; font-size: clamp(24px,2.8vw,38px); line-height: 1.4">名刺の枚数ではなく、<br>商談と受注で確かめる。</h2>
+<p style="margin: 0; font-size: 15px">指標は一例です。案件ごとに、御社が求める成果から設定し、基準値が不明なら初回に測ります。</p>
+</div>
+<div style="flex: 1 1 420px; min-width: 0">
+
+<div style="display: flex; gap: 20px; align-items: baseline; padding: 16px 0; border-top: 1px solid #111111">
+<div style="flex: 0 0 110px; font-size: 13px; font-weight: 700; color: #a3210a">主指標</div>
+<div class="hv" style="font-size: 19px; line-height: 1.6">受注・粗利</div>
+</div>
+
+<div style="display: flex; gap: 20px; align-items: baseline; padding: 16px 0; border-top: 1px solid #111111">
+<div style="flex: 0 0 110px; font-size: 13px; font-weight: 700; color: #a3210a">先行指標</div>
+<div class="hv" style="font-size: 19px; line-height: 1.6">有効商談数・次回合意率</div>
+</div>
+
+<div style="display: flex; gap: 20px; align-items: baseline; padding: 16px 0; border-top: 1px solid #111111">
+<div style="flex: 0 0 110px; font-size: 13px; font-weight: 700; color: #a3210a">副作用の確認</div>
+<div class="hv" style="font-size: 19px; line-height: 1.6">来場者の苦情・現場の負担</div>
+</div>
+
+</div>
+</section>
+
+<section class="pad sec">
+<div class="cd" style="font-size: 16px; color: #a3210a">Process</div>
+<h2 class="hv" style="margin: 10px 0 24px; font-size: clamp(28px,3.8vw,54px); line-height: 1.35">ご相談から、次の出展まで。</h2>
+<ol style="list-style: none; margin: 0; padding: 0">
+
+<li style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 40px; padding: 22px 0; border-top: 1px solid #111111">
+<span class="cd" style="flex: 0 0 56px; font-size: 34px; color: var(--red)">01</span>
+<span class="hv" style="flex: 1 1 340px; font-size: clamp(20px,2.2vw,28px); line-height: 1.45">ご相談</span>
+<span style="flex: 1 1 340px; font-size: 14.5px; color: #3a3a3a">次の出展で得たい成果と、いまの現状を伺います。</span>
+</li>
+
+<li style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 40px; padding: 22px 0; border-top: 1px solid #111111">
+<span class="cd" style="flex: 0 0 56px; font-size: 34px; color: var(--red)">02</span>
+<span class="hv" style="flex: 1 1 340px; font-size: clamp(20px,2.2vw,28px); line-height: 1.45">得たい成果と指標を決める。</span>
+<span style="flex: 1 1 340px; font-size: 14.5px; color: #3a3a3a">商談や受注など、経営の目的に対応する指標を決めます。</span>
+</li>
+
+<li style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 40px; padding: 22px 0; border-top: 1px solid #111111">
+<span class="cd" style="flex: 0 0 56px; font-size: 34px; color: var(--red)">03</span>
+<span class="hv" style="flex: 1 1 340px; font-size: clamp(20px,2.2vw,28px); line-height: 1.45">現状の基準値を、測る。</span>
+<span style="flex: 1 1 340px; font-size: 14.5px; color: #3a3a3a">過去の出展の数字を確かめ、不明なら初回に測ります。</span>
+</li>
+
+<li style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 40px; padding: 22px 0; border-top: 1px solid #111111">
+<span class="cd" style="flex: 0 0 56px; font-size: 34px; color: var(--red)">04</span>
+<span class="hv" style="flex: 1 1 340px; font-size: clamp(20px,2.2vw,28px); line-height: 1.45">変える行動を絞って、試す。</span>
+<span style="flex: 1 1 340px; font-size: 14.5px; color: #3a3a3a">対象・期間・比較の基準・成功と停止の条件を決めます。</span>
+</li>
+
+<li style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 40px; padding: 22px 0; border-top: 1px solid #111111">
+<span class="cd" style="flex: 0 0 56px; font-size: 34px; color: var(--red)">05</span>
+<span class="hv" style="flex: 1 1 340px; font-size: clamp(20px,2.2vw,28px); line-height: 1.45">結果で判定し、手順に残す。</span>
+<span style="flex: 1 1 340px; font-size: 14.5px; color: #3a3a3a">続ける、修正する、止めるを判断し、次の出展で使える形にします。</span>
+</li>
+
+</ol>
+</section>
+
+<section class="pad sec" style="background: #f4f2ef; display: flex; flex-wrap: wrap; gap: 40px 72px">
+<div style="flex: 1 1 380px; min-width: 0">
+<div class="cd" style="font-size: 16px; color: #a3210a">Price</div>
+<h2 class="hv" style="margin: 10px 0 16px; font-size: clamp(24px,2.8vw,38px); line-height: 1.4">費用と期間</h2>
+<p style="margin: 0; font-size: 15px">費用と期間は、ご相談の内容をうかがったうえでお伝えします。</p>
+</div>
+<div style="flex: 1 1 420px; min-width: 0">
+<div class="cd" style="font-size: 16px; color: #a3210a">Promise</div>
+<h2 class="hv" style="margin: 10px 0 16px; font-size: clamp(24px,2.8vw,38px); line-height: 1.4">約束しておくこと</h2>
+
+<div style="padding: 12px 0; border-top: 1px solid #111111"><span class="hv" style="font-size: 17px">架空の実績を、つくりません。</span>　<span style="font-size: 14px; color: #3a3a3a">確かめたものだけを示します。</span></div>
+
+<div style="padding: 12px 0; border-top: 1px solid #111111"><span class="hv" style="font-size: 17px">少ない事例で、断定しません。</span>　<span style="font-size: 14px; color: #3a3a3a">単純な前後比較で言い切りません。</span></div>
+
+<div style="padding: 12px 0; border-top: 1px solid #111111"><span class="hv" style="font-size: 17px">重要な条件を、隠しません。</span>　<span style="font-size: 14px; color: #3a3a3a">意思に反する勧誘はしません。</span></div>
+
+</div>
+</section>
+<section style="background: #111111; color: #ffffff">
+<div class="pad sec" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 28px 56px">
+<h2 class="hv" style="margin: 0; font-size: clamp(28px,3.8vw,54px); line-height: 1.3">次の展示会<span class="sm">を、</span><br>成果の出る場に。</h2>
+<div style="flex: 0 1 440px">
+<p style="margin: 0 0 20px; color: #dcdcdc">次の出展で得たい成果、いまの現状、最初に試す一歩。この三つを整理するところから始めます。</p>
+<a href="/contact" style="display: inline-block; background: var(--red); color: #ffffff; padding: 16px 40px; font-weight: 900">展示会営業について相談する</a>
+</div>
+</div>
+</section>
+</Layout>

@@ -1,0 +1,21 @@
+---
+interface Props { current?: 'home' | 'services' | 'company' | 'contact' | '' }
+const { current = '' } = Astro.props;
+const home = current === 'home';
+const p = home ? '' : '/';
+const on = 'padding: 10px 0; border-bottom: 3px solid var(--red)';
+const off = 'padding: 10px 0';
+---
+<header class="pad" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 32px; padding-top: 18px; padding-bottom: 18px; border-bottom: 1px solid #111111">
+<a href="/" aria-label="リブプロモーション株式会社 ホーム" style="display: flex; align-items: flex-end; gap: 16px">
+<img class="hlogo" src="/assets/logo.png" alt="リブプロモーション株式会社" width="666" height="191" style="display: block; height: 48px; width: auto; transform: translateY(-5px)">
+</a>
+<nav aria-label="メインメニュー" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; font-size: 14px; font-weight: 700">
+<a class="navt" href={`${p}#about`} style={off}>展示会営業とは</a>
+<a class="navt" href="/services" style={current === 'services' ? on : off} aria-current={current === 'services' ? 'page' : undefined}>サービス</a>
+<a class="navt" href={`${p}#research`} style={off}>研究レポート</a>
+<a class="navt" href={`${p}#faq`} style={off}>よくある質問</a>
+<a class="navt" href="/company" style={current === 'company' ? on : off} aria-current={current === 'company' ? 'page' : undefined}>会社情報</a>
+<a class="hcta" href="/contact" style="background: var(--red); color: #ffffff; padding: 12px 26px">展示会営業のご相談</a>
+</nav>
+</header>

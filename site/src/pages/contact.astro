@@ -1,0 +1,115 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { breadcrumbLd } from '../site';
+---
+<Layout
+  title="展示会営業のご相談・お問い合わせ"
+  description="展示会営業のご相談はこちらから。次の出展で得たい成果、いまの現状、最初に試す一歩を整理するところから始めます。出展が決まっていない段階でもご相談いただけます。"
+  path="/contact"
+  current="contact"
+  ld={[breadcrumbLd([{ name: 'ホーム', path: '/' }, { name: 'お問い合わせ', path: '/contact' }])]}
+>
+<div class="pad" style="padding-top: 18px; font-size: 13px; color: #3a3a3a"><a href="/">ホーム</a>　／　お問い合わせ</div>
+<section class="pad" style="padding-top: clamp(40px,5vw,72px); padding-bottom: clamp(32px,4vw,56px)">
+<div class="cd" style="color: var(--red); font-size: clamp(30px,4vw,56px)">Contact</div>
+<h1 class="hv" style="margin: 20px 0 20px; font-size: clamp(34px,5.4vw,80px); line-height: 1.25">展示会営業のご相談</h1>
+<p style="margin: 0; max-width: 760px; font-weight: 500; font-size: 17px">次の出展で得たい成果、いまの現状、最初に試す一歩。この三つを整理するところから始めます。出展が決まっていない段階でもご相談いただけます。</p>
+</section>
+<svg aria-hidden="true" viewBox="0 0 1440 200" preserveAspectRatio="none" style="display: block; width: 100%; height: clamp(70px,9vw,130px)">
+<defs>
+<linearGradient id="cta" x1="0" x2="1"><stop offset="0" stop-color="#f6c400"></stop><stop offset=".45" stop-color="#f08300"></stop><stop offset="1" stop-color="#e8380d"></stop></linearGradient>
+<linearGradient id="ctb" x1="0" x2="1"><stop offset="0" stop-color="#e8380d"></stop><stop offset=".6" stop-color="#d6006c"></stop><stop offset="1" stop-color="#7b2d8e"></stop></linearGradient>
+</defs>
+<path fill="url(#cta)" opacity=".94" d="M0,120 C300,40 520,190 820,90 C1060,20 1260,70 1440,20 L1440,80 C1260,130 1060,90 820,150 C520,240 300,100 0,180 Z"></path>
+<path fill="url(#ctb)" opacity=".9" d="M0,80 C260,10 440,150 740,70 C1020,0 1220,10 1440,70 L1440,130 C1220,70 1020,60 740,130 C440,210 260,70 0,140 Z"></path>
+</svg>
+
+<section class="pad sec" style="display: flex; flex-wrap: wrap; gap: 48px 72px; align-items: flex-start">
+<form id="contact-form" action="/api/contact" method="post" novalidate style="flex: 1.4 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 22px">
+
+<label style="display: block"><span style="display: block; font-weight: 700; font-size: 15px; margin-bottom: 6px">会社名　<span style="font-size: 12px; font-weight: 700; color: #a3210a">必須</span></span><input class="fld" type="text" name="company" required maxlength="200" autocomplete="organization"></label>
+
+<label style="display: block"><span style="display: block; font-weight: 700; font-size: 15px; margin-bottom: 6px">お名前　<span style="font-size: 12px; font-weight: 700; color: #a3210a">必須</span></span><input class="fld" type="text" name="name" required maxlength="100" autocomplete="name"></label>
+
+<label style="display: block"><span style="display: block; font-weight: 700; font-size: 15px; margin-bottom: 6px">役職　<span style="font-size: 12px; font-weight: 700; color: #3a3a3a">任意</span></span><input class="fld" type="text" name="title" maxlength="100" autocomplete="organization-title"></label>
+
+<label style="display: block"><span style="display: block; font-weight: 700; font-size: 15px; margin-bottom: 6px">メールアドレス　<span style="font-size: 12px; font-weight: 700; color: #a3210a">必須</span></span><input class="fld" type="email" name="email" required maxlength="200" autocomplete="email"></label>
+
+<label style="display: block"><span style="display: block; font-weight: 700; font-size: 15px; margin-bottom: 6px">電話番号　<span style="font-size: 12px; font-weight: 700; color: #3a3a3a">任意</span></span><input class="fld" type="tel" name="tel" maxlength="40" autocomplete="tel"></label>
+
+<label style="display: block"><span style="display: block; font-weight: 700; font-size: 15px; margin-bottom: 6px">次に出展する展示会と時期　<span style="font-size: 12px; font-weight: 700; color: #3a3a3a">任意</span></span><input class="fld" type="text" name="exhibition" maxlength="300"></label>
+<label style="display: block"><span style="display: block; font-weight: 700; font-size: 15px; margin-bottom: 6px">ご相談内容　<span style="font-size: 12px; font-weight: 700; color: #a3210a">必須</span></span><textarea class="fld" rows="6" name="message" required maxlength="5000"></textarea></label>
+<label style="display: flex; align-items: center; gap: 12px; font-size: 15px"><input type="checkbox" name="agree" value="1" required style="width: 22px; height: 22px; flex: 0 0 22px; accent-color: #E50012"><span><a href="/privacy-policy" target="_blank" rel="noopener" style="text-decoration: underline">個人情報保護方針</a>に同意する</span></label>
+<div class="hp" aria-hidden="true"><label>ウェブサイト（入力しないでください）<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+<p id="form-msg" role="alert" hidden style="margin: 0; padding: 14px 18px; border: 2px solid #E50012; font-weight: 700; font-size: 15px"></p>
+<button id="form-submit" type="submit" style="align-self: flex-start; background: var(--red); color: #ffffff; border: 0; padding: 18px 56px; font: inherit; font-weight: 900; font-size: 17px; cursor: pointer">この内容で相談する</button>
+</form>
+<div id="form-done" hidden tabindex="-1" style="flex: 1.4 1 520px; min-width: 0; border-top: 3px solid var(--red); padding-top: 24px">
+<h2 class="hv" style="margin: 0 0 16px; font-size: clamp(24px,2.8vw,38px); line-height: 1.4">ご相談を受け付けました。</h2>
+<p style="margin: 0 0 12px">お問い合わせいただき、ありがとうございます。ご入力のメールアドレスに、受付の確認メールをお送りしました。</p>
+<p style="margin: 0">内容を確認のうえ、担当者よりご連絡します。</p>
+</div>
+<aside style="flex: 1 1 340px; min-width: 0">
+<div class="cd" style="font-size: 16px; color: #a3210a">After you send</div>
+<h2 class="hv" style="margin: 10px 0 20px; font-size: clamp(22px,2.4vw,32px); line-height: 1.4">送信後の流れ</h2>
+<ol style="list-style: none; margin: 0 0 40px; padding: 0">
+
+<li style="display: flex; gap: 20px; align-items: baseline; padding: 16px 0; border-top: 1px solid #111111"><span class="cd" style="flex: 0 0 36px; font-size: 28px; color: var(--red)">01</span><span style="font-size: 15px">内容を確認のうえ、担当者よりご連絡します。</span></li>
+
+<li style="display: flex; gap: 20px; align-items: baseline; padding: 16px 0; border-top: 1px solid #111111"><span class="cd" style="flex: 0 0 36px; font-size: 28px; color: var(--red)">02</span><span style="font-size: 15px">次の出展で得たい成果と、いまの現状を伺います。</span></li>
+
+<li style="display: flex; gap: 20px; align-items: baseline; padding: 16px 0; border-top: 1px solid #111111"><span class="cd" style="flex: 0 0 36px; font-size: 28px; color: var(--red)">03</span><span style="font-size: 15px">最初に試す一歩を、一緒に決めます。</span></li>
+
+</ol>
+<div style="background: #f4f2ef; padding: 26px 28px">
+<div class="hv" style="font-size: 18px; margin-bottom: 8px">相談の前に、約束しておくこと</div>
+<p style="margin: 0; font-size: 14.5px">確かめられた結果と、それが当てはまる条件をお伝えします。ご意思に反する勧誘はしません。</p>
+</div>
+</aside>
+</section>
+<script is:inline>
+(function () {
+  var form = document.getElementById('contact-form');
+  if (!form) return;
+  var msg = document.getElementById('form-msg');
+  var btn = document.getElementById('form-submit');
+  var done = document.getElementById('form-done');
+  var loadedAt = Date.now();
+  function show(text) { msg.textContent = text; msg.hidden = false; }
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    msg.hidden = true;
+    if (!form.checkValidity()) {
+      show('必須の項目と、個人情報保護方針への同意をご確認ください。');
+      var bad = form.querySelector(':invalid');
+      if (bad) bad.focus();
+      return;
+    }
+    var data = Object.fromEntries(new FormData(form).entries());
+    data.elapsed = Date.now() - loadedAt;
+    data.page = location.pathname + location.search;
+    btn.disabled = true;
+    btn.textContent = '送信しています…';
+    fetch(form.action, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data),
+    })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, j: j }; }); })
+      .then(function (res) {
+        if (!res.ok) throw new Error((res.j && res.j.error) || '');
+        form.hidden = true;
+        form.style.display = 'none';
+        done.hidden = false;
+        done.focus();
+        if (typeof gtag === 'function') gtag('event', 'generate_lead', { form_id: 'contact' });
+      })
+      .catch(function (err) {
+        show(err.message || '送信できませんでした。時間をおいて、もう一度お試しください。');
+        btn.disabled = false;
+        btn.textContent = 'この内容で相談する';
+      });
+  });
+})();
+</script>
+</Layout>

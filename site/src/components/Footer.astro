@@ -1,0 +1,19 @@
+---
+import { SITE } from '../site';
+---
+<footer class="pad" style="border-top: 1px solid #111111; padding-top: 32px; padding-bottom: 32px; font-size: 13px; color: #3a3a3a">
+<nav class="fnav" aria-label="フッターメニュー" style="display: flex; flex-wrap: wrap; gap: 8px 28px; margin-bottom: 28px; font-size: 14px; color: #111111">
+<a href="/">ホーム</a>
+<a href="/services">サービス</a>
+<a href="/#research">研究レポート</a>
+<a href="/#faq">よくある質問</a>
+<a href="/company">会社情報</a>
+<a href="/contact">お問い合わせ</a>
+<a href="/privacy-policy">個人情報保護方針</a>
+<a href="/security-policy">情報セキュリティ基本方針</a>
+</nav>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 40px">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 20px"><img src="/assets/logo.png" alt="Liv Promotion" width="666" height="191" loading="lazy" style="display: block; height: 40px; width: auto; margin-bottom: 5px"><div style="border-left: 1px solid #111111; padding-left: 20px; line-height: 1.7"><strong style="color: #111111">{SITE.name}</strong><br>{SITE.addressLine}</div></div>
+<div>© {SITE.nameEn}</div>
+</div>
+</footer>
